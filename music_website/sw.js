@@ -50,6 +50,27 @@ let currentRelease = null;
 let pendingRelease = null;
 let stagingPromise = null;
 
+// Вкладки, где прямо сейчас играет музыка. Нужны, чтобы новая версия
+// не переключилась у всех разом, пока кто-то слушает: вкладки сообщают
+// о начале и конце воспроизведения, а мы держим обновление до паузы.
+// Стоит на паузе — не считается: пауза и есть безопасный момент.
+const playingClients = new Map(); // id вкладки → время последнего «играю»
+
+function isAnyonePlaying() {
+  return playingClients.size > 0;
+}
+
+// Вкладка могла закрыться, так и не сообщив о паузе: подчищаем записи,
+// от которых давно не было вестей, иначе обновление застрянет навсегда.
+const CLIENT_STALE_MS = 90 * 1000;
+
+function prunePlayingClients() {
+  const now = Date.now();
+  for (const [id, at] of playingClients) {
+    if (now - at > CLIENT_STALE_MS) playingClients.delete(id);
+  }
+}
+
 // --- Служебный маркер: какой релиз сейчас активен -------------------------
 
 async function readMarker() {
@@ -247,6 +268,10 @@ async function checkRelease() {
 
 async function applyRelease() {
   if (!pendingRelease) return { applied: false };
+  // Кто-то слушает в другой вкладке — не переключаем версию под ним.
+  // Он применит её сам в безопасный момент (пауза или конец трека).
+  prunePlayingClients();
+  if (isAnyonePlaying()) return { applied: false, waitingForPlayback: true };
   const previous = currentRelease;
   currentRelease = pendingRelease;
   pendingRelease = null;
@@ -276,6 +301,17 @@ self.addEventListener("message", (event) => {
   }
 
   const type = data && typeof data === "object" ? data.type : null;
+
+  // Вкладка сообщает, играет ли у неё музыка. Это единственный признак,
+  // по которому мы откладываем переключение версии ради чужого трека.
+  if (type === "PLAYBACK_STATE") {
+    const id = event.source && event.source.id;
+    if (id != null) {
+      if (data.playing) playingClients.set(id, Date.now());
+      else playingClients.delete(id);
+    }
+    return;
+  }
 
   if (type === "CHECK_RELEASE") {
     event.waitUntil(

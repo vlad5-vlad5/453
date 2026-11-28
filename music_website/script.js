@@ -5549,7 +5549,10 @@ function askServiceWorkerToApply() {
       const data = event.data;
       if (data && typeof data === "object" && data.type === "RELEASE_APPLIED") {
         sw.removeEventListener("message", onMessage);
-        finish(true);
+        // Выпуск отложен: в другой вкладке играет музыка. Перезагружаться
+        // нельзя — версия не переключилась, и мы потеряли бы место в треке.
+        if (data.waitingForPlayback) finish(false);
+        else finish(true);
       }
     };
     sw.addEventListener("message", onMessage);
@@ -5586,9 +5589,20 @@ function applyUpdateNow() {
     // приватный режим — просто перезагрузимся
   }
 
-  setUpdateToastApplied();
-
-  askServiceWorkerToApply().then(() => {
+  askServiceWorkerToApply().then((applied) => {
+    if (!applied) {
+      // В другой вкладке играет музыка — выпуск ждёт. Возвращаем всё как было,
+      // чтобы применить обновление позже, в безопасный момент.
+      updateReloading = false;
+      updateBannerShown = false;
+      try {
+        localStorage.removeItem(LS_UPDATE_RESTORE);
+      } catch {
+        // не критично
+      }
+      return;
+    }
+    setUpdateToastApplied();
     // Небольшая пауза, чтобы SW успел записать маркер версии
     setTimeout(() => location.reload(), 250);
   });
@@ -5752,10 +5766,42 @@ function registerServiceWorker() {
       // Без service worker сайт работает как обычная страница
     });
 
+  // Сообщаем service worker, играет ли музыка в этой вкладке. Благодаря этому
+  // выпуск не переключится у всех разом, пока кто-то слушает в соседней вкладке.
+  function reportPlaybackState() {
+    const target = navigator.serviceWorker && (navigator.serviceWorker.controller || navigator.serviceWorker.active);
+    if (!target) return;
+    try {
+      target.postMessage({ type: "PLAYBACK_STATE", playing: canApplyUpdateSilently() === false });
+    } catch {
+      // SW мог ещё не встать — не страшно, сообщим в следующий раз
+    }
+  }
+
   // Безопасные моменты, когда перезагрузка никого не потревожит
-  audio.addEventListener("pause", () => setTimeout(tryApplyUpdateSilently, 400));
-  audio.addEventListener("play", emitUpdateUi);
-  audio.addEventListener("ended", () => setTimeout(tryApplyUpdateSilently, 1200));
+  audio.addEventListener("pause", () => {
+    reportPlaybackState();
+    setTimeout(tryApplyUpdateSilently, 400);
+  });
+  audio.addEventListener("play", () => {
+    reportPlaybackState();
+    emitUpdateUi();
+  });
+  audio.addEventListener("ended", () => {
+    reportPlaybackState();
+    setTimeout(tryApplyUpdateSilently, 1200);
+  });
+  // Закрывая вкладку, снимаем с себя «я играю» — иначе обновление
+  // у остальных будет ждать до истечения запаса времени
+  window.addEventListener("pagehide", () => {
+    const target = navigator.serviceWorker && (navigator.serviceWorker.controller || navigator.serviceWorker.active);
+    if (!target) return;
+    try {
+      target.postMessage({ type: "PLAYBACK_STATE", playing: false });
+    } catch {
+      // не критично
+    }
+  });
   window.addEventListener("online", () => setTimeout(() => pollRelease(), 600));
   document.getElementById("updateHeaderBtn")?.addEventListener("click", () => {
     if (!availableRelease) return;
