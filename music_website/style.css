@@ -2841,6 +2841,58 @@ body:not([data-theme]) .aurora-theme {
   animation: toastIn 0.22s ease;
 }
 
+/* Плашка «вышло обновление»: висит, пока версию не применят.
+   Тост для этого не годился — исчезал через 2.6 секунды, и гость
+   не успевал понять, что нужно нажать. */
+.update-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--player-h) + 18px);
+  transform: translateX(-50%);
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 10px 10px 16px;
+  border-radius: 14px;
+  background: rgba(20, 26, 46, 0.97);
+  border: 1px solid rgba(124, 92, 255, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  animation: toastIn 0.22s ease;
+}
+
+.update-notice-text {
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.update-notice-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.update-notice-btn:hover {
+  filter: brightness(1.1);
+}
+
+.update-notice-btn:active {
+  transform: scale(0.97);
+}
+
 @keyframes toastIn {
   from {
     opacity: 0;
@@ -3794,6 +3846,18 @@ body:not([data-theme]) .aurora-theme {
 }
 
 @media (max-width: 420px) {
+  .update-notice {
+    left: 14px;
+    right: 14px;
+    transform: none;
+    max-width: none;
+  }
+
+  .update-notice-text {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
   .genre-tile-guests {
     padding: 13px 14px;
   }
