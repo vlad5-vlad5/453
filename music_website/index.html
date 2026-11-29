@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/og-cover.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261219a" />
+  <link rel="stylesheet" href="style.css?v=20261220a" />
 </head>
 <body>
   <!-- Фон: чёрно-белый дуэт, поверх него — свет выбранного жанра и снег -->
@@ -633,6 +633,12 @@
 
       <div class="owner-status" id="ownerSyncStatus">Загрузка данных…</div>
 
+      <!-- Какая версия и какая сборка реально загружены.
+           Раньше это висело в жёлтой рамке поверх всего экрана; рамку убрали,
+           а диагностика нужна: цифра в release.json может совпадать, а файлы
+           приходить из старого кэша, и без сборки это не отличить. -->
+      <p class="owner-version" id="ownerVersion">Версия «—» · сборка —</p>
+
       <div class="owner-toolbar">
         <div class="owner-tabs" role="tablist">
           <button type="button" class="owner-tab active" data-owner-tab="likes" role="tab" aria-selected="true">Лайки</button>
@@ -783,6 +789,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <audio id="audioPlayer" preload="metadata" crossorigin="anonymous" controlsList="nodownload"></audio>
-  <script src="script.js?v=20261218a"></script>
+  <script src="script.js?v=20261220a"></script>
 </body>
 </html>
