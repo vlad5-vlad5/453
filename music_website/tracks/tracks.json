@@ -461,16 +461,6 @@
       "order": 3
     },
     {
-      "id": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
-      "title": "Высота",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 4
-    },
-    {
       "id": "tracks/ruspop/Гравитация [sunodownloaderpro] (1).mp3",
       "title": "Гравитация (1)",
       "artist": "Niletoo",
@@ -478,7 +468,7 @@
       "src": "tracks/ruspop/Гравитация [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 4
     },
     {
       "id": "tracks/ruspop/Гравитация [sunodownloaderpro].mp3",
@@ -488,7 +478,7 @@
       "src": "tracks/ruspop/Гравитация [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 5
     },
     {
       "id": "tracks/ruspop/Забери меня с собой [sunodownloaderpro] (1).mp3",
@@ -498,7 +488,7 @@
       "src": "tracks/ruspop/Забери меня с собой [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 6
     },
     {
       "id": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
@@ -506,6 +496,16 @@
       "artist": "Niletoo",
       "genre": "ruspop",
       "src": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 7
+    },
+    {
+      "id": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
+      "title": "Высота",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 8
