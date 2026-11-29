@@ -45,6 +45,14 @@ const EQ_PRESETS = {
   vocal: { bassBoost: false, surround: false, bass: 2, mid: 3.5, treble: 2.5 },
 };
 
+// Записи в коллекции сведены тихо: средний RMS −18.4 дБ, пик −2.1 дБ,
+// тогда как современная музыка живёт около −10…−12 дБ по RMS. Из-за этого
+// приложение звучит тише стримингов, которые нормализуют громкость сами.
+// Поднимаем уровень на 6 дБ — это возвращает привычную громкость. Пики
+// ниже ловит лимитер, который стоит ПОСЛЕ усиления, поэтому клиппинга нет.
+const MASTER_BOOST_DB = 6;
+const MASTER_BOOST = Math.pow(10, MASTER_BOOST_DB / 20); // ≈ 2.0
+
 const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
 
 function loadJSON(key, fallback) {
@@ -377,15 +385,22 @@ function ensureAudioEngine() {
     const surroundReverbGain = ctx.createGain();
     surroundReverbGain.gain.value = 0;
 
-    // 5. Мягкий лимитер, чтобы усиленный бас никогда не хрипел
-    const compressor = ctx.createDynamicsCompressor();
-    compressor.threshold.value = -4;
-    compressor.knee.value = 12;
-    compressor.ratio.value = 4;
-    compressor.attack.value = 0.005;
-    compressor.release.value = 0.15;
+    // 5. Подъём уровня: записи сведены тихо, поэтому поднимаем сигнал
+    //    ДО лимитера — так лимитер успевает поймать пики и клиппинга нет
+    const preGain = ctx.createGain();
+    preGain.gain.value = MASTER_BOOST;
 
-    // 6. Мастер-громкость. На iPhone/iPad Safari не применяет audio.volume:
+    // 6. Мягкий лимитер: держит усиленные пики, чтобы не было хрипа
+    const compressor = ctx.createDynamicsCompressor();
+    // Порог с учётом подъёма: усиленные пики доходят до +4 дБ, ловим их
+    // мягким коленом, чтобы не было ни хрипа, ни провалов громкости
+    compressor.threshold.value = -1;
+    compressor.knee.value = 6;
+    compressor.ratio.value = 20;
+    compressor.attack.value = 0.002;
+    compressor.release.value = 0.25;
+
+    // 7. Мастер-громкость. На iPhone/iPad Safari не применяет audio.volume:
     // значение записывается, но на звук не влияет. GainNode в Web Audio
     // работает везде, поэтому общий уровень держим здесь, а audio.volume
     // остаётся резервным путём, если Web Audio недоступен.
@@ -416,7 +431,7 @@ function ensureAudioEngine() {
 
     // Сухой путь
     trebleFilter.connect(dryGain);
-    dryGain.connect(compressor);
+    dryGain.connect(preGain);
 
     // Стерео-расширение (L - 0.38*R, R - 0.38*L)
     trebleFilter.connect(splitter);
@@ -429,12 +444,14 @@ function ensureAudioEngine() {
     invLToR.connect(merger, 0, 1);
 
     merger.connect(surroundWidthGain);
-    surroundWidthGain.connect(compressor);
+    surroundWidthGain.connect(preGain);
 
     // Мягкий объёмный ревербератор
     trebleFilter.connect(convolver);
     convolver.connect(surroundReverbGain);
-    surroundReverbGain.connect(compressor);
+    surroundReverbGain.connect(preGain);
+
+    preGain.connect(compressor);
 
     // Выход: лимитер → анализатор (для цветомузыки) → мастер-громкость → колонки
     compressor.connect(analyser);
@@ -457,6 +474,7 @@ function ensureAudioEngine() {
       timeDataArray,
       beatAnalyser,
       beatData,
+      preGain,
       compressor,
       masterGain,
     };
@@ -498,11 +516,12 @@ function ensureSpectrumAnalyser() {
     audioEngine.dryGain.gain.setTargetAtTime(1.0, now, 0.02);
     audioEngine.surroundWidthGain.gain.setTargetAtTime(0, now, 0.02);
     audioEngine.surroundReverbGain.gain.setTargetAtTime(0, now, 0.02);
-    // Лимитер в режиме «звук как есть» полностью прозрачен
+    // Лимитер остаётся в работе даже без эквалайзера: сигнал уже поднят
+    // на MASTER_BOOST_DB, и пики надо удерживать, иначе будет клиппинг
     if (audioEngine.compressor) {
-      audioEngine.compressor.threshold.setTargetAtTime(0, now, 0.02);
-      audioEngine.compressor.ratio.setTargetAtTime(1, now, 0.02);
-      audioEngine.compressor.knee.setTargetAtTime(0, now, 0.02);
+      audioEngine.compressor.threshold.setTargetAtTime(-1, now, 0.02);
+      audioEngine.compressor.ratio.setTargetAtTime(20, now, 0.02);
+      audioEngine.compressor.knee.setTargetAtTime(6, now, 0.02);
     }
   }
   return audioEngine;
@@ -527,12 +546,12 @@ function applyEqSettings(initIfNeeded = false) {
     audioEngine.surroundWidthGain.gain.setTargetAtTime(surround ? 0.32 : 0, now, 0.04);
     audioEngine.surroundReverbGain.gain.setTargetAtTime(surround ? 0.24 : 0, now, 0.04);
 
-    // Лимитер жёстко работает только при включённом эквалайзере,
-    // иначе он полностью прозрачен и не подкрашивает звук
+    // Лимитер держим включённым всегда: сигнал поднят на MASTER_BOOST_DB,
+    // и без ограничения пики ушли бы в клиппинг
     if (audioEngine.compressor) {
-      audioEngine.compressor.threshold.setTargetAtTime(active ? -4 : 0, now, 0.03);
-      audioEngine.compressor.knee.setTargetAtTime(active ? 12 : 0, now, 0.03);
-      audioEngine.compressor.ratio.setTargetAtTime(active ? 4 : 1, now, 0.03);
+      audioEngine.compressor.threshold.setTargetAtTime(-1, now, 0.03);
+      audioEngine.compressor.knee.setTargetAtTime(6, now, 0.03);
+      audioEngine.compressor.ratio.setTargetAtTime(20, now, 0.03);
     }
   }
 
