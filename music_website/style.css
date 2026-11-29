@@ -2881,17 +2881,28 @@ body:not([data-theme]) .aurora-theme {
 
 /* Плашка «вышло обновление»: висит, пока версию не применят.
    Тост для этого не годился — исчезал через 2.6 секунды, и гость
-   не успевал понять, что нужно нажать. */
+   не успевал понять, что нужно нажать.
+
+   Стоит справа, а не по центру. По центру она закрывала карточки
+   жанров посреди экрана — на компьютере это самое видное место,
+   и плашка мешала выбирать музыку. Справа она над плеером, у края,
+   и список жанров остаётся свободным.
+
+   Поднята выше зоны тостов: они тоже справа и тоже над плеером.
+   Тост живёт на 18px над плеером и занимает ~44px, поэтому плашке
+   отведено 84px — между ними остаётся воздух, и всплывающее
+   «Список обновлён» не наезжает на кнопку «Обновить». */
 .update-notice {
   position: fixed;
-  left: 50%;
-  bottom: calc(var(--player-h) + 18px);
-  transform: translateX(-50%);
+  left: auto;
+  right: 20px;
+  bottom: calc(var(--player-h) + 84px);
+  transform: none;
   z-index: 61;
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: calc(100vw - 28px);
+  max-width: min(420px, calc(100vw - 40px));
   padding: 10px 10px 10px 16px;
   border-radius: 14px;
   background: rgba(20, 26, 46, 0.97);
@@ -3920,6 +3931,20 @@ body:not([data-theme]) .aurora-theme {
 @media (prefers-reduced-motion: reduce) {
   .genre-tiles:not(.hidden) {
     animation: none;
+  }
+}
+
+/* На телефоне плашка снова во всю ширину и на прежнем месте.
+   Правый край там равен левому — смещать некуда, а подъём на 84px
+   залез бы в список песен: на мобильной вёрстке плеер выше, и место
+   над ним уже занято. */
+@media (max-width: 640px) {
+  .update-notice {
+    left: 14px;
+    right: 14px;
+    bottom: calc(var(--player-h) + 18px);
+    transform: none;
+    max-width: none;
   }
 }
 
