@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/og-cover.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261209a" />
+  <link rel="stylesheet" href="style.css?v=20261210a" />
 </head>
 <body>
   <!-- Фон: чёрно-белый дуэт, поверх него — свет выбранного жанра и снег -->
@@ -661,6 +661,18 @@
         </p>
       </div>
 
+      <!-- Выпуск обновления: поднимает номер в release.json на следующий.
+           Гости получат новую версию на паузе или в конце трека. -->
+      <div class="owner-release">
+        <button type="button" class="btn btn-primary btn-sm" id="ownerReleaseBtn">
+          Выпустить обновление
+        </button>
+        <p class="owner-release-hint" id="ownerReleaseHint">
+          Гости получат новую версию на паузе. Перед нажатием убедитесь, что правки уже
+          отправлены на GitHub и сборка сайта закончилась.
+        </p>
+      </div>
+
       <div class="owner-list" id="ownerList"></div>
 
       <div class="owner-token">
@@ -772,11 +784,14 @@
   <div class="release-debug hidden" id="releaseDebugRow" role="status">
     <span class="release-debug-icon" aria-hidden="true">●</span>
     <span id="releaseDebugText"></span>
+    <button type="button" class="release-debug-btn hidden" id="releaseDebugBtn">
+      Выпустить
+    </button>
   </div>
 
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <audio id="audioPlayer" preload="metadata" crossorigin="anonymous" controlsList="nodownload"></audio>
-  <script src="script.js?v=20261208a"></script>
+  <script src="script.js?v=20261210a"></script>
 </body>
 </html>
