@@ -148,8 +148,62 @@ def scan_tracks() -> list[dict]:
     return tracks
 
 
+def load_existing_order() -> dict[str, int]:
+    """Порядок песен, заданный владельцем через перетаскивание на сайте.
+
+    Живёт в tracks.json полем order. При пересборке его нужно сохранить,
+    иначе пересборка вернёт алфавит и труд владельца пропадёт.
+    """
+    if not INDEX_FILE.exists():
+        return {}
+    try:
+        data = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    result = {}
+    for entry in data.get("tracks", []):
+        value = entry.get("order")
+        if isinstance(value, (int, float)):
+            key = normalize_lookup(entry.get("id") or entry.get("src") or "")
+            if key:
+                result[key] = int(value)
+    return result
+
+
+def apply_order(tracks: list[dict]) -> list[dict]:
+    """Расставляет песни внутри каждого жанра по сохранённому order."""
+    saved = load_existing_order()
+    if not saved:
+        return tracks
+
+    by_genre: dict[str, list[dict]] = {}
+    genre_sequence: list[str] = []
+    for track in tracks:
+        genre = track.get("genre") or "other"
+        if genre not in by_genre:
+            by_genre[genre] = []
+            genre_sequence.append(genre)
+        by_genre[genre].append(track)
+
+    for genre, items in by_genre.items():
+        def sort_key(t: dict):
+            key = normalize_lookup(t.get("id") or t.get("src") or "")
+            value = saved.get(key)
+            # Треки без order остаются в конце, в прежнем порядке
+            return (0, value) if value is not None else (1, 0)
+
+        items.sort(key=sort_key)
+        for index, item in enumerate(items):
+            item["order"] = index
+
+    result: list[dict] = []
+    for genre in genre_sequence:
+        result.extend(by_genre[genre])
+    return result
+
+
 def write_index() -> list[dict]:
-    tracks = scan_tracks()
+    tracks = apply_order(scan_tracks())
     INDEX_FILE.write_text(
         json.dumps({"tracks": tracks}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

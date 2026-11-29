@@ -171,6 +171,56 @@ def find_matching_cover(audio_path: Path) -> str | None:
     return None
 
 
+def load_existing_order() -> dict:
+    """Порядок, заданный владельцем на сайте (поле order в tracks.json)."""
+    index_file = TRACKS_DIR / "tracks.json"
+    if not index_file.exists():
+        return {}
+    try:
+        data = json.loads(index_file.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    result = {}
+    for entry in data.get("tracks", []):
+        value = entry.get("order")
+        if isinstance(value, (int, float)):
+            key = normalize_lookup(entry.get("id") or entry.get("src") or "")
+            if key:
+                result[key] = int(value)
+    return result
+
+
+def apply_saved_order(tracks: list[dict]) -> list[dict]:
+    """Сортирует песни внутри жанра по сохранённому порядку."""
+    saved = load_existing_order()
+    if not saved:
+        return tracks
+
+    by_genre: dict[str, list[dict]] = {}
+    genre_sequence: list[str] = []
+    for track in tracks:
+        genre = track.get("genre") or "other"
+        if genre not in by_genre:
+            by_genre[genre] = []
+            genre_sequence.append(genre)
+        by_genre[genre].append(track)
+
+    for items in by_genre.values():
+        items.sort(
+            key=lambda t: (
+                0,
+                saved.get(normalize_lookup(t.get("id") or t.get("src") or ""), 0),
+            )
+            if normalize_lookup(t.get("id") or t.get("src") or "") in saved
+            else (1, 0)
+        )
+
+    result: list[dict] = []
+    for genre in genre_sequence:
+        result.extend(by_genre[genre])
+    return result
+
+
 def scan_tracks() -> list[dict]:
     meta = load_metadata()
     tracks = []
@@ -208,7 +258,7 @@ def scan_tracks() -> list[dict]:
                     "size": audio_path.stat().st_size,
                 }
             )
-    return tracks
+    return apply_saved_order(tracks)
 
 
 def unique_path(folder: Path, filename: str) -> Path:
