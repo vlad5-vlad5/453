@@ -481,16 +481,6 @@
       "order": 5
     },
     {
-      "id": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
-      "title": "Забери меня с собой",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 6
-    },
-    {
       "id": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
       "title": "Высота",
       "artist": "Niletoo",
@@ -498,7 +488,7 @@
       "src": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 6
     },
     {
       "id": "tracks/ruspop/Лёд и пламя [sunodownloaderpro] (1).mp3",
@@ -508,7 +498,7 @@
       "src": "tracks/ruspop/Лёд и пламя [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 7
     },
     {
       "id": "tracks/ruspop/Wi-Fi любовь [sunodownloaderpro] (1).mp3",
@@ -518,7 +508,7 @@
       "src": "tracks/ruspop/Wi-Fi любовь [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 8
     },
     {
       "id": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
@@ -528,7 +518,7 @@
       "src": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 10
+      "order": 9
     },
     {
       "id": "tracks/ruspop/Маленькая девочка [sunodownloaderpro].mp3",
@@ -536,6 +526,16 @@
       "artist": "Ольга Бу.зова",
       "genre": "ruspop",
       "src": "tracks/ruspop/Маленькая девочка [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 10
+    },
+    {
+      "id": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
+      "title": "Забери меня с собой",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 11
