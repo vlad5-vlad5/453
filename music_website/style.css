@@ -695,6 +695,39 @@ body:not([data-theme]) .aurora-theme {
   animation: spin 0.75s linear infinite;
 }
 
+/* Кнопка обновления мигает, пока на неё не нажмут.
+   Это мягкое свечение, а не резкое мерцание: резкое мигание при чтении
+   утомляет, а людям с чувствительностью к движению просто неприятно.
+   Пульсируем рамкой и тенью — размер кнопки не меняется, шапка не
+   дёргается, и случайно нажать соседнюю кнопку нельзя. */
+.btn.is-blinking {
+  animation: btnBlink 1.5s ease-in-out infinite;
+  border-color: rgba(124, 92, 255, 0.85);
+  color: #fff;
+}
+
+@keyframes btnBlink {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 92, 255, 0);
+    background: rgba(124, 92, 255, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(124, 92, 255, 0.12), 0 0 18px rgba(124, 92, 255, 0.55);
+    background: rgba(124, 92, 255, 0.42);
+  }
+}
+
+/* Кому анимации мешают — кнопка просто горит ровно, но остаётся заметной */
+@media (prefers-reduced-motion: reduce) {
+  .btn.is-blinking {
+    animation: none;
+    background: rgba(124, 92, 255, 0.38);
+    border-color: rgba(124, 92, 255, 0.9);
+    box-shadow: 0 0 14px rgba(124, 92, 255, 0.5);
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

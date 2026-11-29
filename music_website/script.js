@@ -3503,6 +3503,7 @@ async function loadTracksFromServer(notify = false) {
       applyTrackOrder();
       modeBadge.textContent = "Заряди свой мозг музыкой";
       rescanBtn.classList.remove("hidden");
+      syncRescanBtn();
       syncOwnerControls();
       await loadSocialData();
       if (notify) {
@@ -3515,6 +3516,7 @@ async function loadTracksFromServer(notify = false) {
     state.serverMode = false;
     modeBadge.textContent = "Заряди свой мозг музыкой";
     rescanBtn.classList.remove("hidden");
+    syncRescanBtn();
     syncOwnerControls();
 
     // Пробуем загрузить автоматически сгенерированный tracks/tracks.json
@@ -4502,7 +4504,30 @@ resetFiltersBtn.addEventListener("click", () => {
   backToGenres();
 });
 
-rescanBtn.addEventListener("click", () => loadTracksFromServer(true));
+// Клик по кнопке в шапке.
+//
+// Вариант (а), выбранный владельцем: если на телефоне выпуск скачан —
+// обновляем приложение, место в треке сохранится (applyUpdateNow сам его
+// запишет). Если обновления нет или мы на компьютере — перечитываем треки,
+// чтобы кнопка не была «мёртвой», и честно говорим, что версия последняя.
+rescanBtn.addEventListener("click", async () => {
+  const role = IS_MOBILE && availableRelease ? "update" : "tracks";
+
+  if (role === "update") {
+    // Гасим мигание сразу: гость нажал, дальше либо перезагрузка,
+    // либо тост о том, что обновление отложено (играет другая вкладка).
+    rescanBtn.classList.remove("is-blinking");
+    applyUpdateNow();
+    return;
+  }
+
+  await loadTracksFromServer(true);
+  // Если ждали обновления, но нажали на компьютере — объясняем, почему
+  // ничего не перезагрузилось, вместо молчания.
+  if (availableRelease && !IS_MOBILE) {
+    showToast("Обновление применится само на паузе");
+  }
+});
 
 tracksGrid.addEventListener("click", (e) => {
   const actionEl = e.target.closest("[data-action]");
@@ -6121,22 +6146,61 @@ function setUpdateToastApplied() {
 
 // Кнопка «Обновить» в шапке: видна только когда новая версия уже ждёт.
 // Гость может применить обновление сам, не дожидаясь паузы.
-function emitUpdateUi() {
-  const btn = document.getElementById("updateHeaderBtn");
-  if (btn) {
-    // Кнопка нужна, когда новый релиз уже скачан и ждёт перезагрузки.
-    // На компьютере она лишняя: обновление применяется само на паузе или
-    // при следующем запуске, а иконку в шапке легко нажать случайно.
-    // На телефоне — наоборот: экран маленький, плашку внизу гость может
-    // не заметить, и кнопка в шапке страхует.
-    const has = Boolean(availableRelease) && IS_MOBILE;
-    btn.classList.toggle("hidden", !has);
-    if (has) {
-      btn.title = state.isPlaying
-        ? "Обновить приложение (музыка прервётся и продолжится с того же места)"
-        : "Обновить приложение";
-    }
+// Кнопка в шапке (#rescanBtn) делает две вещи в зависимости от ситуации.
+//
+// На телефоне, когда выпуск уже скачан, — обновляет приложение: экран
+// маленький, плашку внизу гость может не заметить, а тут кнопка на виду
+// и мигает, пока не нажмут.
+// В остальных случаях — перечитывает список треков, как раньше.
+//
+// Подпись меняем только тогда, когда роль действительно сменилась: иначе
+// на каждом emitUpdateUi (а он зовётся часто) дёргали бы DOM зря.
+let rescanBtnRole = null;
+
+// Две иконки: круговая стрелка для «обновить треки» и стрелка вниз в лоток
+// для «обновить приложение». Формы разные не для красоты: гость должен
+// с одного взгляда понимать, что кнопка сейчас делает.
+const ICON_RESCAN =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M21 12a9 9 0 1 1-2.64-6.36" />' +
+  '<polyline points="21 3 21 9 15 9" />' +
+  "</svg>";
+
+const ICON_UPDATE_APP =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M12 3v11" />' +
+  '<polyline points="7.5 9.5 12 14 16.5 9.5" />' +
+  '<path d="M4.5 18.5h15" />' +
+  "</svg>";
+
+function syncRescanBtn() {
+  if (!rescanBtn) return;
+  const role = IS_MOBILE && availableRelease ? "update" : "tracks";
+
+  // Мигание: включаем, пока выпуск ждёт нажатия. На компьютере не мигаем —
+  // там своя логика, и лишнее движение в шапке раздражает.
+  const shouldBlink = role === "update";
+  rescanBtn.classList.toggle("is-blinking", shouldBlink);
+
+  if (role === rescanBtnRole) return;
+  rescanBtnRole = role;
+
+  if (role === "update") {
+    rescanBtn.title = "Обновить приложение";
+    rescanBtn.setAttribute("aria-label", "Обновить приложение");
+    rescanBtn.innerHTML = ICON_UPDATE_APP;
+  } else {
+    rescanBtn.title = "Обновить список треков";
+    rescanBtn.setAttribute("aria-label", "Обновить список треков");
+    rescanBtn.innerHTML = ICON_RESCAN;
   }
+}
+
+function emitUpdateUi() {
+  // Кнопку в шапке не прячем и не создаём заново — у неё теперь другая
+  // роль: на телефоне она обновляет приложение, когда выпуск скачан.
+  // Достаточно перечитать подпись и включить/выключить мигание.
+  syncRescanBtn();
 
   // Плашка висит, пока версия ждёт — независимо от того, играет музыка
   // или стоит на паузе. Раньше она показывалась только при играющей
@@ -6897,12 +6961,6 @@ function registerServiceWorker() {
     }
   });
   window.addEventListener("online", () => setTimeout(() => pollRelease(), 600));
-  document.getElementById("updateHeaderBtn")?.addEventListener("click", () => {
-    if (!availableRelease) return;
-    // Гость сам попросил — применяем, даже если музыка играет:
-    // позиция сохранится и вернётся после перезагрузки
-    applyUpdateNow();
-  });
 }
 
 
