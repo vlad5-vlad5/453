@@ -7,7 +7,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Билет военный [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 0
     },
     {
       "id": "tracks/chanson/Диплом в кармане [sunodownloaderpro].mp3",
@@ -16,7 +17,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Диплом в кармане [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 1
     },
     {
       "id": "tracks/chanson/Крестины сына (1).mp3",
@@ -25,7 +27,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Крестины сына (1).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 2
     },
     {
       "id": "tracks/chanson/Крестины сына (2).mp3",
@@ -34,7 +37,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Крестины сына (2).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 3
     },
     {
       "id": "tracks/chanson/Крестины сына.mp3",
@@ -43,7 +47,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Крестины сына.mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 4
     },
     {
       "id": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro] (1).mp3",
@@ -52,7 +57,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro] (1).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 5
     },
     {
       "id": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro].mp3",
@@ -61,7 +67,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 6
     },
     {
       "id": "tracks/chanson/Падающая звезда [sunodownloaderpro] (1).mp3",
@@ -70,7 +77,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Падающая звезда [sunodownloaderpro] (1).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 7
     },
     {
       "id": "tracks/chanson/Падающая звезда [sunodownloaderpro].mp3",
@@ -79,7 +87,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Падающая звезда [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 8
     },
     {
       "id": "tracks/chanson/Первый звонок в голове [sunodownloaderpro].mp3",
@@ -88,7 +97,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Первый звонок в голове [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 9
     },
     {
       "id": "tracks/chanson/Первый шаг за воротами [sunodownloaderpro].mp3",
@@ -97,7 +107,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Первый шаг за воротами [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 10
     },
     {
       "id": "tracks/chanson/Поезд на север [sunodownloaderpro].mp3",
@@ -106,7 +117,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Поезд на север [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 11
     },
     {
       "id": "tracks/chanson/Пролети, метеор [sunodownloaderpro].mp3",
@@ -115,7 +127,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Пролети, метеор [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 12
     },
     {
       "id": "tracks/chanson/Свадьба в крови [sunodownloaderpro] (1).mp3",
@@ -124,7 +137,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Свадьба в крови [sunodownloaderpro] (1).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 13
     },
     {
       "id": "tracks/chanson/Свадьба в крови [sunodownloaderpro].mp3",
@@ -133,7 +147,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Свадьба в крови [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 14
     },
     {
       "id": "tracks/chanson/Свет в коридоре [sunodownloaderpro].mp3",
@@ -142,7 +157,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Свет в коридоре [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 15
     },
     {
       "id": "tracks/chanson/Свет в коридоре.mp3",
@@ -151,7 +167,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Свет в коридоре.mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 16
     },
     {
       "id": "tracks/chanson/Три куста цветов.m4a",
@@ -160,7 +177,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Три куста цветов.m4a",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 17
     },
     {
       "id": "tracks/chanson/Фотография в кошельке [sunodownloaderpro].mp3",
@@ -169,7 +187,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Фотография в кошельке [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 18
     },
     {
       "id": "tracks/chanson/Юбилей отца, а я за стеной (1).mp3",
@@ -178,7 +197,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Юбилей отца, а я за стеной (1).mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 19
     },
     {
       "id": "tracks/chanson/Юбилей отца, а я за стеной.mp3",
@@ -187,7 +207,8 @@
       "genre": "chanson",
       "src": "tracks/chanson/Юбилей отца, а я за стеной.mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 20
     },
     {
       "id": "tracks/disco/Atlantis Is Calling [sunodownloaderpro] (1).mp3",
@@ -340,26 +361,6 @@
       "order": 14
     },
     {
-      "id": "tracks/disco/Не уходи, Марина [sunodownloaderpro].mp3",
-      "title": "Не уходи, Марина",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Не уходи, Марина [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 15
-    },
-    {
-      "id": "tracks/disco/Танцуй со мной [sunodownloaderpro] (1).mp3",
-      "title": "Танцуй со мною",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Танцуй со мной [sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 16
-    },
-    {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
       "title": "Heartbeat of the City",
       "artist": "Моя коллекция",
@@ -367,17 +368,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 17
-    },
-    {
-      "id": "tracks/disco/Танцуй со мной [sunodownloaderpro].mp3",
-      "title": "Танцуй со мной",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Танцуй со мной [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 18
+      "order": 15
     },
     {
       "id": "tracks/discodacha/Гуляй, душа [sunodownloaderpro].mp3",
@@ -387,7 +378,7 @@
       "src": "tracks/discodacha/Гуляй, душа [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 0
     },
     {
       "id": "tracks/discodacha/Сожги мосты [sunodownloaderpro].mp3",
@@ -397,17 +388,17 @@
       "src": "tracks/discodacha/Сожги мосты [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 1
     },
     {
       "id": "tracks/discodacha/Танцуй со мной [sunodownloaderpro].mp3",
-      "title": "Ты танцуй со мной",
+      "title": "Танцуй со мной",
       "artist": "Моя коллекция",
       "genre": "discodacha",
       "src": "tracks/discodacha/Танцуй со мной [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 2
     },
     {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
@@ -417,7 +408,7 @@
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 3
     },
     {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
@@ -427,7 +418,7 @@
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 11
+      "order": 4
     },
     {
       "id": "tracks/discodacha/Цыганочка, глаза-огни [sunodownloaderpro].mp3",
@@ -437,7 +428,107 @@
       "src": "tracks/discodacha/Цыганочка, глаза-огни [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
+      "order": 5
+    },
+    {
+      "id": "tracks/discodacha/Гуляй, моя душа [sunodownloaderpro].mp3",
+      "title": "Гуляй, моя душа",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Гуляй, моя душа [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 6
+    },
+    {
+      "id": "tracks/discodacha/Гуляй, пока молодая [sunodownloaderpro].mp3",
+      "title": "Гуляй, пока молодая",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Гуляй, пока молодая [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 7
+    },
+    {
+      "id": "tracks/discodacha/Какая ты красотка [sunodownloaderpro].mp3",
+      "title": "Какая ты красотка",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Какая ты красотка [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 8
+    },
+    {
+      "id": "tracks/discodacha/Наливайте вино [sunodownloaderpro].mp3",
+      "title": "Наливайте вино",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Наливайте вино [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 9
+    },
+    {
+      "id": "tracks/discodacha/Не уходи, Марина [sunodownloaderpro].mp3",
+      "title": "Не уходи, Марина",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Не уходи, Марина [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 10
+    },
+    {
+      "id": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
+      "title": "Разгуляйся, душа моя",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 11
+    },
+    {
+      "id": "tracks/discodacha/Танцуй со мной [sunodownloaderpro] (1).mp3",
+      "title": "Танцуй со мною",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Танцуй со мной [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
       "order": 12
+    },
+    {
+      "id": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
+      "title": "Ты моя радость",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 13
+    },
+    {
+      "id": "tracks/discodacha/Ты танцуй со мной [sunodownloaderpro].mp3",
+      "title": "Ты танцуй со мной",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Ты танцуй со мной [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 14
+    },
+    {
+      "id": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
+      "title": "Шоколадный зайчик",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 15
     },
     {
       "id": "tracks/ruspop/Маленькая девочка [sunodownloaderpro].mp3",
@@ -746,7 +837,8 @@
       "genre": "other",
       "src": "tracks/other/Самогонка.mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 0
     },
     {
       "id": "tracks/guests/Paper Crown [sunodownloaderpro].mp3",
@@ -755,7 +847,8 @@
       "genre": "guests",
       "src": "tracks/guests/Paper Crown [sunodownloaderpro].mp3",
       "cover": null,
-      "duration": "--:--"
+      "duration": "--:--",
+      "order": 0
     }
   ]
 }
