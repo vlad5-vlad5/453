@@ -53,6 +53,20 @@ const EQ_PRESETS = {
 const MASTER_BOOST_DB = 6;
 const MASTER_BOOST = Math.pow(10, MASTER_BOOST_DB / 20); // ≈ 2.0
 
+// Версия сборки: берём из ?v= у собственного тега script. Это единственный
+// способ узнать, какой именно файл реально загрузил браузер: service worker
+// может отдать старую оболочку из кэша, и тогда release.json совпадает,
+// а код на экране — прошлогодний.
+const BUILD_TAG = (() => {
+  try {
+    const me = document.currentScript || Array.from(document.scripts).find((s) => /script\.js/.test(s.src));
+    const v = me && me.src ? new URL(me.src, window.location.href).searchParams.get("v") : null;
+    return v || "dev";
+  } catch {
+    return "dev";
+  }
+})();
+
 const IS_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
 
 function loadJSON(key, fallback) {
@@ -6423,6 +6437,11 @@ function emitReleaseDebug() {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — скачан и готов к применению.`;
   } else if (mismatch) {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — выкачиваем…`;
+  } else {
+    // Совпадает — показываем, что работает, и какая сборка загружена.
+    // Без этого на телефоне невозможно понять, свежий ли код на самом деле:
+    // цифра в release.json одна и та же, а файлы могут быть из старого кэша.
+    text.textContent = `Версия «${currentRelease || "неизвестна"}» · сборка ${BUILD_TAG}`;
   }
   updateReleasePanel();
 }
@@ -6508,6 +6527,55 @@ function applyUpdateNow() {
     // Небольшая пауза, чтобы SW успел записать маркер версии
     setTimeout(() => location.reload(), 250);
   });
+}
+
+// Самовосстановление, когда обновление застряло.
+//
+// Бывает так: на сайте уже новый выпуск, service worker его даже скачал,
+// но применить не может — например, старый service worker не отвечает на
+// APPLY_RELEASE или кэш контролируется другой вкладкой. Гость неделями
+// видит старый код, а приложение уверяет, что всё свежее.
+//
+// Лечим жёстко: если версия на сайте отличается от нашей больше RECOVER_AFTER
+// и за это время применить её так и не удалось — перезагружаемся в новую
+// версию сами. Место в треке сохраняется тем же путём, что и при обычном
+// обновлении, музыка не рвётся: проверяем только на паузе.
+const RECOVER_AFTER = 30 * 60 * 1000; // полчаса — уже точно не «просто медленно»
+let stuckSince = null;
+
+function recoverStuckUpdate() {
+  if (!lastCheckedRelease) return;
+  if (!currentRelease) return;
+  if (lastCheckedRelease === currentRelease) {
+    stuckSince = null;
+    return;
+  }
+  // Музыка играет — не трогаем, дождёмся паузы
+  if (!canApplyUpdateSilently()) return;
+  if (!stuckSince) {
+    stuckSince = Date.now();
+    return;
+  }
+  if (Date.now() - stuckSince < RECOVER_AFTER) return;
+
+  // На сайте новее, а применить не вышло за полчаса — перезагружаемся.
+  // Кэш оболочки обновится при следующем запуске уже по свежему sw.js.
+  try {
+    localStorage.setItem(
+      LS_UPDATE_RESTORE,
+      JSON.stringify({
+        trackId: state.currentTrackId || null,
+        trackTime: Number(audio.currentTime) || 0,
+        genre: state.tiles ? null : state.genre,
+        at: Date.now(),
+      })
+    );
+  } catch {
+    // приватный режим — просто перезагрузимся
+  }
+  stuckSince = null;
+  showToast("Обновляем приложение до последней версии…");
+  setTimeout(() => location.reload(), 400);
 }
 
 // Автоматическое применение в безопасный момент.
@@ -6648,13 +6716,99 @@ function registerServiceWorker() {
     });
   }
 
+  // Прямое чтение release.json с сайта, мимо service worker.
+  //
+  // Зачем: сообщения SW доходят до страницы, только если она им управляется.
+  // При первом визите, после установки на рабочий стол и в Chrome при
+  // обновлении service worker контроллер бывает null — SW отправляет
+  // «вышло обновление», а страница этого не слышит. Гость не видит ни
+  // баннера, ни кнопки, хотя версия на сайте уже новая.
+  //
+  // Этот запрос идёт напрямую в сеть и не зависит от SW вовсе.
+  async function fetchDeployedReleaseDirect() {
+    try {
+      const url = new URL("release.json", window.location.href);
+      url.searchParams.set("t", String(Date.now()));
+      const res = await fetch(url.href, { cache: "no-store", credentials: "same-origin" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const value = data && data.release;
+      if (value === undefined || value === null) return null;
+      return String(value).trim() || null;
+    } catch {
+      // офлайн или сеть недоступна — не беда, попробуем в следующий раз
+      return null;
+    }
+  }
+
   async function pollRelease() {
+    // Два независимых пути проверки. Это принципиально:
+    //
+    // checkRelease() ждёт ответа service worker до 6 секунд. Если SW молчит
+    // (не управляет страницей, старый, зависший), раньше всё это время
+    // гость не видел ни баннера, ни кнопки, а звук при этом уже играл.
+    // Ждать SW в одном Promise.all нельзя: он тормозит весь результат
+    // до своего таймаута.
+    //
+    // Поэтому прямой запрос release.json применяется САМ, не дожидаясь SW.
+    // А ответ SW, если придёт позже, уточнит состояние.
+    const directPromise = fetchDeployedReleaseDirect().then(applyDeployedRelease);
+
     const status = await checkRelease();
-    if (!status) return;
-    if (status.current) currentRelease = status.current;
-    if (status.available) availableRelease = status.available;
-    // «Что сейчас опубликовано на сайте» SW возвращает в поле deployed
-    if (status.deployed) lastCheckedRelease = status.deployed;
+    if (status) {
+      if (status.current) currentRelease = status.current;
+      if (status.available) availableRelease = status.available;
+      // «Что сейчас опубликовано на сайте» SW возвращает в поле deployed
+      if (status.deployed) lastCheckedRelease = status.deployed;
+      emitUpdateUi();
+      tryApplyUpdateSilently();
+    }
+
+    await directPromise;
+  }
+
+  // Какую версию гость видит на самом деле — читаем прямо из Cache Storage.
+  //
+  // Service worker пишет номер применённого выпуска в кэш «neurodoza-meta»
+  // под именем «./.current-release». Этот кэш странице доступен: Cache API
+  // не требует, чтобы SW отвечал на сообщения. Значит версию можно узнать
+  // даже если SW молчит, завис или не управляет страницей.
+  //
+  // Без этого получался ложный баннер: пока SW не ответил, текущая версия
+  // была неизвестна, и любое совпадение выглядело как «на сайте новее».
+  async function readCurrentReleaseFromCache() {
+    try {
+      if (!("caches" in window)) return null;
+      const meta = await caches.open("neurodoza-meta");
+      const res = await meta.match("./.current-release");
+      if (!res) return null;
+      const text = (await res.text()).trim();
+      return text || null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Применяем номер, прочитанный напрямую с сайта, не дожидаясь service worker
+  async function applyDeployedRelease(deployed) {
+    if (!deployed) return;
+    if (!currentRelease) {
+      // Версию берём из кэша: его пишет service worker при каждом
+      // применении. Если кэша нет вовсе — гость впервые на сайте,
+      // и код пришёл прямо из сети, значит он равен выпущенному.
+      const cached = await readCurrentReleaseFromCache();
+      if (cached) {
+        currentRelease = cached;
+      } else if (!(navigator.serviceWorker && navigator.serviceWorker.controller)) {
+        currentRelease = deployed;
+      }
+    }
+    lastCheckedRelease = deployed;
+    // На сайте новее, чем у нас — показываем баннер. Если текущая версия
+    // так и осталась неизвестной, не гадаем: пусть ответит service worker.
+    if (!availableRelease && currentRelease && deployed !== currentRelease) {
+      availableRelease = deployed;
+    }
     emitUpdateUi();
     tryApplyUpdateSilently();
   }
@@ -6680,9 +6834,13 @@ function registerServiceWorker() {
     // всё равно не вышел бы
     chimeWhenVisible();
     pollReleaseThrottled();
+    // Долго висим на старой версии — выходим из этого состояния сами
+    recoverStuckUpdate();
   });
   setInterval(() => {
-    if (!document.hidden) pollReleaseThrottled();
+    if (document.hidden) return;
+    pollReleaseThrottled();
+    recoverStuckUpdate();
   }, MIN_POLL_GAP);
 
   navigator.serviceWorker
