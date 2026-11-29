@@ -631,16 +631,6 @@
       "order": 20
     },
     {
-      "id": "tracks/ruspop/Неоновый дождь [sunodownloaderpro].mp3",
-      "title": "Неоновый дождь",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Неоновый дождь [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 21
-    },
-    {
       "id": "tracks/ruspop/Оставь мне свет [sunodownloaderpro].mp3",
       "title": "Оставь мне свет",
       "artist": "Ирина Дуб.цова",
@@ -648,7 +638,7 @@
       "src": "tracks/ruspop/Оставь мне свет [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 22
+      "order": 21
     },
     {
       "id": "tracks/ruspop/Ритм столицы [sunodownloaderpro] (1).mp3",
@@ -658,7 +648,7 @@
       "src": "tracks/ruspop/Ритм столицы [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 23
+      "order": 22
     },
     {
       "id": "tracks/ruspop/Танцуем под луной [sunodownloaderpro] (1).mp3",
@@ -668,7 +658,7 @@
       "src": "tracks/ruspop/Танцуем под луной [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 24
+      "order": 23
     },
     {
       "id": "tracks/ruspop/Твой яд [sunodownloaderpro].mp3",
@@ -678,7 +668,7 @@
       "src": "tracks/ruspop/Твой яд [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 25
+      "order": 24
     },
     {
       "id": "tracks/ruspop/Ты мой кислород [sunodownloaderpro] (1).mp3",
@@ -688,7 +678,7 @@
       "src": "tracks/ruspop/Ты мой кислород [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 26
+      "order": 25
     },
     {
       "id": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
@@ -698,7 +688,7 @@
       "src": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 27
+      "order": 26
     },
     {
       "id": "tracks/ruspop/Цифровой шум [sunodownloaderpro] (1).mp3",
@@ -706,6 +696,16 @@
       "artist": "Niletoo",
       "genre": "ruspop",
       "src": "tracks/ruspop/Цифровой шум [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 27
+    },
+    {
+      "id": "tracks/ruspop/Неоновый дождь [sunodownloaderpro].mp3",
+      "title": "Неоновый дождь",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Неоновый дождь [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 28
