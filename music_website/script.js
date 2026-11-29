@@ -6005,12 +6005,79 @@ function canApplyUpdateSilently() {
 // и гость не понимал, почему обновиться «само» не получается.
 let updateNoticeEl = null;
 
+// Мягкий двойной сигнал «динь-динь» — как уведомление в мессенджере.
+// Синтез на лету: файл не нужен, весит ноль байт. Два тона вверх
+// (880 → 1175 Гц), у каждого плавные вход и выход, чтобы не было щелчков.
+// Громкость ниже музыки: сигнал на уровне песни звучит резко и пугает.
+let updateChimePlayed = false;
+let chimeCtx = null;
+
+function playUpdateChime() {
+  if (updateChimePlayed) return;
+  updateChimePlayed = true;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  try {
+    // Отдельный контекст: основной движок создаётся лениво и при
+    // выключенном эквалайзере его может не быть вовсе
+    if (!chimeCtx) chimeCtx = new AudioCtx();
+    const ctx = chimeCtx;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+
+    // Не громче четверти уровня приложения: гость слушает музыку,
+    // а не ждёт громкого уведомления
+    const peak = Math.max(0.06, Math.min(0.35, appVolume * 0.35));
+    const now = ctx.currentTime + 0.02;
+
+    const tones = [
+      { freq: 880, start: 0, dur: 0.13 },
+      { freq: 1175, start: 0.22, dur: 0.16 },
+    ];
+
+    tones.forEach(({ freq, start, dur }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+
+      const t0 = now + start;
+      const t1 = t0 + dur;
+      // Плавное нарастание и затухание — без резких краёв
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(peak, t0 + 0.015);
+      gain.gain.setValueAtTime(peak, t1 - 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t1 + 0.02);
+    });
+  } catch {
+    // Звук не сыграет — совсем не страшно, баннер всё равно покажем
+  }
+}
+
+// Сигнал должен сработать один раз за сессию и только когда гость
+// может его услышать: на скрытой вкладке страница заморожена, звук
+// всё равно не выйдет. Ждём, пока экран включат.
+function chimeWhenVisible() {
+  if (updateChimePlayed) return;
+  if (document.hidden) return;
+  playUpdateChime();
+}
+
 function showUpdateNotice() {
   if (updateNoticeEl) return;
   const el = document.createElement("div");
   el.className = "update-notice";
   el.innerHTML =
-    '<span class="update-notice-text">Вышло обновление приложения</span>' +
+    '<div class="update-notice-body">' +
+      '<strong class="update-notice-title">Обновите, пожалуйста, приложение</strong>' +
+      '<span class="update-notice-text">Чтобы получить новую НейроДозу для зарядки музыкой</span>' +
+    '</div>' +
     '<button type="button" class="update-notice-btn">Обновить</button>';
   el.querySelector(".update-notice-btn").addEventListener("click", () => {
     // Гость сам попросил — применяем сразу, сохранив место в треке
@@ -6018,6 +6085,7 @@ function showUpdateNotice() {
   });
   document.body.appendChild(el);
   updateNoticeEl = el;
+  chimeWhenVisible();
 }
 
 function hideUpdateNotice() {
@@ -6603,7 +6671,12 @@ function registerServiceWorker() {
 
   pollReleaseThrottled();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) pollReleaseThrottled();
+    if (document.hidden) return;
+    // Вернулись на экран: если баннер об обновлении уже ждёт, самое время
+    // подать сигнал — при выключенном экране страница заморожена и звук
+    // всё равно не вышел бы
+    chimeWhenVisible();
+    pollReleaseThrottled();
   });
   setInterval(() => {
     if (!document.hidden) pollReleaseThrottled();

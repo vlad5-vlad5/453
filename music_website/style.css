@@ -2862,18 +2862,33 @@ body:not([data-theme]) .aurora-theme {
   animation: toastIn 0.22s ease;
 }
 
-.update-notice-text {
-  color: #fff;
-  font-size: 0.86rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.update-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
+.update-notice-title {
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.update-notice-text {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Кнопка мягко пульсирует свечением: заметно, но не раздражает.
+   Резкое мигание при чтении утомляет, а людям с чувствительностью
+   к движению просто неприятно. */
 .update-notice-btn {
   flex-shrink: 0;
-  padding: 7px 14px;
+  padding: 8px 15px;
   border: none;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -2883,6 +2898,27 @@ body:not([data-theme]) .aurora-theme {
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.18s ease, transform 0.18s ease;
+  animation: updatePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes updatePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 92, 255, 0.55);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(124, 92, 255, 0);
+    filter: brightness(1.12);
+  }
+}
+
+/* Кому анимации мешают — кнопка просто светится ровно */
+@media (prefers-reduced-motion: reduce) {
+  .update-notice-btn {
+    animation: none;
+    box-shadow: 0 0 14px rgba(124, 92, 255, 0.5);
+  }
 }
 
 .update-notice-btn:hover {
@@ -3851,10 +3887,24 @@ body:not([data-theme]) .aurora-theme {
     right: 14px;
     transform: none;
     max-width: none;
+    /* На узком экране кнопка уходит под текст: иначе строка
+       «Обновите, пожалуйста, приложение» ломается вчетверо */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 12px 12px 12px 14px;
+  }
+
+  .update-notice-btn {
+    width: 100%;
+  }
+
+  .update-notice-title {
+    font-size: 0.85rem;
   }
 
   .update-notice-text {
-    white-space: normal;
+    font-size: 0.75rem;
     line-height: 1.25;
   }
 
