@@ -6066,6 +6066,11 @@ function playUpdateChime() {
 function chimeWhenVisible() {
   if (updateChimePlayed) return;
   if (document.hidden) return;
+  // Звук и баннер — неразрывная пара. Сигнал без баннера только путает:
+  // гость слышит «динь-динь», ищет глазами, что случилось, и ничего
+  // не находит. Раньше вызывалось безусловно при включении экрана.
+  if (!updateNoticeEl) return;
+  if (!availableRelease) return;
   playUpdateChime();
 }
 
@@ -6113,9 +6118,11 @@ function emitUpdateUi() {
         ? "Обновить приложение (музыка прервётся и продолжится с того же места)"
         : "Обновить приложение";
     }
-    // Плашка висит, только пока версия ждёт и музыка играет.
-    // На паузе обновление применится само, и плашка уже не нужна.
-    if (has && state.isPlaying) showUpdateNotice();
+    // Плашка висит, пока версия ждёт — независимо от того, играет музыка
+    // или стоит на паузе. Раньше она показывалась только при играющей
+    // музыке и тут же убиралась при первом же обновлении интерфейса:
+    // гость слышал сигнал, но ничего не видел.
+    if (has) showUpdateNotice();
     else hideUpdateNotice();
   }
 
@@ -6593,17 +6600,13 @@ function registerServiceWorker() {
     if (data.type === "UPDATE_READY") {
       // SW скачал новую версию: она ждёт, когда её применят
       availableRelease = data.release || null;
+      // emitUpdateUi сам покажет плашку, раз версия ждёт
       emitUpdateUi();
-      if (availableRelease) {
-        if (canApplyUpdateSilently()) {
-          // Слушать ещё не начали — применяем сразу, ничего не теряем
-          tryApplyUpdateSilently();
-        } else {
-          // Играет музыка — не рвём её, но и не прячем новость:
-          // плашка висит, пока гость не поставит паузу или не нажмёт кнопку
-          showUpdateNotice();
-        }
-      }
+      if (!availableRelease) return;
+      // Слушать ещё не начали — применяем сразу, ничего не теряем.
+      // Играет музыка — не рвём её: плашка уже на экране и ждёт паузы
+      // или нажатия кнопки, а сигнал прозвучит вместе с ней.
+      tryApplyUpdateSilently();
     }
   });
 
