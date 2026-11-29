@@ -531,6 +531,16 @@
       "order": 10
     },
     {
+      "id": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
+      "title": "Неоновые сны о тебе",
+      "artist": "Filatov&Kara.s",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 11
+    },
+    {
       "id": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
       "title": "Маленькая девочка (1)",
       "artist": "Ольга Буз.ова",
@@ -538,7 +548,7 @@
       "src": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 11
+      "order": 12
     },
     {
       "id": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
@@ -548,7 +558,7 @@
       "src": "tracks/ruspop/Забери меня с собой [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 12
+      "order": 13
     },
     {
       "id": "tracks/ruspop/На репите [sunodownloaderpro] (1).mp3",
@@ -558,7 +568,7 @@
       "src": "tracks/ruspop/На репите [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 13
+      "order": 14
     },
     {
       "id": "tracks/ruspop/Гравитация [sunodownloaderpro] (1).mp3",
@@ -568,7 +578,7 @@
       "src": "tracks/ruspop/Гравитация [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 14
+      "order": 15
     },
     {
       "id": "tracks/ruspop/Не твоя игрушка [sunodownloaderpro].mp3",
@@ -578,7 +588,7 @@
       "src": "tracks/ruspop/Не твоя игрушка [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 15
+      "order": 16
     },
     {
       "id": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro] (1).mp3",
@@ -586,16 +596,6 @@
       "artist": "Filatov&Kara.s",
       "genre": "ruspop",
       "src": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 16
-    },
-    {
-      "id": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
-      "title": "Неоновые сны о тебе",
-      "artist": "Filatov&Kara.s",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 17
