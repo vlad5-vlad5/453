@@ -35,6 +35,7 @@ const LS_COMMENTS_MAP = "soundwave_comments_map_v1";
 const LS_USERNAME = "soundwave_username_v1";
 const LS_CLIENT_ID = "soundwave_client_id_v1";
 const LS_EQ = "soundwave_eq_v1";
+const LS_DEFAULT_EQ_APPLIED = "soundwave_default_eq_v1";
 
 const EQ_PRESETS = {
   flat: { bassBoost: false, surround: false, bass: 0, mid: 0, treble: 0 },
@@ -110,6 +111,36 @@ const state = {
     ...loadJSON(LS_EQ, {}),
   },
 };
+
+// Что слышит человек, который зашёл впервые.
+// «Диско / ДипХаус» — самый выигрышный режим для этой коллекции: он
+// поднимает низ и добавляет объём, поэтому новый гость сразу слышит
+// сочный звук, а не плоский «Оригинал». Как только он сам выберет
+// другой режим, наш больше не применяется — выбор человека важнее.
+const DEFAULT_EQ_PRESET = "club";
+
+let defaultEqAppliedThisVisit = false;
+
+function applyDefaultEqForNewcomer() {
+  if (loadJSON(LS_EQ, null)) return false; // настройки уже есть — не трогаем
+  try {
+    if (localStorage.getItem(LS_DEFAULT_EQ_APPLIED) === "1") return false;
+  } catch {
+    // приватный режим — флага нет, применим в этот раз
+  }
+  const preset = EQ_PRESETS[DEFAULT_EQ_PRESET];
+  if (!preset) return false;
+
+  state.eq = { ...preset, preset: DEFAULT_EQ_PRESET };
+  saveJSON(LS_EQ, state.eq);
+  try {
+    localStorage.setItem(LS_DEFAULT_EQ_APPLIED, "1");
+  } catch {
+    // приватный режим
+  }
+  defaultEqAppliedThisVisit = true;
+  return true;
+}
 
 // DOM-элементы
 const audio = document.getElementById("audioPlayer");
@@ -4325,7 +4356,13 @@ function playTrack(trackId) {
 
   // Анализатор подключаем всегда (это не меняет звук, пока эквалайзер выключен)
   ensureSpectrumAnalyser();
-  if (isEqActive()) {
+  // Один раз за визит применяем режим по умолчанию к самому движку:
+  // сразу после загрузки страницы аудио-контекста ещё нет, создавать его
+  // без жеста пользователя нельзя — браузер заблокирует звук.
+  if (defaultEqAppliedThisVisit) {
+    defaultEqAppliedThisVisit = false;
+    applyEqSettings(true);
+  } else if (isEqActive()) {
     applyEqSettings(true);
   }
 
@@ -5088,6 +5125,11 @@ resetEqBtn?.addEventListener("click", () => {
   applyEqSettings(false);
   showToast("Настройки звука сброшены");
 });
+
+// Новый гость сразу слышит «Диско / ДипХаус», а не плоский звук
+if (applyDefaultEqForNewcomer()) {
+  showToast("Включён режим «Диско / ДипХаус» — можно сменить в настройках звука");
+}
 
 syncEqUI();
 
