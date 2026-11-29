@@ -391,16 +391,6 @@
       "order": 1
     },
     {
-      "id": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
-      "title": "Разгуляйся, душа моя",
-      "artist": "Моя коллекция",
-      "genre": "discodacha",
-      "src": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 2
-    },
-    {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
       "title": "Ты моя мелодия (1)",
       "artist": "Моя коллекция",
@@ -408,7 +398,7 @@
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 3
+      "order": 2
     },
     {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
@@ -416,6 +406,16 @@
       "artist": "Моя коллекция",
       "genre": "discodacha",
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 3
+    },
+    {
+      "id": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
+      "title": "Разгуляйся, душа моя",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 4
