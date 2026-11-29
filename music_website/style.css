@@ -1616,6 +1616,31 @@ body:not([data-theme]) .aurora-theme {
   transition: color 0.18s, background 0.18s;
 }
 
+/* Скачивание песни — только владельцу и только на компьютере.
+   Стоит рядом с длительностью, в нижней строке карточки: в углу обложки
+   уже живут порядок, переименование и удаление, и четвёртая кнопка
+   налезла бы на картинку. */
+.track-download-btn {
+  width: 26px;
+  height: 26px;
+  color: rgba(148, 226, 255, 0.8);
+}
+
+.track-download-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.track-download-btn:hover {
+  color: #fff;
+  background: rgba(6, 182, 212, 0.28);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+}
+
+.track-download-btn:active {
+  transform: scale(0.92);
+}
+
 .card-action-btn:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.14);
