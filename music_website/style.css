@@ -2981,6 +2981,14 @@ body:not([data-theme]) .aurora-theme {
     align-items: center;
     padding: 9px 11px;
     border-radius: 14px;
+    /* Карточки песен на телефоне — заметно прозрачнее, чем на компьютере:
+       сквозь них видно фон и обложки. -webkit-backdrop-filter нужен
+       для iPhone/iPad Safari, иначе размытия там не будет вовсе.
+       Плитки жанров и блок установки остаются прежними: они берут
+       --bg-card, а не это правило. */
+    background: rgba(8, 11, 20, 0.28);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
   }
 
   .track-card:hover {
