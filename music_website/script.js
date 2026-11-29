@@ -2326,6 +2326,231 @@ function findMetadataKey(meta, track) {
   return candidates.find(Boolean) || "";
 }
 
+// ============================================================================
+// Порядок песен внутри жанра
+// ============================================================================
+// Порядок задаёт владелец: тянет карточку за ручку или жмёт «выше/ниже».
+// Он пишется в tracks/tracks.json как поле order у каждого трека и поэтому
+// общий для всех: телефон, компьютер и друзья видят одинаковый список.
+// В браузере порядок тоже запоминается — на случай, если сохранить в
+// репозиторий не удалось (нет токена, лимит GitHub).
+//
+// Важно: без поля order список остаётся как раньше — по tracks.json и
+// по алфавиту из build_tracks_index.py. То есть старый порядок не меняется.
+
+const LS_TRACK_ORDER = "neurodoza_track_order";
+
+function loadLocalOrder() {
+  const value = loadJSON(LS_TRACK_ORDER, {});
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+function saveLocalOrder(map) {
+  saveJSON(LS_TRACK_ORDER, map);
+}
+
+// Путь трека в виде ключа: без префикса music_website/ и в одном регистре
+function orderKey(value) {
+  return String(value || "")
+    .replace(/\\/g, "/")
+    .replace(/^music_website\//i, "")
+    .trim()
+    .normalize("NFC")
+    .toLowerCase();
+}
+
+// Упорядоченный список треков одного жанра
+function orderedGenreList(genre) {
+  return state.tracks.filter((t) => t.genre === genre);
+}
+
+// Применяет сохранённый порядок к общему списку: треки с order встают
+// на свои места, остальные — следом в прежнем порядке.
+function applyTrackOrder() {
+  const local = loadLocalOrder();
+  const withOrder = [];
+  const withoutOrder = [];
+
+  for (const track of state.tracks) {
+    const fromIndex = Number.isFinite(Number(track.order)) ? Number(track.order) : null;
+    const localOrder = local[orderKey(track.id)];
+    const value = fromIndex != null ? fromIndex : Number.isFinite(localOrder) ? localOrder : null;
+    if (value == null) {
+      withoutOrder.push(track);
+    } else {
+      withOrder.push({ track, order: value });
+    }
+  }
+
+  if (withOrder.length === 0) return;
+
+  // Внутри жанра — по order, при равенстве сохраняем исходный порядок
+  withOrder.sort((a, b) => a.order - b.order);
+  const byGenre = new Map();
+  for (const item of withOrder) {
+    const list = byGenre.get(item.track.genre) || [];
+    list.push(item.track);
+    byGenre.set(item.track.genre, list);
+  }
+  for (const track of withoutOrder) {
+    const list = byGenre.get(track.genre) || [];
+    list.push(track);
+    byGenre.set(track.genre, list);
+  }
+
+  // Собираем итог: порядок жанров сохраняем таким, как он был в списке
+  const genreSequence = [];
+  for (const track of state.tracks) {
+    if (!genreSequence.includes(track.genre)) genreSequence.push(track.genre);
+  }
+  const result = [];
+  for (const genre of genreSequence) {
+    result.push(...(byGenre.get(genre) || []));
+  }
+  if (result.length === state.tracks.length) state.tracks = result;
+}
+
+// На локальном сервере /api/tracks собирает список заново и не отдаёт order,
+// поэтому читаем его из tracks.json напрямую и раздаём трекам по пути.
+async function mergeOrderFromIndex() {
+  try {
+    const res = await fetch(`tracks/tracks.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data.tracks)) return;
+    const orderByPath = new Map();
+    for (const entry of data.tracks) {
+      if (Number.isFinite(Number(entry.order))) {
+        orderByPath.set(orderKey(entry.id || entry.src), Number(entry.order));
+      }
+    }
+    if (orderByPath.size === 0) return;
+    for (const track of state.tracks) {
+      const value = orderByPath.get(orderKey(track.id));
+      if (value != null) track.order = value;
+    }
+  } catch {
+    // без порядка тоже работаем — останется алфавит
+  }
+}
+
+// Переставляет трек на новое место внутри его жанра.
+// Возвращает список жанра в новом порядке или null, если двигать некуда.
+function moveTrackWithinGenre(trackId, targetIndex) {
+  const track = state.tracks.find((t) => t.id === trackId);
+  if (!track) return null;
+
+  const genreList = orderedGenreList(track.genre);
+  const from = genreList.findIndex((t) => t.id === trackId);
+  if (from === -1) return null;
+
+  const to = Math.max(0, Math.min(genreList.length - 1, targetIndex));
+  if (to === from) return null;
+
+  genreList.splice(from, 1);
+  genreList.splice(to, 0, track);
+
+  // Расставляем order подряд: 0, 1, 2… — так значения остаются простыми
+  // и переживают пересборку tracks.json
+  genreList.forEach((t, index) => {
+    t.order = index;
+  });
+
+  // Переносим новый порядок в общий список
+  const others = state.tracks.filter((t) => t.genre !== track.genre);
+  const genreSequence = [];
+  for (const t of state.tracks) {
+    if (!genreSequence.includes(t.genre)) genreSequence.push(t.genre);
+  }
+  const rebuilt = [];
+  for (const g of genreSequence) {
+    if (g === track.genre) rebuilt.push(...genreList);
+    else rebuilt.push(...others.filter((t) => t.genre === g));
+  }
+  if (rebuilt.length === state.tracks.length) state.tracks = rebuilt;
+
+  return genreList;
+}
+
+// Сохраняет порядок жанра: сразу в браузере, затем — в tracks.json на GitHub
+async function persistGenreOrder(genreList, genre) {
+  const local = loadLocalOrder();
+  genreList.forEach((t, index) => {
+    local[orderKey(t.id)] = index;
+  });
+  saveLocalOrder(local);
+
+  if (state.serverMode) {
+    // Локальный сервер: order живёт только в браузере, файлы не трогаем
+    return { savedHere: true, savedEverywhere: false };
+  }
+
+  if (!getGithubToken()) {
+    return { savedHere: true, savedEverywhere: false, reason: "NO_TOKEN" };
+  }
+
+  const ok = await ghWriteGenreOrder(genre, genreList);
+  return { savedHere: true, savedEverywhere: ok, reason: ok ? null : "GITHUB" };
+}
+
+// Записывает order в tracks/tracks.json для одного жанра
+async function ghWriteGenreOrder(genre, genreList) {
+  const orderById = new Map(genreList.map((t, index) => [orderKey(t.id), index]));
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const info = await ghGetFile(TRACKS_INDEX_PATH);
+    if (!info || !info.content) return false;
+
+    let json;
+    try {
+      json = JSON.parse(decodeGithubContent(info.content));
+    } catch {
+      return false;
+    }
+    if (!Array.isArray(json.tracks)) return false;
+
+    let changed = false;
+    for (const entry of json.tracks) {
+      const key = orderKey(entry.id || entry.src);
+      if (!orderById.has(key)) continue;
+      const value = orderById.get(key);
+      if (entry.order !== value) {
+        entry.order = value;
+        changed = true;
+      }
+    }
+    // Порядок в самом файле тоже переставляем: вставляем песни жанра
+    // на место первой из них, чтобы соседние жанры не перемешались
+    const genreEntries = json.tracks.filter((e) => e.genre === genre);
+    if (genreEntries.length > 0) {
+      const firstIndex = json.tracks.findIndex((e) => e.genre === genre);
+      const rest = json.tracks.filter((e) => e.genre !== genre);
+      genreEntries.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+      // Сколько записей других жанров было до первой песни этого жанра
+      const before = json.tracks.slice(0, firstIndex).filter((e) => e.genre !== genre).length;
+      json.tracks = [...rest.slice(0, before), ...genreEntries, ...rest.slice(before)];
+      changed = true;
+    }
+    if (!changed) return true;
+
+    const content = encodeGithubContent(JSON.stringify({ tracks: json.tracks }, null, 2) + "\n");
+    const res = await fetch(ghContentsUrl(TRACKS_INDEX_PATH), {
+      method: "PUT",
+      headers: { ...ghHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Reorder tracks in ${genre}`,
+        content,
+        sha: info.sha,
+        branch: GITHUB_BRANCH,
+      }),
+    });
+    if (res.ok) return true;
+    if (res.status === 409 && attempt === 0) continue;
+    return false;
+  }
+  return false;
+}
+
 // --- Названия из metadata.json ---
 // tracks.json может отставать: раньше переименование писало только
 // в metadata.json, и новые названия не доезжали до других устройств.
@@ -3202,6 +3427,8 @@ async function loadTracksFromServer(notify = false) {
     if (Array.isArray(data.tracks)) {
       state.serverMode = true;
       state.tracks = data.tracks;
+      await mergeOrderFromIndex();
+      applyTrackOrder();
       modeBadge.textContent = "Заряди свой мозг музыкой";
       rescanBtn.classList.remove("hidden");
       syncOwnerControls();
@@ -3241,6 +3468,9 @@ async function loadTracksFromServer(notify = false) {
     } catch {
       // не критично: показываем названия из tracks.json
     }
+
+    // Порядок песен, заданный владельцем, важнее алфавита из файла
+    applyTrackOrder();
 
     renderAll();
 
@@ -3685,9 +3915,28 @@ function renderTracks() {
   emptyState.classList.add("hidden");
   syncGenreView();
 
+  // Позиция внутри своего жанра: по ней понимаем, доступны ли кнопки
+  // «выше» и «ниже» — на самой верхней и самой нижней они не нужны
+  const genrePositions = new Map();
+  for (const track of list) {
+    const pos = genrePositions.get(track.genre) || { index: 0, total: 0 };
+    pos.total += 1;
+    genrePositions.set(track.genre, pos);
+  }
+  const genreIndexById = new Map();
+  for (const track of list) {
+    const pos = genrePositions.get(track.genre);
+    genreIndexById.set(track.id, pos.index);
+    pos.index += 1;
+  }
+
   tracksGrid.innerHTML = list
     .map((track) => {
       const genreInfo = GENRES[track.genre] || { label: track.genre, icon: "♪" };
+      const position = genreIndexById.get(track.id) || 0;
+      const genreTotal = genrePositions.get(track.genre)?.total || 1;
+      const isFirst = position === 0;
+      const isLast = position === genreTotal - 1;
       const isCurrent = track.id === state.currentTrackId;
       const isPlayingCurrent = isCurrent && state.isPlaying;
       const isLiked = state.favorites.has(track.id);
@@ -3726,6 +3975,57 @@ function renderTracks() {
             </div>`
         : "";
 
+      // Кнопки порядка: только владельцу и только в списке одного жанра.
+      // В «Все песни» и «Избранном» порядок не двигаем — там своя логика.
+      const canReorder = showOwner && state.genre !== "all" && state.genre !== "favorites";
+      const orderButtonsHtml = canReorder
+        ? `<div class="track-order-btns">
+              <button
+                type="button"
+                class="track-order-btn"
+                data-action="move-up"
+                data-id="${escapeHtml(track.id)}"
+                title="Поднять выше"
+                aria-label="Поднять ${escapeHtml(track.title)} выше"
+                ${isFirst ? "disabled" : ""}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="track-order-btn"
+                data-action="move-down"
+                data-id="${escapeHtml(track.id)}"
+                title="Опустить ниже"
+                aria-label="Опустить ${escapeHtml(track.title)} ниже"
+                ${isLast ? "disabled" : ""}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+            </div>`
+        : "";
+
+      const dragHandleHtml = canReorder
+        ? `<button
+              type="button"
+              class="track-drag-handle"
+              data-action="drag"
+              data-id="${escapeHtml(track.id)}"
+              title="Перетащить, чтобы изменить порядок"
+              aria-label="Перетащить ${escapeHtml(track.title)}"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
+                <circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>
+                <circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>
+              </svg>
+            </button>`
+        : "";
+
       const renameTrackHtml = showOwner
         ? `<button
               type="button"
@@ -3761,7 +4061,11 @@ function renderTracks() {
         : "";
 
       return `
-        <article class="${cardClass}" data-id="${escapeHtml(track.id)}">
+        <article class="${cardClass}" data-id="${escapeHtml(track.id)}"${
+          canReorder ? ' draggable="false"' : ""
+        }>
+          ${orderButtonsHtml}
+          ${dragHandleHtml}
           ${renameTrackHtml}
           ${deleteTrackHtml}
           <div class="track-cover cover-${escapeHtml(track.genre)}" data-action="toggle" data-id="${escapeHtml(track.id)}">
@@ -4149,8 +4453,155 @@ tracksGrid.addEventListener("click", (e) => {
     openDeleteTrackModal(id);
   } else if (action === "toggle") {
     toggleTrack(id);
+  } else if (action === "move-up") {
+    e.stopPropagation();
+    shiftTrackOrder(id, -1);
+  } else if (action === "move-down") {
+    e.stopPropagation();
+    shiftTrackOrder(id, 1);
   }
 });
+
+// Сдвиг песни на одну позицию и сохранение нового порядка
+async function shiftTrackOrder(trackId, delta) {
+  const track = state.tracks.find((t) => t.id === trackId);
+  if (!track) return;
+
+  const genreList = orderedGenreList(track.genre);
+  const from = genreList.findIndex((t) => t.id === trackId);
+  if (from === -1) return;
+
+  const moved = moveTrackWithinGenre(trackId, from + delta);
+  if (!moved) return;
+
+  renderTracks();
+  await saveOrderAndReport(moved, track.genre);
+}
+
+// Показываем, где именно сохранился порядок: у всех или только здесь
+async function saveOrderAndReport(genreList, genre) {
+  tracksGrid.classList.add("is-saving");
+  try {
+    const result = await persistGenreOrder(genreList, genre);
+    if (result.savedEverywhere) {
+      showToast("Порядок сохранён — его увидят все");
+    } else if (result.reason === "NO_TOKEN") {
+      showToast("Порядок сохранён на этом устройстве. Для всех — вставьте токен GitHub в панели владельца");
+    } else {
+      showToast("Порядок сохранён на этом устройстве — повторите позже, когда GitHub ответит");
+    }
+  } catch (err) {
+    console.error(err);
+    showToast("Порядок сохранён на этом устройстве");
+  } finally {
+    tracksGrid.classList.remove("is-saving");
+  }
+}
+
+// --- Перетаскивание карточки за ручку ---
+// Работает и мышью, и пальцем: держим указатель на ручке, карточка следует
+// за ним, при отпускании встаёт на новое место.
+let dragState = null;
+
+tracksGrid.addEventListener("pointerdown", (e) => {
+  const handle = e.target.closest(".track-drag-handle");
+  if (!handle) return;
+  const card = handle.closest(".track-card");
+  if (!card) return;
+
+  e.preventDefault();
+  const id = handle.getAttribute("data-id");
+  if (!id) return;
+
+  dragState = {
+    id,
+    pointerId: e.pointerId,
+    startY: e.clientY,
+    moved: false,
+    targetIndex: -1,
+    cards: [...tracksGrid.querySelectorAll(".track-card")],
+  };
+  card.classList.add("is-dragging");
+  try {
+    handle.setPointerCapture(e.pointerId);
+  } catch {
+    // старые браузеры — обойдёмся без захвата
+  }
+});
+
+tracksGrid.addEventListener("pointermove", (e) => {
+  if (!dragState || e.pointerId !== dragState.pointerId) return;
+  // Небольшой порог: лёгкое дрожание пальца не должно считаться переносом
+  if (!dragState.moved && Math.abs(e.clientY - dragState.startY) < 6) return;
+  dragState.moved = true;
+
+  const draggedCard = tracksGrid.querySelector(".track-card.is-dragging");
+  if (!draggedCard) return;
+
+  // Ищем карточку под указателем и запоминаем, куда встанет
+  for (const card of dragState.cards) {
+    if (card === draggedCard) continue;
+    const rect = card.getBoundingClientRect();
+    const inside = e.clientY >= rect.top && e.clientY <= rect.bottom;
+    card.classList.toggle("is-drop-target", inside);
+    if (inside) {
+      const list = dragState.cards;
+      dragState.targetIndex = list.indexOf(card);
+    }
+  }
+});
+
+async function finishDrag(e) {
+  if (!dragState || (e && e.pointerId !== dragState.pointerId)) return;
+  const stateRef = dragState;
+  dragState = null;
+
+  const draggedCard = tracksGrid.querySelector(".track-card.is-dragging");
+  tracksGrid.querySelectorAll(".track-card.is-drop-target").forEach((c) =>
+    c.classList.remove("is-drop-target")
+  );
+  if (!draggedCard) return;
+
+  // Куда отпустили: если указатель между карточками — берём ближайшую
+  let target = stateRef.targetIndex;
+  if (target < 0) {
+    const cards = [...tracksGrid.querySelectorAll(".track-card")];
+    const y = e ? e.clientY : 0;
+    let best = null;
+    for (const card of cards) {
+      if (card === draggedCard) continue;
+      const rect = card.getBoundingClientRect();
+      const dist = Math.abs(y - (rect.top + rect.height / 2));
+      if (!best || dist < best.dist) best = { dist, card };
+    }
+    if (best) target = cards.indexOf(best.card);
+  }
+
+  draggedCard.classList.remove("is-dragging");
+
+  if (!stateRef.moved || target < 0) return;
+
+  const track = state.tracks.find((t) => t.id === stateRef.id);
+  if (!track) return;
+
+  // Переводим позицию в списке карточек в индекс внутри жанра:
+  // если открыт один жанр — это одно и то же, но так надёжнее
+  const cards = [...tracksGrid.querySelectorAll(".track-card")];
+  const targetCard = cards[target];
+  const targetId = targetCard && targetCard.getAttribute("data-id");
+  const genreList = orderedGenreList(track.genre);
+  const toIndex = genreList.findIndex((t) => t.id === targetId);
+  if (toIndex === -1) return;
+
+  const moved = moveTrackWithinGenre(stateRef.id, toIndex);
+  if (!moved) return;
+
+  renderTracks();
+  await saveOrderAndReport(moved, track.genre);
+}
+
+tracksGrid.addEventListener("pointerup", finishDrag);
+tracksGrid.addEventListener("pointercancel", finishDrag);
 
 // Смена обложки любого трека
 changeCoverInput.addEventListener("change", async (e) => {
