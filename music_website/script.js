@@ -2055,6 +2055,9 @@ function openOwnerPanel() {
   ownerPanel.classList.remove("hidden");
   renderOwnerPanel();
   refreshOwnerPanel();
+  // Заодно узнаём, сколько накопилось с последнего выпуска — это видно
+  // на плашке внизу и на кнопке выпуска
+  refreshPendingCommits();
 }
 
 function closeOwnerPanel() {
@@ -6036,6 +6039,57 @@ async function ghWriteRelease(nextRelease, sha) {
   return false;
 }
 
+// --- Что накопилось с последнего выпуска ---
+// Днём владелец пушит сколько угодно раз, а выпускает вечером один раз.
+// Чтобы вечером было видно смысл нажимать, считаем коммиты, которые
+// появились в репозитории после выпуска.
+
+let pendingCommits = null; // null — ещё не считали
+
+// Когда был выпуск: ищем коммит, который поднял номер в release.json
+async function ghFindReleaseCommit() {
+  try {
+    const res = await fetch(
+      `${GH_API}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/commits?path=${encodeURIComponent(RELEASE_PATH)}&per_page=1`,
+      { headers: ghHeaders(), cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const list = await res.json().catch(() => null);
+    const commit = Array.isArray(list) && list[0];
+    return commit && commit.commit && commit.commit.committer
+      ? commit.commit.committer.date
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+// Сколько коммитов появилось после выпуска (без учёта самого выпуска)
+async function ghCountPendingCommits() {
+  if (!getGithubToken()) return null;
+  const since = await ghFindReleaseCommit();
+  if (!since) return null;
+  try {
+    const res = await fetch(
+      `${GH_API}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/commits?since=${encodeURIComponent(since)}&per_page=100`,
+      { headers: ghHeaders(), cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const list = await res.json().catch(() => null);
+    if (!Array.isArray(list)) return null;
+    // Сам коммит выпуска тоже попадает в выборку — вычитаем его
+    return Math.max(0, list.length - 1);
+  } catch {
+    return null;
+  }
+}
+
+async function refreshPendingCommits() {
+  pendingCommits = await ghCountPendingCommits();
+  updateReleasePanel();
+  return pendingCommits;
+}
+
 // Проверяем, что на сайте лежит тот же код, что в репозитории. Сравниваем
 // метку версии у script.js и style.css: если Pages ещё не собрал, метка
 // в репозитории новее, чем на сайте.
@@ -6105,6 +6159,14 @@ async function publishRelease() {
       return;
     }
 
+    // Проверяем, есть ли вообще что выпускать: если за день ничего
+    // не пушили, номер поднимать незачем — гости скачали бы то же самое
+    const count = await refreshPendingCommits();
+    if (count === 0) {
+      showToast("С прошлого выпуска нового кода нет — выпускать нечего");
+      return;
+    }
+
     const next = nextReleaseNumber(info.release);
     if (next === info.release) {
       showToast("Номер не изменился — выпускать нечего");
@@ -6119,6 +6181,7 @@ async function publishRelease() {
     }
 
     lastCheckedRelease = next;
+    pendingCommits = 0;
     emitReleaseDebug();
     showToast(`Выпущено «${next}» — гости получат обновление на паузе`);
   } catch (err) {
@@ -6153,12 +6216,26 @@ function updateReleasePanel() {
   const deployed = lastCheckedRelease || shown;
   const waiting = Boolean(availableRelease);
 
-  if (waiting) {
-    text.textContent = `Готов к выпуску: на сайте «${deployed}», у вас «${shown}».`;
-  } else {
-    text.textContent = `Выпуск «${shown}». Новый код появится у гостей после нажатия.`;
+  // Что накопилось с последнего выпуска: владелец видит, есть ли смысл жать
+  let pending = "";
+  if (pendingCommits === null) pending = "";
+  else if (pendingCommits === 0) pending = " С прошлого выпуска нового кода нет.";
+  else {
+    const word = pendingCommits === 1 ? "изменение" : pendingCommits < 5 ? "изменения" : "изменений";
+    pending = ` Накопилось ${pendingCommits} ${word}.`;
   }
+
+  if (waiting) {
+    text.textContent = `Готов к выпуску: на сайте «${deployed}», у вас «${shown}».${pending}`;
+  } else {
+    text.textContent = `Выпуск «${shown}».${pending}`;
+  }
+
+  // Если за день ничего не менялось, выпускать нечего — кнопка это скажет
+  const nothingNew = pendingCommits === 0;
+  btn.disabled = releasePublishing || nothingNew;
   if (releasePublishing) btn.textContent = "Выпускаем…";
+  else if (nothingNew) btn.textContent = "Нового кода нет";
   else btn.textContent = `Выпустить ${nextReleaseNumber(deployed)}`;
 }
 
@@ -6270,10 +6347,16 @@ function applyUpdateNow() {
 }
 
 // Автоматическое применение в безопасный момент
+// Тихая установка — только когда гость действительно на паузе.
+// Раньше хватало «музыка не играет», и обновление могло перезагрузить
+// страницу, пока человек отвлёкся и трек кончился сам. Теперь ждём,
+// чтобы он сам поставил паузу — иначе выпуск останется ждать в кэше.
 function tryApplyUpdateSilently() {
   if (updateReloading) return;
   if (!availableRelease) return;
   if (!canApplyUpdateSilently()) return;
+  // У нового посетителя пауза «по умолчанию» — его перезагрузка никого не потревожит
+  if (!state.currentTrackId) return;
   applyUpdateNow();
 }
 
@@ -6407,15 +6490,26 @@ function registerServiceWorker() {
     tryApplyUpdateSilently();
   }
 
-  // Проверяем релиз при запуске, при возврате в приложение и раз в 5 минут.
-  // Это лёгкий запрос release.json — музыку и трафик не трогает.
-  pollRelease();
+  // Проверяем релиз при запуске, при возврате в приложение и раз в 20 минут.
+  // Это лёгкий запрос release.json — музыку не трогает. Реже проверяем
+  // намеренно: при частых выпусках каждое «увидел новый номер» тянет
+  // скачивание оболочки, а гость всё равно получит только последнюю версию.
+  const MIN_POLL_GAP = 20 * 60 * 1000;
+  let lastPollAt = 0;
+
+  async function pollReleaseThrottled() {
+    if (Date.now() - lastPollAt < MIN_POLL_GAP) return;
+    lastPollAt = Date.now();
+    await pollRelease();
+  }
+
+  pollReleaseThrottled();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) pollRelease();
+    if (!document.hidden) pollReleaseThrottled();
   });
   setInterval(() => {
-    if (!document.hidden) pollRelease();
-  }, 5 * 60 * 1000);
+    if (!document.hidden) pollReleaseThrottled();
+  }, MIN_POLL_GAP);
 
   navigator.serviceWorker
     .register("sw.js", { scope: "./" })
