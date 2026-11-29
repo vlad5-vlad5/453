@@ -681,21 +681,21 @@
       "order": 25
     },
     {
-      "id": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
-      "title": "Ты мой кислород",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 26
-    },
-    {
       "id": "tracks/ruspop/Цифровой шум [sunodownloaderpro] (1).mp3",
       "title": "Цифровой шум (1)",
       "artist": "Niletoo",
       "genre": "ruspop",
       "src": "tracks/ruspop/Цифровой шум [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 26
+    },
+    {
+      "id": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
+      "title": "Ты мой кислород",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Ты мой кислород [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 27
