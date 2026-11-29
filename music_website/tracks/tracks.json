@@ -371,6 +371,16 @@
       "order": 15
     },
     {
+      "id": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
+      "title": "Шоколадный зайчик",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 0
+    },
+    {
       "id": "tracks/discodacha/Гуляй, душа [sunodownloaderpro].mp3",
       "title": "Гуляй, душа",
       "artist": "Моя коллекция",
@@ -378,7 +388,7 @@
       "src": "tracks/discodacha/Гуляй, душа [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 0
+      "order": 1
     },
     {
       "id": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
@@ -388,7 +398,7 @@
       "src": "tracks/discodacha/Разгуляйся, душа моя [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 1
+      "order": 2
     },
     {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
@@ -398,7 +408,7 @@
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 2
+      "order": 3
     },
     {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
@@ -408,7 +418,7 @@
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 3
+      "order": 4
     },
     {
       "id": "tracks/discodacha/Цыганочка, глаза-огни [sunodownloaderpro].mp3",
@@ -418,7 +428,7 @@
       "src": "tracks/discodacha/Цыганочка, глаза-огни [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 5
     },
     {
       "id": "tracks/discodacha/Гуляй, моя душа [sunodownloaderpro].mp3",
@@ -428,7 +438,7 @@
       "src": "tracks/discodacha/Гуляй, моя душа [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 6
     },
     {
       "id": "tracks/discodacha/Гуляй, пока молодая [sunodownloaderpro].mp3",
@@ -438,7 +448,7 @@
       "src": "tracks/discodacha/Гуляй, пока молодая [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 7
     },
     {
       "id": "tracks/discodacha/Какая ты красотка [sunodownloaderpro].mp3",
@@ -448,7 +458,7 @@
       "src": "tracks/discodacha/Какая ты красотка [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 8
     },
     {
       "id": "tracks/discodacha/Наливайте вино [sunodownloaderpro].mp3",
@@ -458,7 +468,7 @@
       "src": "tracks/discodacha/Наливайте вино [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 9
     },
     {
       "id": "tracks/discodacha/Не уходи, Марина [sunodownloaderpro].mp3",
@@ -468,7 +478,7 @@
       "src": "tracks/discodacha/Не уходи, Марина [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 10
     },
     {
       "id": "tracks/discodacha/Танцуй со мной [sunodownloaderpro] (1).mp3",
@@ -478,7 +488,7 @@
       "src": "tracks/discodacha/Танцуй со мной [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 10
+      "order": 11
     },
     {
       "id": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
@@ -488,7 +498,7 @@
       "src": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 11
+      "order": 12
     },
     {
       "id": "tracks/discodacha/Сожги мосты [sunodownloaderpro].mp3",
@@ -498,7 +508,7 @@
       "src": "tracks/discodacha/Сожги мосты [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 12
+      "order": 13
     },
     {
       "id": "tracks/discodacha/Танцуй со мной [sunodownloaderpro].mp3",
@@ -508,7 +518,7 @@
       "src": "tracks/discodacha/Танцуй со мной [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 13
+      "order": 14
     },
     {
       "id": "tracks/discodacha/Ты танцуй со мной [sunodownloaderpro].mp3",
@@ -516,16 +526,6 @@
       "artist": "Моя коллекция",
       "genre": "discodacha",
       "src": "tracks/discodacha/Ты танцуй со мной [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 14
-    },
-    {
-      "id": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
-      "title": "Шоколадный зайчик",
-      "artist": "Моя коллекция",
-      "genre": "discodacha",
-      "src": "tracks/discodacha/Шоколадный зайчик [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 15
