@@ -3312,6 +3312,76 @@ function setDeleteProgress(text) {
   if (deleteProgress) deleteProgress.textContent = text || "";
 }
 
+// Скачивание песни владельцем.
+//
+// Почему через fetch + blob, а не просто <a href download>:
+// атрибут download браузер игнорирует, если сервер отдаёт файл с другим
+// именем/типом или с заголовком Content-Disposition. На GitHub Pages
+// поведение зависит от типа файла, и .m4a, например, открывается
+// в новой вкладке вместо сохранения. Через blob имя и расширение
+// задаём мы сами, и сохраняется ровно тот байтовый поток, что лежит
+// в репозитории — без обработки звука (бас-буст, 3D, громкость +6 дБ
+// живут только в Web Audio и в файл не попадают).
+//
+// Имя собираем из исполнителя и названия: владельцу нужен
+// «Моя коллекция — Билет военный.mp3», а не «Билет военный
+// [sunodownloaderpro].mp3» — служебные приписки в имени файла мешают.
+function downloadTrack(trackId) {
+  const track = state.tracks.find((t) => t.id === trackId);
+  if (!track) return;
+
+  // Путь к файлу. src — прямой путь внутри сайта, id совпадает с ним
+  // у большинства записей; repoPathForWrite отсекает внешние ссылки
+  // (http, data:, blob:), которые скачивать бессмысленно.
+  const src = String(track.src || track.id || "");
+  if (!src || /^(https?:|data:|blob:)/i.test(src)) {
+    showToast("Эту песню нельзя скачать — файл лежит не на сайте");
+    return;
+  }
+
+  // Расширение берём из исходного файла: .mp3, .m4a, .wav — что есть.
+  const extMatch = src.match(/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i);
+  const ext = extMatch ? extMatch[1].toLowerCase() : "mp3";
+
+  // Имя: «Исполнитель — Название». Убираем символы, которые ломают
+  // сохранение в Windows и macOS: \ / : * ? " < > |
+  const safe = (value) =>
+    String(value || "")
+      .replace(/[\\/:*?"<>|]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  const artist = safe(track.artist);
+  const title = safe(track.title) || "Песня";
+  const base = artist && artist !== "Моя коллекция" ? `${artist} — ${title}` : title;
+  const filename = `${base}.${ext}`;
+
+  showToast("Готовим файл…");
+
+  fetch(src, { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      // Ссылку добавляем в документ: в Firefox клик по отсоединённому
+      // элементу не запускает сохранение
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      // Освобождаем память не сразу: Safari может не успеть начать
+      // сохранение, если отозвать URL в том же кадре
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Скачивается: ${filename}`);
+    })
+    .catch(() => {
+      showToast("Не удалось скачать файл — проверьте связь");
+    });
+}
+
 function openDeleteTrackModal(trackId) {
   const track = state.tracks.find((t) => t.id === trackId);
   if (!track || !deleteTrackModal) return;
@@ -4135,6 +4205,33 @@ function renderTracks() {
             </button>`
         : "";
 
+      // Скачивание — только владельцу и только на компьютере.
+      //
+      // На телефоне скачивание ведёт себя непредсказуемо: Chrome открывает
+      // файл в новой вкладке вместо сохранения, а место в панели над плеером
+      // там занято кнопками порядка. На компьютере это обычное действие:
+      // забрать исходник себе.
+      //
+      // Кнопка стоит в нижней строке рядом с длительностью, а не в углу
+      // обложки: в углу уже три кнопки (порядок, переименовать, удалить),
+      // и четвёртая налезла бы на обложку.
+      const downloadTrackHtml = showOwner && !IS_MOBILE
+        ? `<button
+              type="button"
+              class="card-action-btn track-download-btn"
+              data-action="download"
+              data-id="${escapeHtml(track.id)}"
+              title="Скачать песню"
+              aria-label="Скачать ${escapeHtml(track.title)}"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v11" />
+                <polyline points="7.5 9.5 12 14 16.5 9.5" />
+                <path d="M4.5 18.5h15" />
+              </svg>
+            </button>`
+        : "";
+
       return `
         <article class="${cardClass}" data-id="${escapeHtml(track.id)}"${
           canReorder ? ' draggable="false"' : ""
@@ -4210,6 +4307,7 @@ function renderTracks() {
 
           <div class="track-footer">
             <span class="track-duration">${escapeHtml(track.duration || "--:--")}</span>
+            ${downloadTrackHtml}
           </div>
         </article>
       `;
@@ -4552,6 +4650,9 @@ tracksGrid.addEventListener("click", (e) => {
   } else if (action === "rename") {
     e.stopPropagation();
     openRenameTrackModal(id);
+  } else if (action === "download") {
+    e.stopPropagation();
+    downloadTrack(id);
   } else if (action === "delete") {
     e.stopPropagation();
     openDeleteTrackModal(id);
