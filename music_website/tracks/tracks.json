@@ -220,6 +220,16 @@
       "order": 2
     },
     {
+      "id": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
+      "title": "Jet Airliner",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 3
+    },
+    {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
       "title": "Heartbeat of the City (2)",
       "artist": "Моя коллекция",
@@ -227,7 +237,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 3
+      "order": 4
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
@@ -237,7 +247,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 5
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
@@ -247,7 +257,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 6
     },
     {
       "id": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
@@ -255,16 +265,6 @@
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 6
-    },
-    {
-      "id": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
-      "title": "Jet Airliner",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 7
