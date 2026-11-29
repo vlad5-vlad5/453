@@ -356,20 +356,43 @@ body:not([data-theme]) .aurora-theme {
   pointer-events: none;
 }
 
+/* На телефоне горизонтальный кадр 16:9 при cover теряет три четверти ширины:
+   от сцены остаётся узкая полоска. Поэтому для узких экранов — отдельные
+   вертикальные снимки 9:16 с тем же сюжетом и светом. Кадр заполняет экран
+   целиком, обрезки нет, и сцену видно полностью. */
 @media (max-width: 720px) {
   .aurora-photo {
-    background-position: 50% 18%;
+    background-image: url("assets/bg-singer-mobile.jpg?v=20261209a");
+    background-position: 50% 30%;
   }
 
-  /* На телефоне сцена уже, кадр обрезается по краям — держим лица по центру */
-  .aurora-photo-genre {
-    background-position: 50% 22%;
+  .aurora-photo-genre.is-chanson {
+    background-image: url("assets/bg-chanson-mobile.jpg?v=20261209a");
   }
 
-  /* У диско и диско-дачи главное действие ниже центра кадра */
-  .aurora-photo-genre.is-disco,
+  .aurora-photo-genre.is-ruspop {
+    background-image: url("assets/bg-ruspop-mobile.jpg?v=20261209a");
+  }
+
+  .aurora-photo-genre.is-disco {
+    background-image: url("assets/bg-disco-mobile.jpg?v=20261209a");
+  }
+
   .aurora-photo-genre.is-discodacha {
-    background-position: 50% 32%;
+    background-image: url("assets/bg-discodacha-mobile.jpg?v=20261209a");
+  }
+
+  .aurora-photo-genre.is-deephouse {
+    background-image: url("assets/bg-deephouse-mobile.jpg?v=20261209a");
+  }
+
+  .aurora-photo-genre.is-other {
+    background-image: url("assets/bg-other-mobile.jpg?v=20261209a");
+  }
+
+  /* Вертикальные кадры скомпонованы под узкий экран — лица по центру */
+  .aurora-photo-genre {
+    background-position: 50% 34%;
   }
 }
 
