@@ -2771,6 +2771,52 @@ body:not([data-theme]) .aurora-theme {
   color: #fbbf24;
 }
 
+/* Кнопка выпуска на плашке: обычная строка текста не должна её теснить */
+.release-debug-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s, opacity 0.18s;
+}
+
+.release-debug-btn:hover:not(:disabled) {
+  background: rgba(251, 191, 36, 0.28);
+  border-color: rgba(251, 191, 36, 0.8);
+}
+
+.release-debug-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Блок выпуска в панели владельца */
+.owner-release {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.09);
+  border: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.owner-release-hint {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
 /* Уведомления (Toast) */
 .toast-container {
   position: fixed;

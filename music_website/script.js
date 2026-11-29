@@ -2071,6 +2071,10 @@ ownerPanel?.addEventListener("click", (e) => {
 ownerRefreshBtn?.addEventListener("click", () => refreshOwnerPanel());
 ownerSyncNamesBtn?.addEventListener("click", () => syncAllNames());
 
+// Кнопки выпуска обновления: одна в панели владельца, вторая на плашке
+document.getElementById("ownerReleaseBtn")?.addEventListener("click", () => publishRelease());
+document.getElementById("releaseDebugBtn")?.addEventListener("click", () => publishRelease());
+
 document.querySelectorAll(".owner-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     ownerActiveTab = tab.dataset.ownerTab === "comments" ? "comments" : "likes";
@@ -2227,6 +2231,7 @@ ownerTokenCheckBtn?.addEventListener("click", async () => {
 // ============================================================================
 
 const METADATA_PATH = "music_website/tracks/metadata.json";
+const RELEASE_PATH = "music_website/release.json";
 
 let pendingRenameTrackId = null;
 let renamingInFlight = false;
@@ -5963,6 +5968,200 @@ function emitUpdateUi() {
   emitReleaseDebug();
 }
 
+// --- Кнопка «Выпустить обновление» ---
+// Поднимает номер в release.json на следующий по порядку. Гости получат
+// новую версию в безопасный момент: сами, на паузе или в конце трека.
+// Перед выпуском проверяем, что новый код уже собран и лежит на сайте:
+// иначе гости подхватят новый номер, а кода по нему ещё нет.
+
+let releasePublishing = false;
+
+// Следующий номер: если сейчас «2026-12-26» → «2026-12-27», если
+// «2026-12-31» → «2027-01-01». Нечисловой номер заменяем на сегодняшний.
+function nextReleaseNumber(current) {
+  const text = String(current || "").trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match) {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+  // Считаем в полдень UTC: так переход через полночь и часовые пояса
+  // не может сдвинуть дату на день назад
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12));
+  date.setUTCDate(date.getUTCDate() + 1);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+}
+
+// Что сейчас в release.json на GitHub
+async function ghReadRelease() {
+  const info = await ghGetFile(RELEASE_PATH);
+  if (!info || !info.content) return null;
+  let json;
+  try {
+    json = JSON.parse(decodeGithubContent(info.content));
+  } catch {
+    return null;
+  }
+  return { release: json && json.release ? String(json.release) : null, sha: info.sha };
+}
+
+// Записывает новый номер. При конфликте (409) перечитывает sha и пробует ещё раз.
+async function ghWriteRelease(nextRelease, sha) {
+  const body = JSON.stringify({ release: nextRelease }, null, 2) + "\n";
+  const content = encodeGithubContent(body);
+  let currentSha = sha;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(ghContentsUrl(RELEASE_PATH), {
+      method: "PUT",
+      headers: { ...ghHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Release ${nextRelease}`,
+        content,
+        branch: GITHUB_BRANCH,
+        ...(currentSha ? { sha: currentSha } : {}),
+      }),
+    });
+    if (res.ok) return true;
+    if (res.status === 409 && attempt === 0) {
+      const fresh = await ghReadRelease();
+      currentSha = fresh?.sha || null;
+      continue;
+    }
+    const err = new Error(`GitHub ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return false;
+}
+
+// Проверяем, что на сайте лежит тот же код, что в репозитории. Сравниваем
+// метку версии у script.js и style.css: если Pages ещё не собрал, метка
+// в репозитории новее, чем на сайте.
+async function isDeploymentFresh() {
+  try {
+    const html = await fetch(`index.html?t=${Date.now()}`, { cache: "no-store" }).then((r) =>
+      r.ok ? r.text() : ""
+    );
+    if (!html) return true;
+    const deployed = new Set();
+    for (const m of html.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) deployed.add(m[1]);
+    if (deployed.size === 0) return true;
+
+    const res = await fetch(ghContentsUrl("music_website/index.html"), {
+      headers: ghHeaders(),
+      cache: "no-store",
+    });
+    if (!res.ok) return true;
+    const info = await res.json().catch(() => null);
+    if (!info || !info.content) return true;
+    const repoHtml = decodeGithubContent(info.content);
+    const repoVersions = new Set();
+    for (const m of repoHtml.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) repoVersions.add(m[1]);
+
+    for (const v of repoVersions) {
+      if (!deployed.has(v)) return false;
+    }
+    return true;
+  } catch {
+    // Не смогли проверить — не блокируем выпуск из-за сети
+    return true;
+  }
+}
+
+function setReleaseButtonState(text, kind) {
+  for (const id of ["ownerReleaseBtn", "releaseDebugBtn"]) {
+    const btn = document.getElementById(id);
+    if (!btn) continue;
+    btn.disabled = releasePublishing;
+    if (kind === "busy") btn.dataset.busy = "1";
+    else delete btn.dataset.busy;
+    if (text) btn.textContent = text;
+  }
+}
+
+// Основное действие кнопки
+async function publishRelease() {
+  if (releasePublishing) return;
+
+  if (!getGithubToken()) {
+    showToast("Нужен токен GitHub — введите его в панели владельца");
+    return;
+  }
+
+  releasePublishing = true;
+  setReleaseButtonState("Проверяем сборку…", "busy");
+  try {
+    const fresh = await isDeploymentFresh();
+    if (!fresh) {
+      showToast("Сборка на сайте ещё не закончилась — подождите минуту и нажмите снова");
+      return;
+    }
+
+    const info = await ghReadRelease();
+    if (!info || info.release === null) {
+      showToast("Не удалось прочитать release.json");
+      return;
+    }
+
+    const next = nextReleaseNumber(info.release);
+    if (next === info.release) {
+      showToast("Номер не изменился — выпускать нечего");
+      return;
+    }
+
+    setReleaseButtonState("Выпускаем…", "busy");
+    const ok = await ghWriteRelease(next, info.sha);
+    if (!ok) {
+      showToast("GitHub не принял изменение — попробуйте ещё раз");
+      return;
+    }
+
+    lastCheckedRelease = next;
+    emitReleaseDebug();
+    showToast(`Выпущено «${next}» — гости получат обновление на паузе`);
+  } catch (err) {
+    if (err && (err.status === 401 || err.status === 403)) {
+      showToast("Токен не подошёл или нет прав на запись в репозиторий");
+    } else {
+      showToast("Не удалось выпустить обновление");
+    }
+  } finally {
+    releasePublishing = false;
+    setReleaseButtonState(null, "idle");
+    updateReleasePanel();
+  }
+}
+
+// Панель выпуска внизу: видна владельцу всегда, чтобы номер был под рукой
+function updateReleasePanel() {
+  const row = document.getElementById("releaseDebugRow");
+  const text = document.getElementById("releaseDebugText");
+  const btn = document.getElementById("releaseDebugBtn");
+  if (!row || !text || !btn) return;
+
+  const showOwner = IS_ADMIN || state.serverMode;
+  if (!showOwner) {
+    row.classList.add("hidden");
+    return;
+  }
+  row.classList.remove("hidden");
+  btn.classList.remove("hidden");
+
+  const shown = currentRelease || "—";
+  const deployed = lastCheckedRelease || shown;
+  const waiting = Boolean(availableRelease);
+
+  if (waiting) {
+    text.textContent = `Готов к выпуску: на сайте «${deployed}», у вас «${shown}».`;
+  } else {
+    text.textContent = `Выпуск «${shown}». Новый код появится у гостей после нажатия.`;
+  }
+  if (releasePublishing) btn.textContent = "Выпускаем…";
+  else btn.textContent = `Выпустить ${nextReleaseNumber(deployed)}`;
+}
+
 // Владелец (?admin=1) видит, что задеплоено, а что показывает он сам.
 // Гостям эта плашка не нужна и не показывается.
 function emitReleaseDebug() {
@@ -5976,14 +6175,20 @@ function emitReleaseDebug() {
     Boolean(currentRelease) &&
     lastCheckedRelease !== currentRelease;
 
-  row.classList.toggle("hidden", !showOwner || !mismatch);
-  if (!mismatch) return;
+  if (!showOwner) {
+    row.classList.add("hidden");
+    return;
+  }
 
-  if (availableRelease) {
+  // Плашка теперь не только подсказка, но и панель выпуска: владелец видит
+  // номер и может выпустить новый прямо отсюда. Отдельная строка про
+  // расхождение остаётся: она объясняет, почему у него старый код.
+  if (mismatch && availableRelease) {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — скачан и готов к применению.`;
-  } else {
+  } else if (mismatch) {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — выкачиваем…`;
   }
+  updateReleasePanel();
 }
 
 // Просим service worker переключиться на новый релиз и перезагружаемся
