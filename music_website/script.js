@@ -5986,7 +5986,6 @@ const LS_UPDATE_RESTORE = "soundwave_update_restore_v1";
 
 let swRegistration = null;
 let updateReloading = false;
-let updateBannerShown = false;
 
 // --- Ручной выпуск обновлений (release.json) ---
 // Гости видят ту версию, номер которой стоит в release.json. Пока владелец
@@ -6001,15 +6000,35 @@ function canApplyUpdateSilently() {
   return !playing;
 }
 
-// Показываем плашку «вышло обновление» (только один раз за сессию)
-function showUpdateToast() {
-  if (updateBannerShown) return;
-  updateBannerShown = true;
-  showToast("Вышло обновление — применим, как только поставите паузу");
+// Плашка «вышло обновление». Держим её на экране, пока версию не применят:
+// раньше это был тост на 2.6 секунды, его почти никто не успевал заметить,
+// и гость не понимал, почему обновиться «само» не получается.
+let updateNoticeEl = null;
+
+function showUpdateNotice() {
+  if (updateNoticeEl) return;
+  const el = document.createElement("div");
+  el.className = "update-notice";
+  el.innerHTML =
+    '<span class="update-notice-text">Вышло обновление приложения</span>' +
+    '<button type="button" class="update-notice-btn">Обновить</button>';
+  el.querySelector(".update-notice-btn").addEventListener("click", () => {
+    // Гость сам попросил — применяем сразу, сохранив место в треке
+    applyUpdateNow();
+  });
+  document.body.appendChild(el);
+  updateNoticeEl = el;
+}
+
+function hideUpdateNotice() {
+  if (!updateNoticeEl) return;
+  updateNoticeEl.remove();
+  updateNoticeEl = null;
 }
 
 function setUpdateToastApplied() {
-  if (!updateBannerShown) return;
+  // Показываем, что работа началась, и убираем плашку — перезагрузка следом
+  hideUpdateNotice();
   showToast("Обновляем приложение…");
 }
 
@@ -6026,6 +6045,10 @@ function emitUpdateUi() {
         ? "Обновить приложение (музыка прервётся и продолжится с того же места)"
         : "Обновить приложение";
     }
+    // Плашка висит, только пока версия ждёт и музыка играет.
+    // На паузе обновление применится само, и плашка уже не нужна.
+    if (has && state.isPlaying) showUpdateNotice();
+    else hideUpdateNotice();
   }
 
   // Подсказка владельцу: залито на сайт, но ещё не выпущено
@@ -6374,18 +6397,24 @@ function applyUpdateNow() {
   if (!availableRelease) return;
   updateReloading = true;
 
-  try {
-    localStorage.setItem(
-      LS_UPDATE_RESTORE,
-      JSON.stringify({
-        trackId: state.currentTrackId || null,
-        trackTime: Number(audio.currentTime) || 0,
-        genre: state.tiles ? null : state.genre,
-        at: Date.now(),
-      })
-    );
-  } catch {
-    // приватный режим — просто перезагрузимся
+  // Сохраняем место, только если гость действительно что-то слушал.
+  // Иначе — например, при обновлении сразу после запуска — не затираем
+  // точку восстановления, оставшуюся от прошлой сессии: иначе гость
+  // потеряет место в треке, ради сохранения которого всё и затевалось.
+  if (state.currentTrackId) {
+    try {
+      localStorage.setItem(
+        LS_UPDATE_RESTORE,
+        JSON.stringify({
+          trackId: state.currentTrackId,
+          trackTime: Number(audio.currentTime) || 0,
+          genre: state.tiles ? null : state.genre,
+          at: Date.now(),
+        })
+      );
+    } catch {
+      // приватный режим — просто перезагрузимся
+    }
   }
 
   askServiceWorkerToApply().then((applied) => {
@@ -6393,7 +6422,6 @@ function applyUpdateNow() {
       // В другой вкладке играет музыка — выпуск ждёт. Возвращаем всё как было,
       // чтобы применить обновление позже, в безопасный момент.
       updateReloading = false;
-      updateBannerShown = false;
       try {
         localStorage.removeItem(LS_UPDATE_RESTORE);
       } catch {
@@ -6407,19 +6435,23 @@ function applyUpdateNow() {
   });
 }
 
-// Автоматическое применение в безопасный момент
-// Тихая установка — только когда гость действительно на паузе.
-// Раньше хватало «музыка не играет», и обновление могло перезагрузить
-// страницу, пока человек отвлёкся и трек кончился сам. Теперь ждём,
-// чтобы он сам поставил паузу — иначе выпуск останется ждать в кэше.
+// Автоматическое применение в безопасный момент.
+//
+// Когда можно перезагрузиться без потерь: музыка не играет. Раньше здесь
+// стоял ещё запрет на случай «трек вообще не выбран», из-за чего гость,
+// открывший приложение и ничего не включивший, обновления не получал
+// никогда — версия ждала внутри до первого play и паузы.
+//
+// Для гостя, который просто открыл приложение, перезагрузка безопаснее
+// всего: слушать он ещё не начал, терять нечего. Поэтому применяем сразу,
+// если трек не выбран или стоит на паузе.
 function tryApplyUpdateSilently() {
   if (updateReloading) return;
   if (!availableRelease) return;
   if (!canApplyUpdateSilently()) return;
-  // У нового посетителя пауза «по умолчанию» — его перезагрузка никого не потревожит
-  if (!state.currentTrackId) return;
   applyUpdateNow();
 }
+
 
 // Восстанавливаем место после обновления: трек, позицию и открытый жанр
 function restoreAfterReload() {
@@ -6494,11 +6526,16 @@ function registerServiceWorker() {
       // SW скачал новую версию: она ждёт, когда её применят
       availableRelease = data.release || null;
       emitUpdateUi();
-      if (!updateBannerShown && availableRelease) {
-        updateBannerShown = true;
-        showToast("Вышло обновление — применим, как только поставите паузу");
+      if (availableRelease) {
+        if (canApplyUpdateSilently()) {
+          // Слушать ещё не начали — применяем сразу, ничего не теряем
+          tryApplyUpdateSilently();
+        } else {
+          // Играет музыка — не рвём её, но и не прячем новость:
+          // плашка висит, пока гость не поставит паузу или не нажмёт кнопку
+          showUpdateNotice();
+        }
       }
-      tryApplyUpdateSilently();
     }
   });
 
@@ -6551,11 +6588,11 @@ function registerServiceWorker() {
     tryApplyUpdateSilently();
   }
 
-  // Проверяем релиз при запуске, при возврате в приложение и раз в 20 минут.
-  // Это лёгкий запрос release.json — музыку не трогает. Реже проверяем
-  // намеренно: при частых выпусках каждое «увидел новый номер» тянет
-  // скачивание оболочки, а гость всё равно получит только последнюю версию.
-  const MIN_POLL_GAP = 20 * 60 * 1000;
+  // Проверяем релиз при запуске, при возврате в приложение и раз в 5 минут.
+  // Это лёгкий запрос release.json (~50 байт) — музыку не трогает.
+  // Раньше проверяли раз в 20 минут: гость мог полчаса сидеть на старой
+  // версии, свернуть и вернуться — и обновления так и не увидеть.
+  const MIN_POLL_GAP = 5 * 60 * 1000;
   let lastPollAt = 0;
 
   async function pollReleaseThrottled() {
