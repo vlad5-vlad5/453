@@ -4504,6 +4504,11 @@ async function saveOrderAndReport(genreList, genre) {
 let dragState = null;
 
 tracksGrid.addEventListener("pointerdown", (e) => {
+  // Перетаскивание — только мышью на компьютере. Пальцем тащить карточку
+  // неудобно: список уезжает под рукой, а прокрутка страницы сбивается.
+  // На телефоне порядок меняют кнопками «выше/ниже».
+  if (e.pointerType && e.pointerType !== "mouse") return;
+
   const handle = e.target.closest(".track-drag-handle");
   if (!handle) return;
   const card = handle.closest(".track-card");
