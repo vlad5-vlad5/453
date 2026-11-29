@@ -481,21 +481,21 @@
       "order": 10
     },
     {
-      "id": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
-      "title": "Ты моя радость",
-      "artist": "Моя коллекция",
-      "genre": "discodacha",
-      "src": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 11
-    },
-    {
       "id": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
       "title": "Ты моя мелодия",
       "artist": "Моя коллекция",
       "genre": "discodacha",
       "src": "tracks/discodacha/Ты моя мелодия [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 11
+    },
+    {
+      "id": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
+      "title": "Ты моя радость",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Ты моя радость [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 12
