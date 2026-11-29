@@ -240,16 +240,6 @@
       "order": 4
     },
     {
-      "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
-      "title": "Heartbeat of the City",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 5
-    },
-    {
       "id": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
       "title": "Jet Airliner (1)",
       "artist": "Моя коллекция",
@@ -257,7 +247,7 @@
       "src": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 5
     },
     {
       "id": "tracks/disco/Louie, Louie [sunodownloaderpro].mp3",
@@ -267,7 +257,7 @@
       "src": "tracks/disco/Louie, Louie [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 6
     },
     {
       "id": "tracks/disco/My Lady [sunodownloaderpro].mp3",
@@ -277,7 +267,7 @@
       "src": "tracks/disco/My Lady [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 7
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
@@ -287,7 +277,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 8
     },
     {
       "id": "tracks/disco/Atlantis Is Calling [sunodownloaderpro].mp3",
@@ -297,7 +287,7 @@
       "src": "tracks/disco/Atlantis Is Calling [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 10
+      "order": 9
     },
     {
       "id": "tracks/disco/Secret Lover [sunodownloaderpro].mp3",
@@ -307,7 +297,7 @@
       "src": "tracks/disco/Secret Lover [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 11
+      "order": 10
     },
     {
       "id": "tracks/disco/Summer Wind [sunodownloaderpro] (1).mp3",
@@ -317,7 +307,7 @@
       "src": "tracks/disco/Summer Wind [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 12
+      "order": 11
     },
     {
       "id": "tracks/disco/Summer Wind [sunodownloaderpro].mp3",
@@ -327,7 +317,7 @@
       "src": "tracks/disco/Summer Wind [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 13
+      "order": 12
     },
     {
       "id": "tracks/disco/You Are Not Alone [sunodownloaderpro] (1).mp3",
@@ -337,7 +327,7 @@
       "src": "tracks/disco/You Are Not Alone [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 14
+      "order": 13
     },
     {
       "id": "tracks/disco/You Are Not Alone [sunodownloaderpro].mp3",
@@ -347,7 +337,7 @@
       "src": "tracks/disco/You Are Not Alone [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 15
+      "order": 14
     },
     {
       "id": "tracks/disco/Не уходи, Марина [sunodownloaderpro].mp3",
@@ -357,7 +347,7 @@
       "src": "tracks/disco/Не уходи, Марина [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 16
+      "order": 15
     },
     {
       "id": "tracks/disco/Танцуй со мной [sunodownloaderpro] (1).mp3",
@@ -365,6 +355,16 @@
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Танцуй со мной [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 16
+    },
+    {
+      "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
+      "title": "Heartbeat of the City",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 17
