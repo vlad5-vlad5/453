@@ -2080,6 +2080,7 @@ function setOwnerSyncStatus(text, kind = "") {
 
 async function refreshOwnerPanel() {
   setOwnerSyncStatus("Обновляем данные из общей базы…");
+  syncOwnerVersion();
   renderOwnerPanel();
 
   if (state.serverMode) {
@@ -6442,6 +6443,18 @@ async function publishRelease() {
 }
 
 // Панель выпуска внизу: видна владельцу всегда, чтобы номер был под рукой
+// Строка «Версия · сборка» в панели владельца.
+//
+// Сборку показываем не для красоты: цифра в release.json может совпадать,
+// а файлы приходить из старого кэша service worker. Без метки сборки
+// такое не отличить — и владелец снова будет гадать, доехала ли правка.
+function syncOwnerVersion() {
+  const el = document.getElementById("ownerVersion");
+  if (!el) return;
+  const version = currentRelease || "—";
+  el.textContent = `Версия «${version}» · сборка ${BUILD_TAG}`;
+}
+
 function updateReleasePanel() {
   const row = document.getElementById("releaseDebugRow");
   const text = document.getElementById("releaseDebugText");
@@ -6453,8 +6466,6 @@ function updateReleasePanel() {
     row.classList.add("hidden");
     return;
   }
-  row.classList.remove("hidden");
-  btn.classList.remove("hidden");
 
   const shown = currentRelease || "—";
   const deployed = lastCheckedRelease || shown;
@@ -6468,6 +6479,22 @@ function updateReleasePanel() {
     const word = pendingCommits === 1 ? "изменение" : pendingCommits < 5 ? "изменения" : "изменений";
     pending = ` Накопилось ${pendingCommits} ${word}.`;
   }
+
+  // Рамка висит, только когда есть что делать: накопился код, который
+  // ещё не выпущен, или выпуск уже скачан и ждёт применения.
+  // Раньше она показывалась владельцу всегда — «Выпуск «2026-12-07»» висело
+  // на экране сутками и закрывало карточки жанров. Подсказка, которая
+  // горит постоянно, перестаёт быть подсказкой.
+  // pendingCommits === null значит «не посчитали»: нет токена или GitHub
+  // не ответил. В этом случае рамку НЕ показываем. Владелец просил убрать
+  // её с экрана — а кнопка выпуска есть в панели владельца, так что
+  // из-за сетевой ошибки он ничего не теряет. Висит она только тогда,
+  // когда точно есть что выпускать или выпуск уже ждёт применения.
+  const visible = waiting || pendingCommits > 0;
+  row.classList.toggle("hidden", !visible);
+  if (!visible) return;
+
+  btn.classList.remove("hidden");
 
   if (waiting) {
     text.textContent = `Готов к выпуску: на сайте «${deployed}», у вас «${shown}».${pending}`;
@@ -6508,13 +6535,13 @@ function emitReleaseDebug() {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — скачан и готов к применению.`;
   } else if (mismatch) {
     text.textContent = `На сайте выпуск «${lastCheckedRelease}», у вас «${currentRelease}» — выкачиваем…`;
-  } else {
-    // Совпадает — показываем, что работает, и какая сборка загружена.
-    // Без этого на телефоне невозможно понять, свежий ли код на самом деле:
-    // цифра в release.json одна и та же, а файлы могут быть из старого кэша.
-    text.textContent = `Версия «${currentRelease || "неизвестна"}» · сборка ${BUILD_TAG}`;
   }
+  // Совпадение версий больше не пишем в рамку: рамка теперь появляется
+  // только когда есть что выпускать. Диагностика «версия · сборка»
+  // переехала в панель владельца (?admin=1) — там она под рукой и
+  // не висит поверх карточек жанров.
   updateReleasePanel();
+  syncOwnerVersion();
 }
 
 // Просим service worker переключиться на новый релиз и перезагружаемся
@@ -7068,5 +7095,11 @@ loadTracksFromServer(false)
     restoreAfterReload();
   })
   .catch(() => {});
+// Сколько накопилось с прошлого выпуска — считаем сразу при запуске,
+// если мы владелец и есть токен. Раньше это делалось только при открытии
+// панели, поэтому плашка выпуска на экране не знала счётчик и висела
+// всегда. Без токена функция молча вернёт null — лишних запросов не будет.
+if (IS_ADMIN && getGithubToken()) refreshPendingCommits();
+
 startSocialSync();
 registerServiceWorker();
