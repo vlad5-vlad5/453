@@ -6436,19 +6436,108 @@ async function refreshPendingCommits() {
   return pendingCommits;
 }
 
-// Проверяем, что на сайте лежит тот же код, что в репозитории. Сравниваем
-// метку версии у script.js и style.css: если Pages ещё не собрал, метка
-// в репозитории новее, чем на сайте.
-async function isDeploymentFresh() {
-  try {
-    const html = await fetch(`index.html?t=${Date.now()}`, { cache: "no-store" }).then((r) =>
-      r.ok ? r.text() : ""
-    );
-    if (!html) return true;
-    const deployed = new Set();
-    for (const m of html.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) deployed.add(m[1]);
-    if (deployed.size === 0) return true;
+// --- Проверка, что Pages собрал последний коммит -------------------------
+//
+// Раньше здесь был fetch(`index.html?t=...`, {cache:"no-store"}) и сравнение
+// меток ?v= с репозиторием. Это было сломано по двум причинам, и вместе они
+// давали вечное «подождите минуту»:
+//
+//   1. fetch перехватывает service worker: cacheFirst() ищет в Cache Storage
+//      с ignoreSearch: true, поэтому index.html?t=123 совпадает с закэшированным
+//      index.html. Флаг no-store относится к HTTP-кэшу, а не к Cache API, —
+//      service worker его игнорирует и отдаёт старую оболочку.
+//   2. Кэш обновляется только после применения нового выпуска, а выпуск
+//      блокируется этой же проверкой. Замкнутый круг: выйти можно было
+//      только ручной правкой release.json на GitHub.
+//
+// Теперь спрашиваем сам GitHub и сравниваем SHA сборки Pages с головой main.
+// api.github.com — чужой домен, service worker его не перехватывает вовсе
+// (в fetch-обработчике есть ранний выход по url.origin), так что проверка
+// видит реальное состояние, а не то, что лежит в кэше устройства.
 
+// Последняя сборка Pages: { commit, status } или null, если недоступно
+async function getPagesBuildState() {
+  try {
+    const res = await fetch(
+      `${GH_API}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/pages/builds/latest`,
+      { headers: ghHeaders(), cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    if (!data || !data.commit || !data.status) return null;
+    return { commit: String(data.commit), status: String(data.status) };
+  } catch {
+    return null;
+  }
+}
+
+// Голова ветки main: SHA последнего коммита
+async function getMainHeadSha() {
+  try {
+    const res = await fetch(
+      `${GH_API}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/commits/main`,
+      { headers: ghHeaders(), cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => null);
+    const sha = Array.isArray(data) ? data[0] && data[0].sha : data && data.sha;
+    return sha ? String(sha) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Прочитать index.html напрямую из сети, мимо service worker.
+//
+// Параметр fresh — не украшение: sw.js по нему пропускает запрос в сеть
+// (см. обработчик fetch). Без него cacheFirst с ignoreSearch: true отдаёт
+// закэшированную оболочку, и проверка сравнивает вчерашний файл сам с собой.
+async function fetchIndexHtmlFresh() {
+  try {
+    const url = new URL("index.html", window.location.href);
+    url.searchParams.set("fresh", String(Date.now()));
+    const res = await fetch(url.href, { cache: "no-store", credentials: "same-origin" });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
+
+// Собрал ли Pages последний коммит main.
+//
+// Два независимых признака, и достаточно любого:
+//
+//   1. GitHub API: SHA последней сборки Pages совпадает с головой main.
+//      Это прямое доказательство, что на сайте лежит актуальный код.
+//      api.github.com — чужой домен, service worker его не перехватывает.
+//
+//   2. Метки ?v= в index.html, прочитанном с параметром fresh (мимо кэша),
+//      совпадают с метками в репозитории. Резерв, если Pages API закрыт
+//      или у токена нет прав на него.
+//
+// Возвращает false только когда это точно известно. Если проверить нечем
+// совсем — true: одна сетевая ошибка не должна запирать кнопку выпуска
+// навсегда, как это было раньше.
+async function isDeploymentFresh() {
+  const [build, head] = await Promise.all([getPagesBuildState(), getMainHeadSha()]);
+
+  if (build && head) {
+    if (build.status !== "built") return false;
+    // Сборка от другого коммита — значит последний ещё в очереди
+    if (build.commit === head) return true;
+    // API говорит «отстаёт» — проверяем вторым способом, прежде чем запереть
+  }
+
+  // Резервная проверка по меткам версий
+  const deployedHtml = await fetchIndexHtmlFresh();
+  if (!deployedHtml) return true;
+
+  const deployed = new Set();
+  for (const m of deployedHtml.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) deployed.add(m[1]);
+  if (deployed.size === 0) return true;
+
+  try {
     const res = await fetch(ghContentsUrl("music_website/index.html"), {
       headers: ghHeaders(),
       cache: "no-store",
@@ -6457,15 +6546,11 @@ async function isDeploymentFresh() {
     const info = await res.json().catch(() => null);
     if (!info || !info.content) return true;
     const repoHtml = decodeGithubContent(info.content);
-    const repoVersions = new Set();
-    for (const m of repoHtml.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) repoVersions.add(m[1]);
-
-    for (const v of repoVersions) {
-      if (!deployed.has(v)) return false;
+    for (const m of repoHtml.matchAll(/(?:script\.js|style\.css)\?v=([\w.]+)/g)) {
+      if (!deployed.has(m[1])) return false;
     }
     return true;
   } catch {
-    // Не смогли проверить — не блокируем выпуск из-за сети
     return true;
   }
 }
@@ -7042,15 +7127,67 @@ function registerServiceWorker() {
     recoverStuckUpdate();
   }, MIN_POLL_GAP);
 
+  // Обновление самого service worker.
+  //
+  // Отдельная история, не связанная с release.json. Если файл sw.js
+  // изменился на сайте, браузер ставит новый SW, но тот встаёт в состояние
+  // waiting и ждёт, пока все вкладки закроются. Без skipWaiting() он может
+  // ждать вечно: владелец обновил логику кэша, а работает старая.
+  //
+  // skipWaiting() рвать музыку не должен: страницы не перезагружаются
+  // автоматически, а новая логика начинает применяться к новым запросам.
+  // Но бережёмся: если прямо сейчас играет музыка, откладываем переключение
+  // до паузы — гость не должен слышать рывок в середине песни.
+  let swWaitingWorker = null;
+  let swSwitchPending = false;
+
+  function activateWaitingWorker() {
+    if (!swWaitingWorker) return;
+    const worker = swWaitingWorker;
+    swWaitingWorker = null;
+    swSwitchPending = false;
+    try {
+      worker.postMessage({ type: "SKIP_WAITING" });
+    } catch {
+      // не получилось — попробуем при следующем обновлении страницы
+    }
+  }
+
   navigator.serviceWorker
     .register("sw.js", { scope: "./" })
-    .then(() => {
+    .then((registration) => {
       // После регистрации SW уже может отвечать на запросы
       setTimeout(pollRelease, 500);
+
+      // Новый SW уже ждёт (например, мы зашли, когда он был скачан ранее)
+      if (registration.waiting) {
+        swWaitingWorker = registration.waiting;
+        if (state.isPlaying) swSwitchPending = true;
+        else activateWaitingWorker();
+      }
+
+      // Новый SW нашёлся прямо сейчас
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state !== "installed") return;
+          // Нет контроллера — это первый запуск, ждать нечего
+          if (!navigator.serviceWorker.controller) return;
+          swWaitingWorker = worker;
+          if (state.isPlaying) swSwitchPending = true;
+          else activateWaitingWorker();
+        });
+      });
     })
     .catch(() => {
       // Без service worker сайт работает как обычная страница
     });
+
+  // Музыка встала на паузу — самое время переключить отложенный SW
+  audio.addEventListener("pause", () => {
+    if (swSwitchPending && swWaitingWorker) activateWaitingWorker();
+  });
 
   // Сообщаем service worker, играет ли музыка в этой вкладке. Благодаря этому
   // выпуск не переключится у всех разом, пока кто-то слушает в соседней вкладке.

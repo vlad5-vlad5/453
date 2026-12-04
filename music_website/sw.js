@@ -225,6 +225,16 @@ self.addEventListener("fetch", (event) => {
   // release.json — это сигнал о выпуске, его всегда читаем из сети свежим
   if (url.pathname.endsWith("/release.json")) return;
 
+  // Проверочные запросы мимо кэша.
+  //
+  // cacheFirst() ищет с ignoreSearch: true, поэтому index.html?fresh=123
+  // совпадает с закэшированным index.html и страница получает старую
+  // оболочку — именно на этом ломалась проверка сборки перед выпуском.
+  // Флаг cache: "no-store" в fetch не спасает: он про HTTP-кэш, а Cache
+  // API его не знает. Поэтому такие запросы не перехватываем вовсе —
+  // пусть идут в сеть напрямую.
+  if (url.searchParams.has("fresh")) return;
+
   // Музыка и картинки — мимо кэша
   if (NEVER_CACHE.test(url.pathname)) return;
 
@@ -272,9 +282,22 @@ async function applyRelease() {
   // Он применит её сам в безопасный момент (пауза или конец трека).
   prunePlayingClients();
   if (isAnyonePlaying()) return { applied: false, waitingForPlayback: true };
+
   const previous = currentRelease;
-  currentRelease = pendingRelease;
+  const next = pendingRelease;
+
+  // Оболочку нового выпуска докачиваем ДО переключения маркера.
+  //
+  // Раньше здесь только писался маркер, а кэш нового выпуска оставался
+  // пустым: seedCache() вызывается при обнаружении релиза, но это лишь
+  // список файлов без обновления. В итоге страница после перезагрузки
+  // получала старый index.html — с прежними ?v= — и «обновление» не
+  // привозило новый код. Теперь сначала гарантируем, что в кэше нового
+  // выпуска лежит свежая оболочка, и только потом говорим странице,
+  // что версия переключена.
+  await seedCache(next);
   pendingRelease = null;
+  currentRelease = next;
   await writeMarker(currentRelease);
 
   // Старую оболочку убираем, чтобы не занимала место
