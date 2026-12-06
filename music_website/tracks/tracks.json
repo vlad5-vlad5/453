@@ -1,16 +1,6 @@
 {
   "tracks": [
     {
-      "id": "tracks/chanson/Пахнет весной [sunodownloaderpro].mp3",
-      "title": "Пахнет весной",
-      "artist": "Моя коллекция",
-      "genre": "chanson",
-      "src": "tracks/chanson/Пахнет весной [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 0
-    },
-    {
       "id": "tracks/chanson/Билет военный [sunodownloaderpro].mp3",
       "title": "Билет военный",
       "artist": "Моя коллекция",
@@ -18,7 +8,7 @@
       "src": "tracks/chanson/Билет военный [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 1
+      "order": 0
     },
     {
       "id": "tracks/chanson/Диплом в кармане [sunodownloaderpro].mp3",
@@ -28,7 +18,7 @@
       "src": "tracks/chanson/Диплом в кармане [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 2
+      "order": 1
     },
     {
       "id": "tracks/chanson/Крестины сына (1).mp3",
@@ -38,7 +28,7 @@
       "src": "tracks/chanson/Крестины сына (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 3
+      "order": 2
     },
     {
       "id": "tracks/chanson/Крестины сына (2).mp3",
@@ -48,7 +38,7 @@
       "src": "tracks/chanson/Крестины сына (2).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 3
     },
     {
       "id": "tracks/chanson/Крестины сына.mp3",
@@ -58,7 +48,7 @@
       "src": "tracks/chanson/Крестины сына.mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 4
     },
     {
       "id": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro] (1).mp3",
@@ -66,6 +56,16 @@
       "artist": "Моя коллекция",
       "genre": "chanson",
       "src": "tracks/chanson/Отпусти меня, осень [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 5
+    },
+    {
+      "id": "tracks/chanson/Пахнет весной [sunodownloaderpro].mp3",
+      "title": "Пахнет весной",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Пахнет весной [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 6
