@@ -691,16 +691,6 @@
       "order": 10
     },
     {
-      "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
-      "title": "Восточный ветер",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 11
-    },
-    {
       "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
       "title": "Восточный ветер (1)",
       "artist": "Моя коллекция",
@@ -708,7 +698,7 @@
       "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 12
+      "order": 11
     },
     {
       "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
@@ -718,7 +708,7 @@
       "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 13
+      "order": 12
     },
     {
       "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
@@ -728,7 +718,7 @@
       "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 14
+      "order": 13
     },
     {
       "id": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
@@ -738,7 +728,7 @@
       "src": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 15
+      "order": 14
     },
     {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro].mp3",
@@ -748,7 +738,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 16
+      "order": 15
     },
     {
       "id": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
@@ -756,6 +746,16 @@
       "artist": "Моя коллекция",
       "genre": "deephouse",
       "src": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 16
+    },
+    {
+      "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
+      "title": "Восточный ветер",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 17
