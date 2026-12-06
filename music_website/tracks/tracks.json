@@ -621,6 +621,16 @@
       "order": 3
     },
     {
+      "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
+      "title": "Sunset Drive",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 4
+    },
+    {
       "id": "tracks/deephouse/Тени на стене [sunodownloaderpro] (1).mp3",
       "title": "Тени на стене (1)",
       "artist": "Моя коллекция",
@@ -628,7 +638,7 @@
       "src": "tracks/deephouse/Тени на стене [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 5
     },
     {
       "id": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro].mp3",
@@ -638,7 +648,7 @@
       "src": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 6
     },
     {
       "id": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro] (1).mp3",
@@ -648,7 +658,7 @@
       "src": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 7
     },
     {
       "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
@@ -658,7 +668,7 @@
       "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 8
     },
     {
       "id": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
@@ -668,7 +678,7 @@
       "src": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 9
     },
     {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
@@ -678,7 +688,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 10
     },
     {
       "id": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
@@ -686,16 +696,6 @@
       "artist": "Моя коллекция",
       "genre": "deephouse",
       "src": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 10
-    },
-    {
-      "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
-      "title": "Sunset Drive",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 11
