@@ -260,6 +260,8 @@ const ownerList = document.getElementById("ownerList");
 const ownerSyncStatus = document.getElementById("ownerSyncStatus");
 const ownerSyncNamesBtn = document.getElementById("ownerSyncNamesBtn");
 const ownerSyncNamesHint = document.getElementById("ownerSyncNamesHint");
+const ownerRebuildIndexBtn = document.getElementById("ownerRebuildIndexBtn");
+const ownerRebuildIndexHint = document.getElementById("ownerRebuildIndexHint");
 const ownerRefreshBtn = document.getElementById("ownerRefreshBtn");
 const ownerTracksCount = document.getElementById("ownerTracksCount");
 const ownerLikesCount = document.getElementById("ownerLikesCount");
@@ -2138,6 +2140,7 @@ ownerPanel?.addEventListener("click", (e) => {
 });
 ownerRefreshBtn?.addEventListener("click", () => refreshOwnerPanel());
 ownerSyncNamesBtn?.addEventListener("click", () => syncAllNames());
+ownerRebuildIndexBtn?.addEventListener("click", () => rebuildIndexFromPanel());
 
 // Кнопки выпуска обновления: одна в панели владельца, вторая на плашке
 document.getElementById("ownerReleaseBtn")?.addEventListener("click", () => publishRelease());
@@ -3232,6 +3235,323 @@ async function syncAllNames() {
   } finally {
     ownerSyncNamesBtn.disabled = false;
     ownerSyncNamesBtn.textContent = label;
+  }
+}
+
+// --- Пересборка списка песен: папки жанров → tracks.json --------------------
+//
+// Зачем: песни заливаются прямо в папки tracks/<жанр>/ (кнопка «Загрузить в …
+// для всех друзей» ведёт на страницу загрузки GitHub), а индекс tracks.json
+// после этого никто не обновляет. Сайт читает список из индекса — новые файлы
+// на нём не появляются. Так и накопилось 28 песен, которых сайт не видел:
+// на диске 119, в индексе 91, а жанр «ДипХаус» был пуст целиком.
+//
+// Раньше индекс собирали вручную скриптом music_website/build_tracks_index.py.
+// Эта функция делает то же самое из браузера: читает папки жанров через
+// GitHub API, сверяет с tracks.json и дописывает недостающие записи.
+//
+// Порядок песен владельца сохраняется: старые записи не трогаем вовсе
+// (остаются на своих местах), новые дописываются в конец своего жанра.
+
+const REBUILD_AUDIO_EXT = /\.(mp3|wav|ogg|flac|m4a|aac|opus|webm)$/i;
+const REBUILD_IMAGE_EXT = /\.(jpg|jpeg|png|webp|svg|gif)$/i;
+
+function setRebuildIndexHint(text, kind = "") {
+  if (!ownerRebuildIndexHint) return;
+  ownerRebuildIndexHint.textContent = text;
+  ownerRebuildIndexHint.classList.toggle("is-warn", kind === "warn");
+  ownerRebuildIndexHint.classList.toggle("is-ok", kind === "ok");
+}
+
+const REBUILD_DEFAULT_HINT =
+  "Если на компьютере песен больше, чем на телефоне — нажмите сюда.";
+
+// Название из имени файла — повторяет parse_name() из build_tracks_index.py,
+// иначе пересборка из браузера и пересборка скриптом давали бы разные названия.
+function rebuildCleanText(text) {
+  return String(text || "")
+    .replace(/\[[^\]]*\]/g, "")
+    .replace(/_+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function rebuildParseName(stem) {
+  const cleaned = rebuildCleanText(stem) || String(stem || "");
+  if (cleaned.includes(" - ")) {
+    const idx = cleaned.indexOf(" - ");
+    const artist = cleaned.slice(0, idx).trim();
+    const title = cleaned.slice(idx + 3).trim();
+    return {
+      artist: artist || "Неизвестный исполнитель",
+      title: title || cleaned,
+    };
+  }
+  return {
+    artist: "Моя коллекция",
+    title: cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : String(stem || ""),
+  };
+}
+
+// Собирает полный список песен из папок жанров, как это делает Python-скрипт.
+// Возвращает { tracks, folderCounts } — второй нужен для отчёта владельцу.
+async function rebuildScanFolders() {
+  const genreKeys = Object.keys(GENRES);
+  const folderCounts = {};
+
+  const listings = await Promise.all(
+    genreKeys.map(async (genre) => {
+      const items = await ghListDir(`music_website/tracks/${genre}`);
+      return { genre, items };
+    })
+  );
+
+  const scanned = [];
+  for (const { genre, items } of listings) {
+    if (!items) {
+      // Папку прочитать не удалось — это не «пусто», это ошибка.
+      // Молча считать её пустой нельзя: иначе пересборка решит, что
+      // треки жанра исчезли, и выкинет их из списка.
+      const err = new Error(`Не удалось прочитать папку ${genre}`);
+      err.code = "LISTING_FAILED";
+      throw err;
+    }
+
+    // Обложки ищем по имени файла без расширения — как в Python-скрипте
+    const coverByStem = new Map();
+    for (const item of items) {
+      if (item.type !== "file" || !REBUILD_IMAGE_EXT.test(item.name)) continue;
+      const stem = item.name.replace(/\.[^/.]+$/, "").toLowerCase();
+      coverByStem.set(stem, `tracks/${genre}/${item.name}`);
+    }
+
+    const audioFiles = items
+      .filter((item) => item.type === "file" && REBUILD_AUDIO_EXT.test(item.name))
+      .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "ru"));
+
+    folderCounts[genre] = audioFiles.length;
+
+    for (const item of audioFiles) {
+      const stem = item.name.replace(/\.[^/.]+$/, "");
+      const { artist, title } = rebuildParseName(stem);
+      scanned.push({
+        id: `tracks/${genre}/${item.name}`,
+        title,
+        artist,
+        genre,
+        src: `tracks/${genre}/${item.name}`,
+        cover: coverByStem.get(stem.toLowerCase()) || null,
+        duration: "--:--",
+      });
+    }
+  }
+
+  return { tracks: scanned, folderCounts };
+}
+
+// Дописывает в tracks.json то, чего в нём нет. Существующие записи не меняются.
+async function rebuildTracksIndex() {
+  const indexInfo = await ghGetFile(TRACKS_INDEX_PATH);
+  if (!indexInfo || !indexInfo.content) {
+    const err = new Error("Не удалось прочитать tracks.json");
+    err.code = "INDEX_UNREADABLE";
+    throw err;
+  }
+
+  let index;
+  try {
+    index = JSON.parse(decodeGithubContent(indexInfo.content));
+  } catch {
+    const err = new Error("tracks.json повреждён — пересборка отменена");
+    err.code = "INDEX_BROKEN";
+    throw err;
+  }
+  if (!index || !Array.isArray(index.tracks)) {
+    const err = new Error("tracks.json в неожиданном формате — пересборка отменена");
+    err.code = "INDEX_BROKEN";
+    throw err;
+  }
+
+  const { tracks: scanned, folderCounts } = await rebuildScanFolders();
+
+  // Сверяем по нормализованному пути: registro и форма юникода могут отличаться
+  const known = new Set();
+  for (const entry of index.tracks) {
+    const key = metadataKey(entry?.src || entry?.id || "");
+    if (key) known.add(key);
+  }
+
+  const fresh = scanned.filter((track) => !known.has(metadataKey(track.src)));
+
+  // Метаданные главнее имени файла — как в Python-скрипте
+  try {
+    const byKey = await loadMetadataOverrides(true);
+    if (byKey && byKey.size) {
+      for (const track of fresh) {
+        applyMetadataEntryToTrack(
+          track,
+          byKey.get(metadataKey(track.src)) || byKey.get(metadataKey(track.id))
+        );
+      }
+    }
+  } catch {
+    // не критично: названия останутся из имени файла
+  }
+
+  // Новые записи уходят в конец своего жанра, старые не двигаются
+  const maxOrder = new Map();
+  for (const entry of index.tracks) {
+    const genre = entry?.genre;
+    if (!genre) continue;
+    const value = Number(entry.order);
+    if (!Number.isFinite(value)) continue;
+    if (!maxOrder.has(genre) || value > maxOrder.get(genre)) maxOrder.set(genre, value);
+  }
+  for (const track of fresh) {
+    const next = (maxOrder.get(track.genre) ?? -1) + 1;
+    track.order = next;
+    maxOrder.set(track.genre, next);
+  }
+
+  const folderTotal = Object.values(folderCounts).reduce((a, b) => a + b, 0);
+
+  if (fresh.length === 0) {
+    return {
+      added: 0,
+      total: index.tracks.length,
+      folderTotal,
+      folderCounts,
+      changed: false,
+    };
+  }
+
+  const nextTracks = index.tracks.concat(fresh);
+  const content = encodeGithubContent(JSON.stringify({ tracks: nextTracks }, null, 2) + "\n");
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(ghContentsUrl(TRACKS_INDEX_PATH), {
+      method: "PUT",
+      headers: { ...ghHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `Rebuild tracks index: ${fresh.length} new track(s)`,
+        content,
+        sha: indexInfo.sha,
+        branch: GITHUB_BRANCH,
+      }),
+    });
+    if (res.ok) {
+      return {
+        added: fresh.length,
+        total: nextTracks.length,
+        folderTotal,
+        folderCounts,
+        changed: true,
+        addedTracks: fresh,
+      };
+    }
+    // 409 — файл успели изменить: перечитываем sha и пробуем ещё раз
+    if (res.status === 409 && attempt === 0) {
+      const freshInfo = await ghGetFile(TRACKS_INDEX_PATH);
+      if (freshInfo?.sha) {
+        indexInfo.sha = freshInfo.sha;
+        continue;
+      }
+    }
+    const err = new Error(`GitHub ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return { added: 0, total: index.tracks.length, folderTotal, folderCounts, changed: false };
+}
+
+// Кнопка «Пересобрать список» в панели владельца
+async function rebuildIndexFromPanel() {
+  if (!ownerRebuildIndexBtn) return;
+  if (ownerRebuildIndexBtn.disabled) return;
+
+  // На локальном сервере папки сканируются при каждом запросе — пересборка не нужна
+  if (state.serverMode) {
+    setRebuildIndexHint("Локальный сервер сканирует папки сам — обновляем список…");
+    await loadTracksFromServer(true);
+    setRebuildIndexHint("Список обновлён с локального сервера.", "ok");
+    return;
+  }
+
+  if (!getGithubToken()) {
+    setRebuildIndexHint(
+      "Нужен токен GitHub: вставьте его ниже в поле токена и нажмите «Сохранить».",
+      "warn"
+    );
+    return;
+  }
+
+  ownerRebuildIndexBtn.disabled = true;
+  const label = ownerRebuildIndexBtn.textContent;
+  ownerRebuildIndexBtn.textContent = "Собираем…";
+  setRebuildIndexHint("Читаем папки жанров на GitHub…");
+
+  try {
+    const result = await rebuildTracksIndex();
+
+    // Перечитываем индекс с сайта и сразу показываем то, что получилось
+    try {
+      const res = await fetch(`tracks/tracks.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.tracks)) {
+          state.tracks = data.tracks;
+          await applyMetadataOverrides(state.tracks, true);
+          applyTrackOrder();
+          renderAll();
+        }
+      }
+    } catch {
+      // не критично: список обновится при следующей загрузке страницы
+    }
+
+    if (!result.changed) {
+      setRebuildIndexHint(
+        `Всё уже в списке: ${result.total} треков, столько же в папках.`,
+        "ok"
+      );
+      showToast("Список актуален — добавлять нечего");
+    } else {
+      // Показываем по жанрам, откуда пришли новые песни
+      const parts = [];
+      for (const [genre, count] of Object.entries(result.folderCounts || {})) {
+        const label = GENRES[genre]?.label || genre;
+        parts.push(`${label}: ${count}`);
+      }
+      const totalText = `${result.folderTotal} в папках`;
+      setRebuildIndexHint(
+        `Готово: добавлено ${result.added}, теперь в списке ${result.total} (${totalText}).`,
+        "ok"
+      );
+      showToast(`Список пересобран · добавлено ${result.added}`);
+    }
+  } catch (err) {
+    const code = err?.code;
+    if (err?.status === 401 || err?.status === 403) {
+      setRebuildIndexHint(
+        "GitHub не принял токен или у него нет прав на запись. Проверьте токен ниже.",
+        "warn"
+      );
+    } else if (code === "LISTING_FAILED") {
+      setRebuildIndexHint(
+        `${err.message}. Проверьте интернет и попробуйте ещё раз — список не изменён.`,
+        "warn"
+      );
+    } else if (code === "INDEX_BROKEN" || code === "INDEX_UNREADABLE") {
+      setRebuildIndexHint(`${err.message}.`, "warn");
+    } else {
+      setRebuildIndexHint(
+        `Не удалось пересобрать список (${err?.status || "сеть"}). Попробуйте ещё раз.`,
+        "warn"
+      );
+    }
+  } finally {
+    ownerRebuildIndexBtn.disabled = false;
+    ownerRebuildIndexBtn.textContent = label;
   }
 }
 
