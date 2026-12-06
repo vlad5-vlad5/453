@@ -651,6 +651,16 @@
       "order": 6
     },
     {
+      "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
+      "title": "Восточный ветер (1)",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 7
+    },
+    {
       "id": "tracks/deephouse/Неоновый туман [sunodownloaderpro].mp3",
       "title": "Неоновый туман",
       "artist": "Моя коллекция",
@@ -658,7 +668,7 @@
       "src": "tracks/deephouse/Неоновый туман [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 7
+      "order": 8
     },
     {
       "id": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
@@ -668,7 +678,7 @@
       "src": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 9
     },
     {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
@@ -678,7 +688,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 10
     },
     {
       "id": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
@@ -686,16 +696,6 @@
       "artist": "Моя коллекция",
       "genre": "deephouse",
       "src": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 10
-    },
-    {
-      "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
-      "title": "Восточный ветер (1)",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
       "order": 11
