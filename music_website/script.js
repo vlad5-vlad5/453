@@ -297,7 +297,38 @@ const changeCoverInput = document.getElementById("changeCoverInput");
 const toastContainer = document.getElementById("toastContainer");
 
 // Уведомления
+// Сообщения бывают двух сортов: подтверждение («Выпущено 2026-12-15»)
+// и предупреждение («Сборка не закончилась», «Не удалось…»). Вторые
+// подсвечиваем, чтобы не проскочили как успех.
+function isToastWarning(message) {
+  return /не удалось|не подошёл|не принял|не закончил|подождите|нужен токен|нечего|ошибк|не получилось|проверьте/i.test(
+    String(message || "")
+  );
+}
+
+// Панель владельца открыта прямо сейчас?
+// Смотрим на DOM, а не на переменную ownerPanelOpen: showToast объявлен
+// выше неё, и обращение к ещё не инициализированному let упало бы.
+function isOwnerPanelVisible() {
+  const panel = document.getElementById("ownerPanel");
+  return Boolean(panel && !panel.classList.contains("hidden"));
+}
+
 function showToast(message) {
+  // Пока открыта панель владельца, результат показываем ВНУТРИ окна.
+  //
+  // Раньше тост всплывал в правом нижнем углу поверх всего — и на скриншоте
+  // владельца «Готов к выпуску» лёг ровно на кнопку «Выпустить обновление»,
+  // закрыв её собой. А это как раз тот ответ, который нужно прочитать:
+  // «Выпущено 2026-12-15» или «Сборка ещё не закончилась».
+  //
+  // В панели тост живёт в потоке — ничего не перекрывает и не исчезает
+  // через 2.6 секунды, так что успеть прочитать можно всегда.
+  if (isOwnerPanelVisible()) {
+    showOwnerToast(message);
+    return;
+  }
+
   const el = document.createElement("div");
   el.className = "toast";
   el.textContent = message;
@@ -307,6 +338,25 @@ function showToast(message) {
     el.style.transition = "opacity 0.25s ease";
     setTimeout(() => el.remove(), 260);
   }, 2600);
+}
+
+// Полоска результата в самой панели. Держится, пока её не сменят
+// следующим сообщением или не закроют панель.
+function showOwnerToast(message) {
+  const el = document.getElementById("ownerToast");
+  if (!el) return;
+  const warn = isToastWarning(message);
+  el.textContent = message;
+  el.classList.remove("hidden", "is-warn", "is-ok");
+  el.classList.add(warn ? "is-warn" : "is-ok");
+}
+
+function clearOwnerToast() {
+  const el = document.getElementById("ownerToast");
+  if (!el) return;
+  el.textContent = "";
+  el.classList.add("hidden");
+  el.classList.remove("is-warn", "is-ok");
 }
 
 // --- Аудиодвижок: Бас-буст, Объёмный звук 3D, 3-полосный эквалайзер и лимитер ---
@@ -2120,6 +2170,8 @@ function openOwnerPanel() {
   if (!ownerPanel) return;
   ownerPanelOpen = true;
   ownerPanel.classList.remove("hidden");
+  // Прошлый результат мог остаться с прошлого раза — не путаем с новым
+  clearOwnerToast();
   renderOwnerPanel();
   refreshOwnerPanel();
   // Заодно узнаём, сколько накопилось с последнего выпуска — это видно
@@ -2131,6 +2183,8 @@ function closeOwnerPanel() {
   if (!ownerPanel) return;
   ownerPanelOpen = false;
   ownerPanel.classList.add("hidden");
+  // Полоска результата живёт только внутри панели — снаружи ей не место
+  clearOwnerToast();
 }
 
 ownerStatsBtn?.addEventListener("click", openOwnerPanel);

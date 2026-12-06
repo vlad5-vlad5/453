@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/og-cover.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261225a" />
+  <link rel="stylesheet" href="style.css?v=20261226a" />
 </head>
 <body>
   <!-- Фон: чёрно-белый дуэт, поверх него — свет выбранного жанра и снег -->
@@ -633,6 +633,12 @@
 
       <div class="owner-status" id="ownerSyncStatus">Загрузка данных…</div>
 
+      <!-- Результат последнего действия («Выпущено 2026-12-15», «Сборка
+           ещё не закончилась»). Раньше это приходило тостом в правом
+           нижнем углу и наезжало на кнопки панели; теперь живёт здесь,
+           в потоке окна. Показывается только когда есть что сказать. -->
+      <p class="owner-toast hidden" id="ownerToast" role="status" aria-live="polite"></p>
+
       <!-- Какая версия и какая сборка реально загружены.
            Раньше это висело в жёлтой рамке поверх всего экрана; рамку убрали,
            а диагностика нужна: цифра в release.json может совпадать, а файлы
@@ -802,6 +808,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <audio id="audioPlayer" preload="metadata" crossorigin="anonymous" controlsList="nodownload"></audio>
-  <script src="script.js?v=20261225a"></script>
+  <script src="script.js?v=20261226a"></script>
 </body>
 </html>
