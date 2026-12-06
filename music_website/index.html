@@ -25,7 +25,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="assets/og-cover.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261222a" />
+  <link rel="stylesheet" href="style.css?v=20261225a" />
 </head>
 <body>
   <!-- Фон: чёрно-белый дуэт, поверх него — свет выбранного жанра и снег -->
@@ -658,6 +658,19 @@
         </p>
       </div>
 
+      <!-- Пересборка списка песен: сканирует папки жанров на GitHub и
+           дописывает в tracks.json файлы, которых там ещё нет.
+           Песни заливаются прямо в папки tracks/<жанр>/, а индекс сам
+           не обновляется — без этой кнопки новые песни на сайте не видны. -->
+      <div class="owner-rebuild">
+        <button type="button" class="btn btn-primary btn-sm" id="ownerRebuildIndexBtn">
+          Пересобрать список
+        </button>
+        <p class="owner-rebuild-hint" id="ownerRebuildIndexHint">
+          Если на компьютере песен больше, чем на телефоне — нажмите сюда.
+        </p>
+      </div>
+
       <!-- Выпуск обновления: поднимает номер в release.json на следующий.
            Гости получат новую версию на паузе или в конце трека. -->
       <div class="owner-release">
@@ -789,6 +802,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <audio id="audioPlayer" preload="metadata" crossorigin="anonymous" controlsList="nodownload"></audio>
-  <script src="script.js?v=20261223a"></script>
+  <script src="script.js?v=20261225a"></script>
 </body>
 </html>

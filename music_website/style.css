@@ -3432,6 +3432,42 @@ body:not([data-theme]) .aurora-theme {
   color: #fde68a;
 }
 
+/* Блок «Пересобрать список» — тот же вид, что у синхронизации названий:
+   это родственные действия, разные только по смыслу. */
+.owner-rebuild {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+}
+
+.owner-rebuild .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.owner-rebuild-hint {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.owner-rebuild-hint.is-ok {
+  color: #86efac;
+}
+
+.owner-rebuild-hint.is-warn {
+  color: #fde68a;
+}
+
 .owner-tabs {
   display: inline-flex;
   gap: 4px;
