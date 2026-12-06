@@ -858,6 +858,15 @@
       "src": "tracks/discodacha/Музыка.mp3",
       "cover": null,
       "duration": "3:19"
+    },
+    {
+      "id": "tracks/ruspop/Эхо в пустоте [sunodownloaderpro].mp3",
+      "title": "Эхо в пустоте",
+      "artist": "Макс Барск.их",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Эхо в пустоте [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--"
     }
   ]
 }
