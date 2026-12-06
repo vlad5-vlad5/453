@@ -849,6 +849,15 @@
       "cover": null,
       "duration": "--:--",
       "order": 0
+    },
+    {
+      "id": "tracks/discodacha/Музыка.mp3",
+      "title": "Музыка",
+      "artist": "Огур.цов",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Музыка.mp3",
+      "cover": null,
+      "duration": "3:19"
     }
   ]
 }
