@@ -261,16 +261,6 @@
       "order": 2
     },
     {
-      "id": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
-      "title": "Rain in the Summer",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 3
-    },
-    {
       "id": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
       "title": "Neon Angels",
       "artist": "Моя коллекция",
@@ -278,7 +268,7 @@
       "src": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 3
     },
     {
       "id": "tracks/disco/Mr [sunodownloaderpro].mp3",
@@ -286,6 +276,16 @@
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Mr [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 4
+    },
+    {
+      "id": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
+      "title": "Rain in the Summer",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 5
