@@ -1189,6 +1189,116 @@
       "cover": null,
       "duration": "--:--",
       "order": 0
+    },
+    {
+      "id": "tracks/disco/Dreamland Express [sunodownloaderpro].mp3",
+      "title": "Dreamland Express",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Dreamland Express [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 16
+    },
+    {
+      "id": "tracks/disco/Fly Away With Me [sunodownloaderpro].mp3",
+      "title": "Fly Away With Me",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Fly Away With Me [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 17
+    },
+    {
+      "id": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
+      "title": "Maximum Speed",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 18
+    },
+    {
+      "id": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
+      "title": "Move Your Body",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 19
+    },
+    {
+      "id": "tracks/disco/Mr [sunodownloaderpro].mp3",
+      "title": "Mr",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Mr [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 20
+    },
+    {
+      "id": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
+      "title": "Neon Angels",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 21
+    },
+    {
+      "id": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
+      "title": "Rain in the Summer (1)",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 22
+    },
+    {
+      "id": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
+      "title": "Rain in the Summer",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 23
+    },
+    {
+      "id": "tracks/disco/Summer Rain [sunodownloaderpro].mp3",
+      "title": "Summer Rain",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Summer Rain [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 24
+    },
+    {
+      "id": "tracks/disco/Supersonic Love [sunodownloaderpro].mp3",
+      "title": "Supersonic Love",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Supersonic Love [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 25
+    },
+    {
+      "id": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
+      "title": "Take Away The Colour Of The",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 26
     }
   ]
 }
