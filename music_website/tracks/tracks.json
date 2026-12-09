@@ -371,21 +371,21 @@
       "order": 13
     },
     {
-      "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
-      "title": "Heartbeat of the City (3)",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 14
-    },
-    {
       "id": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
       "title": "Rain in the Summer (1)",
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 14
+    },
+    {
+      "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
+      "title": "Heartbeat of the City (3)",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
       "cover": null,
       "duration": "--:--",
       "order": 15
