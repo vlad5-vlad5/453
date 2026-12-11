@@ -251,16 +251,6 @@
       "order": 1
     },
     {
-      "id": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
-      "title": "Take Away The Colour Of The",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 2
-    },
-    {
       "id": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
       "title": "Neon Angels",
       "artist": "Моя коллекция",
@@ -268,7 +258,7 @@
       "src": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 3
+      "order": 2
     },
     {
       "id": "tracks/disco/Mr [sunodownloaderpro].mp3",
@@ -278,7 +268,7 @@
       "src": "tracks/disco/Mr [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 4
+      "order": 3
     },
     {
       "id": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
@@ -288,7 +278,7 @@
       "src": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 5
+      "order": 4
     },
     {
       "id": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
@@ -298,7 +288,7 @@
       "src": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 6
+      "order": 5
     },
     {
       "id": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
@@ -306,6 +296,16 @@
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 6
+    },
+    {
+      "id": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
+      "title": "Take Away The Colour Of The",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 7
