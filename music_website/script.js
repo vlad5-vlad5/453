@@ -7,7 +7,9 @@ const GENRES = {
   discodacha: { label: "ДискоДача", icon: "☀", folder: "tracks/discodacha" },
   deephouse: { label: "ДипХаус", icon: "⚡", folder: "tracks/deephouse" },
   ruspop: { label: "Русская Поп-музыка", icon: "🎤", folder: "tracks/ruspop" },
-  other: { label: "Разное", icon: "♫", folder: "tracks/other" },
+  // Ключ жанра и папка остаются "other": к ним привязаны пути файлов, лайки
+  // и избранное. Переименована только подпись на сайте — как у disco.
+  other: { label: "Релакс", icon: "🌿", folder: "tracks/other" },
   // Музыка наших гостей: раздел наполняет владелец — гости присылают песни,
   // владелец загружает их через «Добавить трек». Отдельный ключ нужен, чтобы
   // лайки, комментарии и избранное работали так же, как в обычных жанрах.
@@ -2059,7 +2061,7 @@ function ownerTrackRow(track) {
   const cover = track.cover
     ? `<img src="${escapeHtml(track.cover)}" alt="" loading="lazy" />`
     : "♪";
-  const genre = GENRES[track.genre]?.label || "Разное";
+  const genre = GENRES[track.genre]?.label || "Релакс";
   return `
     <div class="owner-row-cover">${cover}</div>
     <div class="owner-row-body">
