@@ -1299,6 +1299,116 @@
       "cover": null,
       "duration": "--:--",
       "order": 0
+    },
+    {
+      "id": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
+      "title": "Dance into the Light",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 35
+    },
+    {
+      "id": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
+      "title": "Danse avec moi",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 36
+    },
+    {
+      "id": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
+      "title": "Feel the Love Again",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 37
+    },
+    {
+      "id": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
+      "title": "Forever Young, Forever Free",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 38
+    },
+    {
+      "id": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
+      "title": "Neon Love",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 39
+    },
+    {
+      "id": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
+      "title": "Never Too Late",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 40
+    },
+    {
+      "id": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
+      "title": "Out of the Dark",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 41
+    },
+    {
+      "id": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
+      "title": "Schritt für Schritt",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 42
+    },
+    {
+      "id": "tracks/discodacha/На высоте [sunodownloaderpro].mp3",
+      "title": "На высоте",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/На высоте [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 20
+    },
+    {
+      "id": "tracks/discodacha/После дождя [sunodownloaderpro].mp3",
+      "title": "После дождя",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/После дождя [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 21
+    },
+    {
+      "id": "tracks/discodacha/Свет внутри [sunodownloaderpro] (1).mp3",
+      "title": "Свет внутри (1)",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Свет внутри [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 22
     }
   ]
 }
