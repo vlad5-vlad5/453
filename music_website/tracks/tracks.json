@@ -1409,6 +1409,26 @@
       "cover": null,
       "duration": "--:--",
       "order": 22
+    },
+    {
+      "id": "tracks/other/Sacred Hypnosis [sunodownloaderpro] (1).mp3",
+      "title": "Sacred Hypnosis (1)",
+      "artist": "Моя коллекция",
+      "genre": "other",
+      "src": "tracks/other/Sacred Hypnosis [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 0
+    },
+    {
+      "id": "tracks/other/Sacred Hypnosis [sunodownloaderpro].mp3",
+      "title": "Sacred Hypnosis",
+      "artist": "Моя коллекция",
+      "genre": "other",
+      "src": "tracks/other/Sacred Hypnosis [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 1
     }
   ]
 }
