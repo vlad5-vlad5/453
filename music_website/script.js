@@ -1,4 +1,16 @@
 // Справочник жанров
+// Откуда сайт берёт музыку.
+// Пусто — файлы лежат рядом с сайтом (обычный случай).
+// Задано — файлы забираются из GitHub напрямую.
+// Зачем: папка tracks исключена из публикации Pages, поэтому mp3 больше
+// не занимают лимит сайта (1 ГБ), но остаются в репозитории и доступны
+// по прямой ссылке. GitHub отдаёт их с заголовком CORS, поэтому бас-буст,
+// эквалайзер и усиление продолжают работать.
+// Пути в tracks.json при этом не меняются — они по-прежнему указывают
+// в репозиторий, поэтому панель владельца, удаление и переименование
+// продолжают работать.
+const MUSIC_BASE_URL = "https://raw.githubusercontent.com/vlad5-vlad5/453/main/music_website";
+
 const GENRES = {
   chanson: { label: "Шансон", icon: "🎸", folder: "tracks/chanson" },
   // Ключ жанра остаётся "disco": к нему привязаны пути файлов, а значит
@@ -1739,7 +1751,7 @@ function drawVisualizer() {
 function encodeTrackUrl(url) {
   if (!url) return "";
   if (/^(https?:|blob:|data:)/i.test(url)) return url;
-  return url
+  const encoded = url
     .split("/")
     .map((part) => {
       try {
@@ -1749,6 +1761,22 @@ function encodeTrackUrl(url) {
       }
     })
     .join("/");
+  // Музыка во внешнем хранилище: подставляем базу только для файлов
+  // из папки tracks. Обложки, иконки и прочее остаются рядом с сайтом.
+  if (MUSIC_BASE_URL && encoded.startsWith("tracks/")) {
+    return `${MUSIC_BASE_URL.replace(/\/+$/, "")}/${encoded}`;
+  }
+  return encoded;
+}
+
+// Адрес файла для скачивания. Отличается от encodeTrackUrl тем, что
+// всегда ведёт на исходный файл: если музыка вынесена наружу — на адрес
+// в хранилище, а не на копию внутри сайта (её там может не быть).
+function trackFileUrl(track) {
+  const raw = String((track && (track.src || track.id)) || "");
+  if (!raw) return "";
+  if (/^(https?:|blob:|data:)/i.test(raw)) return raw;
+  return encodeTrackUrl(raw);
 }
 
 // Утилиты
@@ -3723,8 +3751,15 @@ function downloadTrack(trackId) {
   // у большинства записей; repoPathForWrite отсекает внешние ссылки
   // (http, data:, blob:), которые скачивать бессмысленно.
   const src = String(track.src || track.id || "");
-  if (!src || /^(https?:|data:|blob:)/i.test(src)) {
-    showToast("Эту песню нельзя скачать — файл лежит не на сайте");
+  if (!src) {
+    showToast("Эту песню нельзя скачать — файл не найден");
+    return;
+  }
+  // Ссылку на файл строим до проверки: если музыка вынесена из сайта,
+  // trackFileUrl вернёт адрес в хранилище, и скачивание продолжит работать.
+  const fileUrl = trackFileUrl(track);
+  if (!fileUrl) {
+    showToast("Эту песню нельзя скачать — файл не найден");
     return;
   }
 
@@ -3746,7 +3781,7 @@ function downloadTrack(trackId) {
 
   showToast("Готовим файл…");
 
-  fetch(src, { cache: "no-store" })
+  fetch(fileUrl, { cache: "no-store" })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.blob();
