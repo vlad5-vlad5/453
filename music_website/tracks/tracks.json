@@ -1281,14 +1281,14 @@
       "order": 40
     },
     {
-      "id": "tracks/other/Самогонка.mp3",
+      "id": "tracks/discodacha/Самогонка.mp3",
       "title": "Самогонка",
       "artist": "Моя коллекция",
-      "genre": "other",
-      "src": "tracks/other/Самогонка.mp3",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Самогонка.mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 0
+      "order": 19
     },
     {
       "id": "tracks/guests/Paper Crown [sunodownloaderpro].mp3",
