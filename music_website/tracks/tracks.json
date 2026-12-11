@@ -231,16 +231,6 @@
       "order": 22
     },
     {
-      "id": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
-      "title": "Take Away The Colour Of The",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 7
-    },
-    {
       "id": "tracks/disco/Supersonic Love [sunodownloaderpro].mp3",
       "title": "Supersonic Love",
       "artist": "Моя коллекция",
@@ -248,7 +238,7 @@
       "src": "tracks/disco/Supersonic Love [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 8
+      "order": 0
     },
     {
       "id": "tracks/disco/Summer Rain [sunodownloaderpro].mp3",
@@ -258,7 +248,17 @@
       "src": "tracks/disco/Summer Rain [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 9
+      "order": 1
+    },
+    {
+      "id": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
+      "title": "Take Away The Colour Of The",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Take Away The Colour Of The [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 2
     },
     {
       "id": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
@@ -268,7 +268,7 @@
       "src": "tracks/disco/Neon Angels [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 10
+      "order": 3
     },
     {
       "id": "tracks/disco/Mr [sunodownloaderpro].mp3",
@@ -278,7 +278,7 @@
       "src": "tracks/disco/Mr [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 11
+      "order": 4
     },
     {
       "id": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
@@ -288,7 +288,7 @@
       "src": "tracks/disco/Rain in the Summer [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 12
+      "order": 5
     },
     {
       "id": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
@@ -298,7 +298,7 @@
       "src": "tracks/disco/Move Your Body [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 13
+      "order": 6
     },
     {
       "id": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
@@ -308,7 +308,7 @@
       "src": "tracks/disco/Maximum Speed [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 15
+      "order": 7
     },
     {
       "id": "tracks/disco/Fly Away With Me [sunodownloaderpro].mp3",
@@ -318,7 +318,7 @@
       "src": "tracks/disco/Fly Away With Me [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 16
+      "order": 8
     },
     {
       "id": "tracks/disco/Dreamland Express [sunodownloaderpro].mp3",
@@ -328,7 +328,7 @@
       "src": "tracks/disco/Dreamland Express [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 17
+      "order": 9
     },
     {
       "id": "tracks/disco/Atlantis Is Calling [sunodownloaderpro] (1).mp3",
@@ -338,7 +338,7 @@
       "src": "tracks/disco/Atlantis Is Calling [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 18
+      "order": 10
     },
     {
       "id": "tracks/disco/Geronimo [sunodownloaderpro].mp3",
@@ -348,7 +348,7 @@
       "src": "tracks/disco/Geronimo [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 19
+      "order": 11
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (1).mp3",
@@ -358,7 +358,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 20
+      "order": 12
     },
     {
       "id": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
@@ -368,7 +368,7 @@
       "src": "tracks/disco/Jet Airliner [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 21
+      "order": 13
     },
     {
       "id": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
@@ -378,7 +378,7 @@
       "src": "tracks/disco/Rain in the Summer [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 22
+      "order": 14
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
@@ -388,7 +388,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (3).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 23
+      "order": 15
     },
     {
       "id": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
@@ -398,7 +398,7 @@
       "src": "tracks/disco/Jet Airliner [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 24
+      "order": 16
     },
     {
       "id": "tracks/disco/Louie, Louie [sunodownloaderpro].mp3",
@@ -408,7 +408,7 @@
       "src": "tracks/disco/Louie, Louie [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 25
+      "order": 17
     },
     {
       "id": "tracks/disco/My Lady [sunodownloaderpro].mp3",
@@ -418,7 +418,7 @@
       "src": "tracks/disco/My Lady [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 26
+      "order": 18
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
@@ -428,7 +428,7 @@
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro] (2).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 27
+      "order": 19
     },
     {
       "id": "tracks/disco/Atlantis Is Calling [sunodownloaderpro].mp3",
@@ -438,7 +438,7 @@
       "src": "tracks/disco/Atlantis Is Calling [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 28
+      "order": 20
     },
     {
       "id": "tracks/disco/Secret Lover [sunodownloaderpro].mp3",
@@ -448,7 +448,7 @@
       "src": "tracks/disco/Secret Lover [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 29
+      "order": 21
     },
     {
       "id": "tracks/disco/Summer Wind [sunodownloaderpro] (1).mp3",
@@ -458,7 +458,7 @@
       "src": "tracks/disco/Summer Wind [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 30
+      "order": 22
     },
     {
       "id": "tracks/disco/Summer Wind [sunodownloaderpro].mp3",
@@ -468,7 +468,7 @@
       "src": "tracks/disco/Summer Wind [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 31
+      "order": 23
     },
     {
       "id": "tracks/disco/You Are Not Alone [sunodownloaderpro] (1).mp3",
@@ -478,7 +478,7 @@
       "src": "tracks/disco/You Are Not Alone [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 32
+      "order": 24
     },
     {
       "id": "tracks/disco/You Are Not Alone [sunodownloaderpro].mp3",
@@ -488,7 +488,7 @@
       "src": "tracks/disco/You Are Not Alone [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 33
+      "order": 25
     },
     {
       "id": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
@@ -496,6 +496,86 @@
       "artist": "Моя коллекция",
       "genre": "disco",
       "src": "tracks/disco/Heartbeat of the City [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 26
+    },
+    {
+      "id": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
+      "title": "Dance into the Light",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 27
+    },
+    {
+      "id": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
+      "title": "Danse avec moi",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 28
+    },
+    {
+      "id": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
+      "title": "Feel the Love Again",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 29
+    },
+    {
+      "id": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
+      "title": "Forever Young, Forever Free",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 30
+    },
+    {
+      "id": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
+      "title": "Neon Love",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 31
+    },
+    {
+      "id": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
+      "title": "Never Too Late",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 32
+    },
+    {
+      "id": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
+      "title": "Out of the Dark",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 33
+    },
+    {
+      "id": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
+      "title": "Schritt für Schritt",
+      "artist": "Моя коллекция",
+      "genre": "disco",
+      "src": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 34
@@ -1299,86 +1379,6 @@
       "cover": null,
       "duration": "--:--",
       "order": 0
-    },
-    {
-      "id": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
-      "title": "Dance into the Light",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Dance into the Light [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 35
-    },
-    {
-      "id": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
-      "title": "Danse avec moi",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Danse avec moi [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 36
-    },
-    {
-      "id": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
-      "title": "Feel the Love Again",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Feel the Love Again [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 37
-    },
-    {
-      "id": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
-      "title": "Forever Young, Forever Free",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Forever Young, Forever Free [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 38
-    },
-    {
-      "id": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
-      "title": "Neon Love",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Neon Love [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 39
-    },
-    {
-      "id": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
-      "title": "Never Too Late",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Never Too Late [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 40
-    },
-    {
-      "id": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
-      "title": "Out of the Dark",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Out of the Dark [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 41
-    },
-    {
-      "id": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
-      "title": "Schritt für Schritt",
-      "artist": "Моя коллекция",
-      "genre": "disco",
-      "src": "tracks/disco/Schritt für Schritt [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 42
     },
     {
       "id": "tracks/discodacha/На высоте [sunodownloaderpro].mp3",
