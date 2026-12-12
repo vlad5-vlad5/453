@@ -1748,19 +1748,35 @@ function drawVisualizer() {
 }
 
 // Безопасное кодирование путей к аудио и обложкам (кириллица, пробелы, запятые, скобки)
+// Кодирование одного сегмента пути.
+//
+// encodeURIComponent превращает запятую в %2C, но в пути запятая — это
+// разрешённый символ (sub-delim) по RFC 3986. GitHub отдаёт файлы по сырой
+// запятой, а запрос с %2C в пути заканчивается 404: play() отклоняется,
+// и гость видит «Не удалось воспроизвести файл».
+//
+// Ломались ровно треки с запятой в названии: «Гуляй, душа», «Louie, Louie»,
+// «Отпусти меня, осень». У deephouse, ruspop, «Релакса» и «Музыки гостей»
+// запятых в именах нет — поэтому там очередь шла без сбоев.
+//
+// Всё остальное оставляем как было: скобки, пробелы и кириллица прекрасно
+// работают закодированными (Шоколадный зайчик с [ ] играет). Меняем только
+// запятую — минимальная правка с предсказуемым результатом.
+function encodePathSegment(segment) {
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    // Сегмент уже с «битым» процентом — кодируем как есть
+    decoded = segment;
+  }
+  return encodeURIComponent(decoded).replace(/%2C/gi, ",");
+}
+
 function encodeTrackUrl(url) {
   if (!url) return "";
   if (/^(https?:|blob:|data:)/i.test(url)) return url;
-  const encoded = url
-    .split("/")
-    .map((part) => {
-      try {
-        return encodeURIComponent(decodeURIComponent(part));
-      } catch {
-        return encodeURIComponent(part);
-      }
-    })
-    .join("/");
+  const encoded = url.split("/").map(encodePathSegment).join("/");
   // Музыка во внешнем хранилище: подставляем базу только для файлов
   // из папки tracks. Обложки, иконки и прочее остаются рядом с сайтом.
   if (MUSIC_BASE_URL && encoded.startsWith("tracks/")) {
@@ -1851,7 +1867,7 @@ async function mergeNewTracksFromGitHub() {
         for (const item of items) {
           if (item.type === "file" && IMAGE_EXT_RE.test(item.name)) {
             const stem = item.name.replace(/\.[^/.]+$/, "").toLowerCase();
-            coverByStem.set(stem, item.download_url || `tracks/${genre}/${encodeURIComponent(item.name)}`);
+            coverByStem.set(stem, item.download_url || `tracks/${genre}/${encodePathSegment(item.name)}`);
           }
         }
 
@@ -1867,7 +1883,7 @@ async function mergeNewTracksFromGitHub() {
             title,
             artist,
             genre,
-            src: `tracks/${genre}/${encodeURIComponent(item.name)}`,
+            src: `tracks/${genre}/${encodePathSegment(item.name)}`,
             fallbackSrc: item.download_url || null,
             cover: coverByStem.get(stem) || null,
             duration: "--:--",
@@ -4929,6 +4945,24 @@ function initMediaSessionHandlers() {
 // Воспроизведение (чистый нативный <audio> по умолчанию, AudioContext — только при включённом EQ/Бас/3D)
 let playSeq = 0;
 
+// Идёт переход к следующему треку: предыдущий уже кончился, а новый ещё
+// не зазвучал (play() ждёт загрузки файла). Обновление страницы в этот
+// момент рвёт очередь — поэтому canApplyUpdateSilently смотрит и сюда.
+let trackHandoffUntil = 0;
+const TRACK_HANDOFF_MS = 15000;
+
+function beginTrackHandoff() {
+  trackHandoffUntil = Date.now() + TRACK_HANDOFF_MS;
+}
+
+function endTrackHandoff() {
+  trackHandoffUntil = 0;
+}
+
+function isTrackHandoff() {
+  return trackHandoffUntil !== 0 && Date.now() < trackHandoffUntil;
+}
+
 function playTrack(trackId) {
   const track = state.tracks.find((t) => t.id === trackId);
   if (!track) return;
@@ -4968,6 +5002,7 @@ function playTrack(trackId) {
     playPromise
       .then(() => {
         if (seq !== playSeq) return;
+        endTrackHandoff();
         state.isPlaying = true;
         updatePlayerUI();
         syncPlayingCardUI();
@@ -4980,6 +5015,9 @@ function playTrack(trackId) {
       .catch((err) => {
         if (seq !== playSeq) return;
         if (err && err.name === "AbortError") return;
+        // Файл не пошёл по любой причине — снимаем пометку перехода,
+        // иначе она 15 секунд запрещала бы обновление без нужды.
+        endTrackHandoff();
         // Если основной файл ещё не опубликован на GitHub Pages, пробуем запасную ссылку raw.githubusercontent.com
         if (track.fallbackSrc && audio.dataset.fallbackUsed !== "1") {
           audio.dataset.fallbackUsed = "1";
@@ -4988,6 +5026,7 @@ function playTrack(trackId) {
             .play()
             .then(() => {
               if (seq !== playSeq) return;
+              endTrackHandoff();
               state.isPlaying = true;
               updatePlayerUI();
               syncPlayingCardUI();
@@ -5005,6 +5044,7 @@ function playTrack(trackId) {
         // Типично после автоперезагрузки на заблокированном экране.
         // Не пугаем гостя ошибкой, а готовим запуск по первому касанию.
         if (err && err.name === "NotAllowedError") {
+          endTrackHandoff();
           armResumeOnFirstGesture(track.id);
           return;
         }
@@ -5599,6 +5639,9 @@ audio.addEventListener("ended", () => {
     audio.currentTime = 0;
     audio.play().catch(() => {});
   } else {
+    // Очередь продолжается: помечаем переход, чтобы проверка обновления
+    // не перезагрузила страницу, пока следующий файл ещё качается.
+    if (getNextTrackInQueue(1)) beginTrackHandoff();
     stepTrack(1);
   }
 });
@@ -6594,7 +6637,19 @@ let lastCheckedRelease = null;  // что видели на сайте при п
 // Можно ли прямо сейчас незаметно перезагрузить приложение
 function canApplyUpdateSilently() {
   const playing = Boolean(state.isPlaying) && !audio.paused && !audio.ended;
-  return !playing;
+  if (playing) return false;
+
+  // Трек только что доиграл, а очередь продолжается — перезагружаться нельзя.
+  //
+  // Между событием «ended» и реальным стартом следующей песни есть окно:
+  // play() асинхронный, файл качается из сети. В этот момент audio.paused
+  // уже true, а isPlaying ещё true, поэтому простая проверка «играет ли
+  // звук» говорит «можно обновляться». Перезагрузка вклинивается в запуск:
+  // следующая песня не звучит, а после восстановления включается пауза.
+  if (isTrackHandoff()) return false;
+  if (audio.ended && !state.isRepeat && getNextTrackInQueue(1)) return false;
+
+  return true;
 }
 
 // Плашка «вышло обновление». Держим её на экране, пока версию не применят:
@@ -7729,9 +7784,16 @@ function registerServiceWorker() {
     }
   }
 
-  // Безопасные моменты, когда перезагрузка никого не потревожит
+  // Безопасные моменты, когда перезагрузка никого не потревожит.
+  //
+  // Осторожно: браузер шлёт "pause" и тогда, когда трек доиграл до конца.
+  // Это не пауза, а переход к следующей песне — перезагружаться здесь
+  // нельзя, иначе очередь рвётся. Отдельно отсекаем случай, когда пауза
+  // пришла во время смены src (новый файл ещё грузится).
   audio.addEventListener("pause", () => {
     reportPlaybackState();
+    if (audio.ended) return;
+    if (isTrackHandoff()) return;
     setTimeout(tryApplyUpdateSilently, 400);
   });
   audio.addEventListener("play", () => {

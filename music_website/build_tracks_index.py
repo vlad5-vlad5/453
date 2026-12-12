@@ -85,6 +85,133 @@ def probe_wav_duration(path: Path) -> str | None:
     return None
 
 
+# Таблицы разбора кадров MPEG-аудио. Раньше длительность умели читать только
+# у .wav — из-за этого у всех mp3 в tracks.json стояло «--:--», а сайт не мог
+# понять, доиграл трек до конца или нет. Это ломало восстановление очереди
+# после автообновления: вместо следующей песни включалась та же на паузе.
+_BITRATES = {
+    # (версия, слой) -> кбит/с по индексу в заголовке кадра
+    ("1", "1"): [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448],
+    ("1", "2"): [0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384],
+    ("1", "3"): [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320],
+    ("2", "1"): [0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256],
+    ("2", "2"): [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160],
+    ("2", "3"): [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160],
+}
+_SAMPLE_RATES = {
+    "1": [44100, 48000, 32000],
+    "2": [22050, 24000, 16000],
+    "25": [11025, 12000, 8000],
+}
+_VERSION_BITS = {3: "1", 2: "2", 0: "25"}
+_LAYER_BITS = {3: "1", 2: "2", 1: "3"}
+# Сколько сэмплов в одном кадре
+_SAMPLES_PER_FRAME = {
+    ("1", "1"): 384,
+    ("1", "2"): 1152,
+    ("1", "3"): 1152,
+    ("2", "1"): 384,
+    ("2", "2"): 1152,
+    ("2", "3"): 576,
+    ("25", "1"): 384,
+    ("25", "2"): 1152,
+    ("25", "3"): 576,
+}
+
+
+def _id3v2_size(data: bytes) -> int:
+    """Длина тега ID3v2 в начале файла (0, если тега нет)."""
+    if len(data) < 10 or data[:3] != b"ID3":
+        return 0
+    size = (
+        ((data[6] & 0x7F) << 21)
+        | ((data[7] & 0x7F) << 14)
+        | ((data[8] & 0x7F) << 7)
+        | (data[9] & 0x7F)
+    )
+    total = 10 + size
+    if data[5] & 0x10:  # флаг подвала тега
+        total += 10
+    return total
+
+
+def probe_mp3_duration(path: Path) -> str | None:
+    """Длительность mp3: складываем кадры, пока они читаются подряд.
+
+    Работает и с постоянным, и с переменным битрейтом: у каждого кадра
+    своя частота дискретизации. Мусор и теги в конце пропускаем.
+    """
+    try:
+        data = path.read_bytes()
+    except Exception:
+        return None
+
+    pos = _id3v2_size(data)
+    total_seconds = 0.0
+    frames = 0
+
+    while pos + 4 <= len(data):
+        header = data[pos : pos + 4]
+        # Синхрослово кадра
+        if header[0] != 0xFF or (header[1] & 0xE0) != 0xE0:
+            # Теги в конце файла: ID3v1 («TAG») и APE. Дальше кадров не будет.
+            if data[pos : pos + 3] in (b"TAG", b"APE"):
+                break
+            pos += 1
+            continue
+
+        version = _VERSION_BITS.get((header[1] >> 3) & 0x03)
+        layer = _LAYER_BITS.get((header[1] >> 1) & 0x03)
+        bitrate_index = (header[2] >> 4) & 0x0F
+        rate_index = (header[2] >> 2) & 0x03
+        if version is None or layer is None:
+            pos += 1
+            continue
+        if bitrate_index in (0, 15) or rate_index == 3:
+            pos += 1
+            continue
+
+        bitrate = _BITRATES[(version if version != "25" else "2", layer)][bitrate_index] * 1000
+        sample_rate = _SAMPLE_RATES[version][rate_index]
+        if bitrate <= 0 or sample_rate <= 0:
+            pos += 1
+            continue
+
+        padding = (header[2] >> 1) & 0x01
+        if layer == "1":
+            frame_length = (12 * bitrate // sample_rate + padding) * 4
+        elif version == "1":
+            frame_length = 144 * bitrate // sample_rate + padding
+        else:
+            frame_length = 72 * bitrate // sample_rate + padding
+
+        if frame_length <= 4:
+            pos += 1
+            continue
+
+        # Хвост файла короче кадра — это обрезанный мусор, не считаем
+        if pos + frame_length > len(data):
+            break
+
+        total_seconds += _SAMPLES_PER_FRAME[(version, layer)] / sample_rate
+        frames += 1
+        pos += frame_length
+
+    if frames == 0 or total_seconds <= 0:
+        return None
+    return format_duration(total_seconds)
+
+
+def probe_audio_duration(path: Path) -> str | None:
+    """Длительность любого поддерживаемого формата (пока wav и mp3)."""
+    suffix = path.suffix.lower()
+    if suffix == ".wav":
+        return probe_wav_duration(path)
+    if suffix == ".mp3":
+        return probe_mp3_duration(path)
+    return None
+
+
 def clean_display_text(text: str) -> str:
     # Убираем технические теги вроде [sunodownloaderpro] из отображаемого названия
     cleaned = re.sub(r"\[[^\]]*\]", "", text)
@@ -132,7 +259,7 @@ def scan_tracks() -> list[dict]:
             if not cover:
                 cover = find_matching_cover(audio_path)
 
-            duration = entry.get("duration") or probe_wav_duration(audio_path)
+            duration = entry.get("duration") or probe_audio_duration(audio_path)
 
             tracks.append(
                 {
