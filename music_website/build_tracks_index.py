@@ -221,10 +221,20 @@ def clean_display_text(text: str) -> str:
 
 
 def parse_name(stem: str) -> tuple[str, str]:
+    """Разбирает имя файла на исполнителя и название.
+
+    Тире здесь — не только разделитель «исполнитель - название».
+    Им заменяли запятую в названиях песен, потому что запятая в имени
+    файла ломала отдачу с GitHub: сервер присылал два заголовка
+    Content-Disposition, и Chrome выбрасывал ответ целиком
+    (ERR_RESPONSE_HEADERS_MULTIPLE_CONTENT_DISPOSITION).
+
+    Поэтому «Гуляй - душа» — это песня «Гуляй, душа», а не исполнитель
+    «Гуляй». Отличить одно от другого по имени файла нельзя, значит
+    не гадаем: возвращаем название целиком, без деления на исполнителя.
+    Исполнитель всё равно берётся из metadata.json, а не отсюда.
+    """
     cleaned_stem = clean_display_text(stem) or stem
-    if " - " in cleaned_stem:
-        artist, title = cleaned_stem.split(" - ", 1)
-        return artist.strip() or "Неизвестный исполнитель", title.strip() or cleaned_stem
     title = cleaned_stem[:1].upper() + cleaned_stem[1:] if cleaned_stem else stem
     return "Моя коллекция", title
 

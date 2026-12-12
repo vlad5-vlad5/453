@@ -154,5 +154,47 @@
   "music_website/tracks/ruspop/Небо над городом [sunodownloaderpro].mp3": {
     "title": "Небо над городом",
     "artist": "Макс Барск.их"
+  },
+  "music_website/tracks/discodacha/Гуляй - душа [sunodownloaderpro].mp3": {
+    "title": "Гуляй, душа"
+  },
+  "music_website/tracks/discodacha/Разгуляйся - душа моя [sunodownloaderpro].mp3": {
+    "title": "Разгуляйся, душа моя"
+  },
+  "music_website/tracks/discodacha/Цыганочка - глаза-огни [sunodownloaderpro].mp3": {
+    "title": "Цыганочка, глаза-огни"
+  },
+  "music_website/tracks/discodacha/Гуляй - моя душа [sunodownloaderpro].mp3": {
+    "title": "Гуляй, моя душа"
+  },
+  "music_website/tracks/discodacha/Гуляй - пока молодая [sunodownloaderpro].mp3": {
+    "title": "Гуляй, пока молодая"
+  },
+  "music_website/tracks/discodacha/Не уходи - Марина [sunodownloaderpro].mp3": {
+    "title": "Не уходи, Марина"
+  },
+  "music_website/tracks/discodacha/Свадьба - свадьба [sunodownloaderpro].mp3": {
+    "title": "Свадьба, свадьба"
+  },
+  "music_website/tracks/chanson/Отпусти меня - осень [sunodownloaderpro] (1).mp3": {
+    "title": "Отпусти меня, осень (1)"
+  },
+  "music_website/tracks/chanson/Отпусти меня - осень [sunodownloaderpro].mp3": {
+    "title": "Отпусти меня, осень"
+  },
+  "music_website/tracks/chanson/Пролети - метеор [sunodownloaderpro].mp3": {
+    "title": "Пролети, метеор"
+  },
+  "music_website/tracks/chanson/Юбилей отца - а я за стеной (1).mp3": {
+    "title": "Юбилей отца, а я за стеной (1)"
+  },
+  "music_website/tracks/chanson/Юбилей отца - а я за стеной.mp3": {
+    "title": "Юбилей отца, а я за стеной"
+  },
+  "music_website/tracks/disco/Louie - Louie [sunodownloaderpro].mp3": {
+    "title": "Louie, Louie"
+  },
+  "music_website/tracks/disco/Forever Young - Forever Free [sunodownloaderpro].mp3": {
+    "title": "Forever Young, Forever Free"
   }
 }
