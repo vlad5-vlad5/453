@@ -4878,6 +4878,30 @@ function updateMediaSession(track) {
   }
 }
 
+// Позиция трека в медиасессии. Android показывает её на экране блокировки
+// и в шторке; без неё система считает сессию «немой» и охотнее усыпляет
+// вкладку вместе с ней. Вызываем на timeupdate, но редко: слишком частые
+// обновления сами стоят ресурсов.
+let lastPositionStateAt = 0;
+function updateMediaSessionPosition(force = false) {
+  if (!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
+  const now = Date.now();
+  if (!force && now - lastPositionStateAt < 1000) return;
+  lastPositionStateAt = now;
+  try {
+    const dur = Number(audio.duration);
+    const pos = Number(audio.currentTime);
+    if (!Number.isFinite(dur) || dur <= 0) return;
+    navigator.mediaSession.setPositionState({
+      duration: dur,
+      position: Math.min(Math.max(pos, 0), dur),
+      playbackRate: audio.playbackRate || 1,
+    });
+  } catch {
+    // ignore: некоторые браузеры бросают на некорректных значениях
+  }
+}
+
 function initMediaSessionHandlers() {
   if (!("mediaSession" in navigator)) return;
   const bind = (action, fn) => {
@@ -4977,6 +5001,13 @@ function playTrack(trackId) {
           return;
         }
         console.error("Ошибка воспроизведения:", err);
+        // NotAllowedError — браузер запретил звук без действия пользователя.
+        // Типично после автоперезагрузки на заблокированном экране.
+        // Не пугаем гостя ошибкой, а готовим запуск по первому касанию.
+        if (err && err.name === "NotAllowedError") {
+          armResumeOnFirstGesture(track.id);
+          return;
+        }
         showToast("Не удалось воспроизвести файл");
       });
   };
@@ -5552,6 +5583,7 @@ audio.addEventListener("pause", () => {
 });
 
 audio.addEventListener("timeupdate", () => {
+  updateMediaSessionPosition();
   if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
   const percent = (audio.currentTime / audio.duration) * 100;
   progressBar.value = String(percent);
@@ -7205,13 +7237,23 @@ function applyUpdateNow() {
   // потеряет место в треке, ради сохранения которого всё и затевалось.
   if (state.currentTrackId) {
     try {
+      // Правило простое: если трек доиграл до конца или очередь
+      // продолжается — после перезагрузки надо играть СЛЕДУЮЩИЙ,
+      // а не возвращать тот же на последнюю секунду.
+      const dur = Number(audio.duration);
+      const pos = Number(audio.currentTime) || 0;
+      const finished = audio.ended || (Number.isFinite(dur) && dur > 0 && pos >= dur - 1);
+      const hasNext = !state.isRepeat && Boolean(getNextTrackInQueue(1));
+
       localStorage.setItem(
         LS_UPDATE_RESTORE,
         JSON.stringify({
           trackId: state.currentTrackId,
-          trackTime: Number(audio.currentTime) || 0,
+          trackTime: pos,
           genre: state.tiles ? null : state.genre,
           at: Date.now(),
+          // continueNext — после перезагрузки начать следующий трек
+          continueNext: finished && hasNext,
         })
       );
     } catch {
@@ -7333,6 +7375,36 @@ function restoreAfterReload() {
     return;
   }
 
+  // Трек доиграл до конца (или почти) — значит человек слушал очередь.
+  // Возвращаем не его, а следующий: иначе после каждого обновления
+  // музыка вставала на паузу у последней секунды той же песни.
+  // Длительность в tracks.json хранится строкой вида "3:24" (или "--:--",
+  // если ещё не определена), поэтому разбираем её сами.
+  const dur = (() => {
+    const raw = String(track.duration || "");
+    const m = raw.match(/^(\d+):(\d{1,2})$/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+  })();
+  const nearEnd =
+    saved.continueNext === true ||
+    (dur > 0 && Number(saved.trackTime) >= dur - 1);
+
+  if (nearEnd) {
+    state.currentTrackId = track.id; // чтобы getNextTrackInQueue знал, от чего считать
+    const next = getNextTrackInQueue(1);
+    if (next) {
+      openSavedPlace();
+      playTrack(next.id);
+      // После перезагрузки браузер может не дать звуку заиграть сам:
+      // без жеста пользователя автозапуск запрещён. Тогда честно готовим
+      // трек и включаем его при первом касании экрана — иначе человек
+      // видит «играет», а на деле тишина.
+      armResumeOnFirstGesture(next.id);
+      showToast(`Обновление установлено · играет «${next.title}»`);
+      return;
+    }
+  }
+
   // Возвращаем песню на том же месте и на паузе: внезапно заиграть
   // из ниоткуда после обновления — хуже, чем не играть вовсе
   playTrack(track.id);
@@ -7351,6 +7423,38 @@ function restoreAfterReload() {
   else audio.addEventListener("loadedmetadata", seek, { once: true });
 
   openSavedPlace();
+}
+
+// Автозапуск после перезагрузки браузер разрешает не всегда: без жеста
+// пользователя play() отклоняется. Если это случилось — ждём первого
+// касания и включаем трек тогда. Слушатели снимаются сразу после запуска.
+function armResumeOnFirstGesture(trackId) {
+  const events = ["pointerdown", "touchstart", "keydown"];
+  let done = false;
+
+  const cleanup = () => {
+    done = true;
+    events.forEach((name) => document.removeEventListener(name, onGesture, true));
+  };
+
+  const onGesture = () => {
+    if (done) return;
+    cleanup();
+    if (state.isPlaying && !audio.paused) return;
+    if (state.currentTrackId !== trackId) return;
+    playTrack(trackId);
+  };
+
+  // Проверяем через мгновение, действительно ли звук пошёл.
+  setTimeout(() => {
+    if (done) return;
+    if (state.isPlaying && !audio.paused) {
+      cleanup();
+      return;
+    }
+    events.forEach((name) => document.addEventListener(name, onGesture, true));
+    showToast("Нажмите на экран, чтобы продолжить музыку");
+  }, 900);
 }
 
 function registerServiceWorker() {
@@ -7634,8 +7738,22 @@ function registerServiceWorker() {
     reportPlaybackState();
     emitUpdateUi();
   });
+  // Конец трека — плохой момент для перезагрузки.
+  //
+  // Раньше здесь стоял tryApplyUpdateSilently, и происходило вот что:
+  // трек доигрывал, через секунду страница перезагружалась ради
+  // обновления, restoreAfterReload возвращал ТОТ ЖЕ трек на сохранённую
+  // позицию (то есть в самый конец) и ставил на паузу. Следующий трек
+  // не включался — на телефоне с выключенным экраном это выглядело как
+  // «музыка замолчала навсегда».
+  //
+  // Теперь обновление ждёт настоящей паузы: если очередь продолжается,
+  // трогать страницу нельзя. Исключение — повтор одного трека и конец
+  // очереди: там перезагрузка ничего не рвёт.
   audio.addEventListener("ended", () => {
     reportPlaybackState();
+    if (state.isRepeat) return;
+    if (getNextTrackInQueue(1)) return;
     setTimeout(tryApplyUpdateSilently, 1200);
   });
   // Закрывая вкладку, снимаем с себя «я играю» — иначе обновление
@@ -7743,6 +7861,16 @@ if (IS_STANDALONE()) {
   // Постоянный блок внизу приглушаем: на iPhone установка через меню Safari,
   // поэтому он остаётся подсказкой, а не главным действием
   document.getElementById("installBlock")?.classList.add("is-hint-only");
+}
+
+// iOS 16.4+: говорим системе, что это музыкальный проигрыватель, а не
+// вкладка. Без этого Safari на заблокированном экране усыпляет страницу
+// и очередь обрывается после первого трека. На Android вызов безвреден
+// (свойства нет — просто не выполнится).
+try {
+  if ("audioSession" in navigator) navigator.audioSession.type = "playback";
+} catch {
+  // ignore
 }
 
 // Старт приложения
