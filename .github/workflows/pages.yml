@@ -26,7 +26,7 @@ jobs:
       - name: Собрать папку для публикации
         run: |
           mkdir -p _site
-          rsync -a --exclude='.git' ./ _site/
+                    rsync -a --exclude='.git' --exclude='music_website/tracks/*/' ./ _site/
 
       - uses: actions/configure-pages@v5
 
