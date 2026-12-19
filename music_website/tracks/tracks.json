@@ -21,16 +21,6 @@
       "order": 1
     },
     {
-      "id": "tracks/chanson/Крестины сына (1).mp3",
-      "title": "Крестины сына (1)",
-      "artist": "Моя коллекция",
-      "genre": "chanson",
-      "src": "tracks/chanson/Крестины сына (1).mp3",
-      "cover": null,
-      "duration": "3:05",
-      "order": 2
-    },
-    {
       "id": "tracks/chanson/Крестины сына.mp3",
       "title": "Крестины сына",
       "artist": "Моя коллекция",
