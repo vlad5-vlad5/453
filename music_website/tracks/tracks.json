@@ -1769,6 +1769,46 @@
       "cover": null,
       "duration": "--:--",
       "order": 24
+    },
+    {
+      "id": "tracks/chanson/Зона-зона [sunodownloaderpro].mp3",
+      "title": "Зона-зона",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Зона-зона [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 28
+    },
+    {
+      "id": "tracks/chanson/Ночь на зоне [sunodownloaderpro].mp3",
+      "title": "Ночь на зоне",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Ночь на зоне [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 29
+    },
+    {
+      "id": "tracks/chanson/Танцует зона [sunodownloaderpro].mp3",
+      "title": "Танцует зона",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Танцует зона [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 30
+    },
+    {
+      "id": "tracks/chanson/Эх, зона [sunodownloaderpro].mp3",
+      "title": "Эх, зона",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Эх, зона [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 31
     }
   ]
 }
