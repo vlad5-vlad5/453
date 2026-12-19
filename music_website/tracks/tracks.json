@@ -1629,6 +1629,196 @@
       "cover": null,
       "duration": "--:--",
       "order": 21
+    },
+    {
+      "id": "tracks/chanson/Девчонки, как огонь [sunodownloaderpro].mp3",
+      "title": "Девчонки, как огонь",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Девчонки, как огонь [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 23
+    },
+    {
+      "id": "tracks/chanson/Не грусти, подруга [sunodownloaderpro].mp3",
+      "title": "Не грусти, подруга",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Не грусти, подруга [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 24
+    },
+    {
+      "id": "tracks/chanson/Отчий дом [sunodownloaderpro].mp3",
+      "title": "Отчий дом",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Отчий дом [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 25
+    },
+    {
+      "id": "tracks/chanson/Пацан с района [sunodownloaderpro].mp3",
+      "title": "Пацан с района",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Пацан с района [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 26
+    },
+    {
+      "id": "tracks/chanson/Хозяйка дома [sunodownloaderpro].mp3",
+      "title": "Хозяйка дома",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Хозяйка дома [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 27
+    },
+    {
+      "id": "tracks/discodacha/До рассвета [sunodownloaderpro].mp3",
+      "title": "До рассвета",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/До рассвета [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 23
+    },
+    {
+      "id": "tracks/discodacha/Неоновые слёзы [sunodownloaderpro].mp3",
+      "title": "Неоновые слёзы",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Неоновые слёзы [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 24
+    },
+    {
+      "id": "tracks/ruspop/Высота и полёт [sunodownloaderpro].mp3",
+      "title": "Высота и полёт",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Высота и полёт [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 41
+    },
+    {
+      "id": "tracks/ruspop/Зеркала правды [sunodownloaderpro].mp3",
+      "title": "Зеркала правды",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Зеркала правды [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 42
+    },
+    {
+      "id": "tracks/ruspop/Космос внутри [sunodownloaderpro].mp3",
+      "title": "Космос внутри",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Космос внутри [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 43
+    },
+    {
+      "id": "tracks/ruspop/На повторе [sunodownloaderpro].mp3",
+      "title": "На повторе",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/На повторе [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 44
+    },
+    {
+      "id": "tracks/ruspop/Новое утро [sunodownloaderpro].mp3",
+      "title": "Новое утро",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Новое утро [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 45
+    },
+    {
+      "id": "tracks/ruspop/Пока играет музыка [sunodownloaderpro].mp3",
+      "title": "Пока играет музыка",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Пока играет музыка [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 46
+    },
+    {
+      "id": "tracks/ruspop/Сахарный дым [sunodownloaderpro].mp3",
+      "title": "Сахарный дым",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Сахарный дым [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 47
+    },
+    {
+      "id": "tracks/ruspop/Скорость света [sunodownloaderpro].mp3",
+      "title": "Скорость света",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Скорость света [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 48
+    },
+    {
+      "id": "tracks/ruspop/Снова жива [sunodownloaderpro].mp3",
+      "title": "Снова жива",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Снова жива [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 49
+    },
+    {
+      "id": "tracks/ruspop/Тень и свет [sunodownloaderpro].mp3",
+      "title": "Тень и свет",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Тень и свет [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 50
+    },
+    {
+      "id": "tracks/ruspop/Тихий сигнал [sunodownloaderpro].mp3",
+      "title": "Тихий сигнал",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Тихий сигнал [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 51
+    },
+    {
+      "id": "tracks/ruspop/Я меняю маршрут [sunodownloaderpro].mp3",
+      "title": "Я меняю маршрут",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Я меняю маршрут [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 52
     }
   ]
 }
