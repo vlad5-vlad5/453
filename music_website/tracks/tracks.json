@@ -161,21 +161,21 @@
       "order": 15
     },
     {
-      "id": "tracks/chanson/Девчонки, как огонь [sunodownloaderpro].mp3",
-      "title": "Девчонки, как огонь",
+      "id": "tracks/chanson/Девчонки. как огонь [sunodownloaderpro].mp3",
+      "title": "Девчонки. как огонь",
       "artist": "Моя коллекция",
       "genre": "chanson",
-      "src": "tracks/chanson/Девчонки, как огонь [sunodownloaderpro].mp3",
+      "src": "tracks/chanson/Девчонки. как огонь [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 16
     },
     {
-      "id": "tracks/chanson/Не грусти, подруга [sunodownloaderpro].mp3",
-      "title": "Не грусти, подруга",
+      "id": "tracks/chanson/Не грусти. подруга [sunodownloaderpro].mp3",
+      "title": "Не грусти. подруга",
       "artist": "Моя коллекция",
       "genre": "chanson",
-      "src": "tracks/chanson/Не грусти, подруга [sunodownloaderpro].mp3",
+      "src": "tracks/chanson/Не грусти. подруга [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 17
@@ -231,11 +231,11 @@
       "order": 22
     },
     {
-      "id": "tracks/chanson/Эх, зона [sunodownloaderpro].mp3",
-      "title": "Эх  зона",
+      "id": "tracks/chanson/Эх зона [sunodownloaderpro].mp3",
+      "title": "Эх зона",
       "artist": "Моя коллекция",
       "genre": "chanson",
-      "src": "tracks/chanson/Эх, зона [sunodownloaderpro].mp3",
+      "src": "tracks/chanson/Эх зона [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 23
