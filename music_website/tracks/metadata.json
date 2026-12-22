@@ -1,7 +1,4 @@
 {
-  "music_website/tracks/chanson/Крестины сына (2).mp3": {
-    "title": "Крестины Сына (2)"
-  },
   "music_website/tracks/ruspop/Маленькая девочка [sunodownloaderpro].mp3": {
     "title": "Маленькая девочка",
     "artist": "Ольга Бу.зова"
@@ -176,9 +173,6 @@
   "music_website/tracks/discodacha/Свадьба - свадьба [sunodownloaderpro].mp3": {
     "title": "Свадьба, свадьба"
   },
-  "music_website/tracks/chanson/Отпусти меня - осень [sunodownloaderpro] (1).mp3": {
-    "title": "Отпусти меня, осень (1)"
-  },
   "music_website/tracks/chanson/Отпусти меня - осень [sunodownloaderpro].mp3": {
     "title": "Отпусти меня, осень"
   },
@@ -188,16 +182,19 @@
   "music_website/tracks/chanson/Юбилей отца - а я за стеной (1).mp3": {
     "title": "Юбилей отца, а я за стеной (1)"
   },
-  "music_website/tracks/chanson/Юбилей отца - а я за стеной.mp3": {
-    "title": "Юбилей отца, а я за стеной"
-  },
   "music_website/tracks/disco/Louie - Louie [sunodownloaderpro].mp3": {
     "title": "Louie, Louie"
   },
   "music_website/tracks/disco/Forever Young - Forever Free [sunodownloaderpro].mp3": {
     "title": "Forever Young, Forever Free"
   },
-  "music_website/tracks/chanson/Эх, зона [sunodownloaderpro].mp3": {
-    "title": "Эх  зона"
+  "music_website/tracks/chanson/Девчонки. как огонь [sunodownloaderpro].mp3": {
+    "title": "Девчонки. как огонь"
+  },
+  "music_website/tracks/chanson/Не грусти. подруга [sunodownloaderpro].mp3": {
+    "title": "Не грусти. подруга"
+  },
+  "music_website/tracks/chanson/Эх зона [sunodownloaderpro].mp3": {
+    "title": "Эх зона"
   }
 }
