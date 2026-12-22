@@ -1181,16 +1181,6 @@
       "order": 29
     },
     {
-      "id": "tracks/ruspop/Неоновый дождь [sunodownloaderpro] (1).mp3",
-      "title": "Неоновый дождь (1)",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Неоновый дождь [sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "2:47",
-      "order": 30
-    },
-    {
       "id": "tracks/ruspop/Туманы над городом [sunodownloaderpro] (1).mp3",
       "title": "Туманы над городом (1)",
       "artist": "Макс Барск.их",
@@ -1198,7 +1188,7 @@
       "src": "tracks/ruspop/Туманы над городом [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:07",
-      "order": 31
+      "order": 30
     },
     {
       "id": "tracks/ruspop/Оставь мне свет [sunodownloaderpro].mp3",
@@ -1208,6 +1198,16 @@
       "src": "tracks/ruspop/Оставь мне свет [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:30",
+      "order": 31
+    },
+    {
+      "id": "tracks/ruspop/Неоновый дождь [sunodownloaderpro] (1).mp3",
+      "title": "Неоновый дождь (1)",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Неоновый дождь [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "2:47",
       "order": 32
     },
     {
