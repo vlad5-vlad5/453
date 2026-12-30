@@ -1789,6 +1789,186 @@
       "cover": null,
       "duration": "--:--",
       "order": 24
+    },
+    {
+      "id": "tracks/chanson/Ветер перемен [sunodownloaderpro].mp3",
+      "title": "Ветер перемен",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Ветер перемен [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:40",
+      "order": 25
+    },
+    {
+      "id": "tracks/chanson/Дворы. дворы [sunodownloaderpro].mp3",
+      "title": "Дворы. дворы",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Дворы. дворы [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "2:56",
+      "order": 26
+    },
+    {
+      "id": "tracks/chanson/Качели-качели [sunodownloaderpro].mp3",
+      "title": "Качели-качели",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Качели-качели [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:25",
+      "order": 27
+    },
+    {
+      "id": "tracks/chanson/Родной дом [sunodownloaderpro].mp3",
+      "title": "Родной дом",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Родной дом [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:34",
+      "order": 28
+    },
+    {
+      "id": "tracks/chanson/Три года [sunodownloaderpro].mp3",
+      "title": "Три года",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Три года [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:22",
+      "order": 29
+    },
+    {
+      "id": "tracks/chanson/Эта жизнь на двоих [sunodownloaderpro].mp3",
+      "title": "Эта жизнь на двоих",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Эта жизнь на двоих [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:10",
+      "order": 30
+    },
+    {
+      "id": "tracks/chanson/Я жду тебя [sunodownloaderpro].mp3",
+      "title": "Я жду тебя",
+      "artist": "Моя коллекция",
+      "genre": "chanson",
+      "src": "tracks/chanson/Я жду тебя [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "4:17",
+      "order": 31
+    },
+    {
+      "id": "tracks/deephouse/Deep in the Shadow [sunodownloaderpro].mp3",
+      "title": "Deep in the Shadow",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Deep in the Shadow [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:09",
+      "order": 18
+    },
+    {
+      "id": "tracks/deephouse/Echoes in the Deep [sunodownloaderpro].mp3",
+      "title": "Echoes in the Deep",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Echoes in the Deep [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:25",
+      "order": 19
+    },
+    {
+      "id": "tracks/deephouse/Just the Night [sunodownloaderpro].mp3",
+      "title": "Just the Night",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Just the Night [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "4:14",
+      "order": 20
+    },
+    {
+      "id": "tracks/deephouse/Lux Aeterna [sunodownloaderpro].mp3",
+      "title": "Lux Aeterna",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Lux Aeterna [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "5:18",
+      "order": 21
+    },
+    {
+      "id": "tracks/deephouse/No Surface [sunodownloaderpro].mp3",
+      "title": "No Surface",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/No Surface [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "5:13",
+      "order": 22
+    },
+    {
+      "id": "tracks/deephouse/Nocturnal Trance [sunodownloaderpro].mp3",
+      "title": "Nocturnal Trance",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Nocturnal Trance [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "4:13",
+      "order": 23
+    },
+    {
+      "id": "tracks/deephouse/Protocol Active [sunodownloaderpro].mp3",
+      "title": "Protocol Active",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Protocol Active [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:12",
+      "order": 24
+    },
+    {
+      "id": "tracks/deephouse/Rhythm of Eternity [sunodownloaderpro].mp3",
+      "title": "Rhythm of Eternity",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Rhythm of Eternity [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "4:42",
+      "order": 25
+    },
+    {
+      "id": "tracks/deephouse/Weightless [sunodownloaderpro].mp3",
+      "title": "Weightless",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Weightless [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:57",
+      "order": 26
+    },
+    {
+      "id": "tracks/discodacha/Счастье есть [sunodownloaderpro].mp3",
+      "title": "Счастье есть",
+      "artist": "Моя коллекция",
+      "genre": "discodacha",
+      "src": "tracks/discodacha/Счастье есть [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "4:23",
+      "order": 25
+    },
+    {
+      "id": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
+      "title": "Я больше не твоя",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:22",
+      "order": 53
     }
   ]
 }
