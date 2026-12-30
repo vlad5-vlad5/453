@@ -40,7 +40,7 @@ const FALLBACK_TRACKS = [];
 
 // Общая база Firebase Realtime Database: лайки и комментарии видны всем друзьям
 // на GitHub Pages. Правила доступа открывают только ветку /social.
-const FIREBASE_DB_URL = "https://moya-novaya-muzyka-default-rtdb.firebaseio.com";
+const FIREBASE_DB_URL = "https://moya-novaya-muzyka-default-rtdb.europe-west1.firebasedatabase.app";
 
 const LS_FAVORITES = "soundwave_favorites_v1";
 const LS_PLAYLISTS = "soundwave_playlists_v1";
