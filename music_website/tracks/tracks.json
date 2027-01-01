@@ -1131,16 +1131,6 @@
       "order": 15
     },
     {
-      "id": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
-      "title": "Высота",
-      "artist": "Niletoo",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "2:56",
-      "order": 16
-    },
-    {
       "id": "tracks/ruspop/Лёд и пламя [sunodownloaderpro] (1).mp3",
       "title": "Лёд и пламя (1)",
       "artist": "Niletoo",
@@ -1148,7 +1138,7 @@
       "src": "tracks/ruspop/Лёд и пламя [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "2:13",
-      "order": 17
+      "order": 16
     },
     {
       "id": "tracks/ruspop/Wi-Fi любовь [sunodownloaderpro] (1).mp3",
@@ -1158,7 +1148,7 @@
       "src": "tracks/ruspop/Wi-Fi любовь [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "2:14",
-      "order": 18
+      "order": 17
     },
     {
       "id": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
@@ -1168,7 +1158,7 @@
       "src": "tracks/ruspop/Неоновые сны о тебе [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:05",
-      "order": 19
+      "order": 18
     },
     {
       "id": "tracks/ruspop/Серое небо [sunodownloaderpro].mp3",
@@ -1178,7 +1168,7 @@
       "src": "tracks/ruspop/Серое небо [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:29",
-      "order": 20
+      "order": 19
     },
     {
       "id": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
@@ -1188,7 +1178,7 @@
       "src": "tracks/ruspop/Маленькая девочка [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:07",
-      "order": 21
+      "order": 20
     },
     {
       "id": "tracks/ruspop/Танцуем под луной [sunodownloaderpro].mp3",
@@ -1198,7 +1188,7 @@
       "src": "tracks/ruspop/Танцуем под луной [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:22",
-      "order": 22
+      "order": 21
     },
     {
       "id": "tracks/ruspop/Туманы над городом [sunodownloaderpro].mp3",
@@ -1208,6 +1198,16 @@
       "src": "tracks/ruspop/Туманы над городом [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:07",
+      "order": 22
+    },
+    {
+      "id": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
+      "title": "Высота",
+      "artist": "Niletoo",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Высота [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "2:56",
       "order": 23
     },
     {
@@ -1499,6 +1499,16 @@
       "cover": null,
       "duration": "--:--",
       "order": 52
+    },
+    {
+      "id": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
+      "title": "Я больше не твоя",
+      "artist": "Моя коллекция",
+      "genre": "ruspop",
+      "src": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "3:22",
+      "order": 53
     },
     {
       "id": "tracks/discodacha/Самогонка.mp3",
@@ -1959,16 +1969,6 @@
       "cover": null,
       "duration": "4:23",
       "order": 25
-    },
-    {
-      "id": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
-      "title": "Я больше не твоя",
-      "artist": "Моя коллекция",
-      "genre": "ruspop",
-      "src": "tracks/ruspop/Я больше не твоя [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "3:22",
-      "order": 53
     }
   ]
 }
