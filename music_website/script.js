@@ -1855,6 +1855,16 @@ async function mergeNewTracksFromGitHub() {
   const existingIds = new Set(state.tracks.map((t) => t.id));
   let added = 0;
 
+  // Новые песни встают в КОНЕЦ своего жанра: считаем максимальный order
+  // каждого жанра и раздаём найденным файлам следующие номера. Так свежая
+  // заливка появляется внизу списка — как и при пересборке tracks.json.
+  const maxOrder = new Map();
+  for (const t of state.tracks) {
+    const value = Number(t.order);
+    if (!Number.isFinite(value)) continue;
+    if (!maxOrder.has(t.genre) || value > maxOrder.get(t.genre)) maxOrder.set(t.genre, value);
+  }
+
   await Promise.all(
     genreKeys.map(async (genre) => {
       try {
@@ -1879,7 +1889,9 @@ async function mergeNewTracksFromGitHub() {
 
           const { artist, title } = parseTrackFilename(item.name);
           const stem = item.name.replace(/\.[^/.]+$/, "").toLowerCase();
-          state.tracks.unshift({
+          const nextOrder = (maxOrder.get(genre) ?? -1) + 1;
+          maxOrder.set(genre, nextOrder);
+          state.tracks.push({
             id: relId,
             title,
             artist,
@@ -1888,6 +1900,7 @@ async function mergeNewTracksFromGitHub() {
             fallbackSrc: item.download_url || null,
             cover: coverByStem.get(stem) || null,
             duration: "--:--",
+            order: nextOrder,
           });
           existingIds.add(relId);
           added++;
@@ -1905,6 +1918,7 @@ async function mergeNewTracksFromGitHub() {
     } catch {
       // не критично
     }
+    applyTrackOrder();
     renderAll();
   }
 }
