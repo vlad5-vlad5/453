@@ -1121,6 +1121,16 @@
       "order": 32
     },
     {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 33
+    },
+    {
       "id": "tracks/deephouse/Иллюзия [sunodownloaderpro].mp3",
       "title": "Иллюзия",
       "artist": "Моя коллекция",
@@ -1128,7 +1138,7 @@
       "src": "tracks/deephouse/Иллюзия [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 33
+      "order": 34
     },
     {
       "id": "tracks/deephouse/Импульс [sunodownloaderpro].mp3",
@@ -1138,7 +1148,7 @@
       "src": "tracks/deephouse/Импульс [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 34
+      "order": 35
     },
     {
       "id": "tracks/deephouse/Импульс слушай[sunodownloaderpro] (1).mp3",
@@ -1148,7 +1158,7 @@
       "src": "tracks/deephouse/Импульс слушай[sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 35
+      "order": 36
     },
     {
       "id": "tracks/deephouse/Море зовёт [sunodownloaderpro].mp3",
@@ -1158,7 +1168,7 @@
       "src": "tracks/deephouse/Море зовёт [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 36
+      "order": 37
     },
     {
       "id": "tracks/deephouse/Орбита [sunodownloaderpro].mp3",
@@ -1168,7 +1178,7 @@
       "src": "tracks/deephouse/Орбита [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 37
+      "order": 38
     },
     {
       "id": "tracks/deephouse/Помнишь свет_ [sunodownloaderpro].mp3",
@@ -1178,7 +1188,7 @@
       "src": "tracks/deephouse/Помнишь свет_ [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 38
+      "order": 39
     },
     {
       "id": "tracks/deephouse/Помнишь этот свет_ [sunodownloaderpro] (1).mp3",
@@ -1186,16 +1196,6 @@
       "artist": "Моя коллекция",
       "genre": "deephouse",
       "src": "tracks/deephouse/Помнишь этот свет_ [sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 39
-    },
-    {
-      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "title": "Чувствуй Ритм",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 40
