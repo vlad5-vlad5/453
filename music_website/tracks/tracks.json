@@ -991,6 +991,16 @@
       "order": 19
     },
     {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 20
+    },
+    {
       "id": "tracks/deephouse/Just the Night [sunodownloaderpro].mp3",
       "title": "Just the Night",
       "artist": "Моя коллекция",
@@ -998,7 +1008,7 @@
       "src": "tracks/deephouse/Just the Night [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:14",
-      "order": 20
+      "order": 21
     },
     {
       "id": "tracks/deephouse/Lux Aeterna [sunodownloaderpro].mp3",
@@ -1008,7 +1018,7 @@
       "src": "tracks/deephouse/Lux Aeterna [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "5:18",
-      "order": 21
+      "order": 22
     },
     {
       "id": "tracks/deephouse/No Surface [sunodownloaderpro].mp3",
@@ -1018,7 +1028,7 @@
       "src": "tracks/deephouse/No Surface [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "5:13",
-      "order": 22
+      "order": 23
     },
     {
       "id": "tracks/deephouse/Nocturnal Trance [sunodownloaderpro].mp3",
@@ -1028,7 +1038,7 @@
       "src": "tracks/deephouse/Nocturnal Trance [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:13",
-      "order": 23
+      "order": 24
     },
     {
       "id": "tracks/deephouse/Protocol Active [sunodownloaderpro].mp3",
@@ -1038,16 +1048,6 @@
       "src": "tracks/deephouse/Protocol Active [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:12",
-      "order": 24
-    },
-    {
-      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "title": "Чувствуй Ритм",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
       "order": 25
     },
     {
