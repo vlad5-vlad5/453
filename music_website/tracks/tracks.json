@@ -1041,6 +1041,16 @@
       "order": 24
     },
     {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 25
+    },
+    {
       "id": "tracks/deephouse/Rhythm of Eternity [sunodownloaderpro].mp3",
       "title": "Rhythm of Eternity",
       "artist": "Моя коллекция",
@@ -1048,7 +1058,7 @@
       "src": "tracks/deephouse/Rhythm of Eternity [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:42",
-      "order": 25
+      "order": 26
     },
     {
       "id": "tracks/deephouse/Weightless [sunodownloaderpro].mp3",
@@ -1058,7 +1068,7 @@
       "src": "tracks/deephouse/Weightless [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:57",
-      "order": 26
+      "order": 27
     },
     {
       "id": "tracks/deephouse/В глубине [sunodownloaderpro].mp3",
@@ -1068,7 +1078,7 @@
       "src": "tracks/deephouse/В глубине [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 27
+      "order": 28
     },
     {
       "id": "tracks/deephouse/Вдох Выдох [sunodownloaderpro].mp3",
@@ -1078,7 +1088,7 @@
       "src": "tracks/deephouse/Вдох Выдох [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 28
+      "order": 29
     },
     {
       "id": "tracks/deephouse/Ветер в поле [sunodownloaderpro].mp3",
@@ -1088,7 +1098,7 @@
       "src": "tracks/deephouse/Ветер в поле [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 29
+      "order": 30
     },
     {
       "id": "tracks/deephouse/Горизонт [sunodownloaderpro].mp3",
@@ -1098,7 +1108,7 @@
       "src": "tracks/deephouse/Горизонт [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 30
+      "order": 31
     },
     {
       "id": "tracks/deephouse/Горит огонь [sunodownloaderpro].mp3",
@@ -1108,7 +1118,7 @@
       "src": "tracks/deephouse/Горит огонь [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
-      "order": 31
+      "order": 32
     },
     {
       "id": "tracks/deephouse/Горит огонь внутри[sunodownloaderpro] (1).mp3",
@@ -1116,16 +1126,6 @@
       "artist": "Моя коллекция",
       "genre": "deephouse",
       "src": "tracks/deephouse/Горит огонь внутри[sunodownloaderpro] (1).mp3",
-      "cover": null,
-      "duration": "--:--",
-      "order": 32
-    },
-    {
-      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "title": "Чувствуй Ритм",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "--:--",
       "order": 33
