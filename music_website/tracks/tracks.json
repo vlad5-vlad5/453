@@ -861,6 +861,16 @@
       "order": 6
     },
     {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 7
+    },
+    {
       "id": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
       "title": "Неоновый туман (1)",
       "artist": "Моя коллекция",
@@ -868,7 +878,7 @@
       "src": "tracks/deephouse/Неоновый туман [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:24",
-      "order": 7
+      "order": 8
     },
     {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
@@ -878,7 +888,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:40",
-      "order": 8
+      "order": 9
     },
     {
       "id": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
@@ -888,7 +898,7 @@
       "src": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:28",
-      "order": 9
+      "order": 10
     },
     {
       "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
@@ -898,7 +908,7 @@
       "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:53",
-      "order": 10
+      "order": 11
     },
     {
       "id": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
@@ -908,7 +918,7 @@
       "src": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:30",
-      "order": 11
+      "order": 12
     },
     {
       "id": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
@@ -918,7 +928,7 @@
       "src": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:33",
-      "order": 12
+      "order": 13
     },
     {
       "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
@@ -928,16 +938,6 @@
       "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:08",
-      "order": 13
-    },
-    {
-      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "title": "Чувствуй Ритм",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
       "order": 14
     },
     {
