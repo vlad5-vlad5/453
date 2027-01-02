@@ -871,6 +871,16 @@
       "order": 7
     },
     {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 8
+    },
+    {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
       "title": "Глубина твоих глаз (1)",
       "artist": "Моя коллекция",
@@ -878,7 +888,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:40",
-      "order": 8
+      "order": 9
     },
     {
       "id": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
@@ -888,7 +898,7 @@
       "src": "tracks/deephouse/Эхо любви [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:28",
-      "order": 9
+      "order": 10
     },
     {
       "id": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
@@ -898,7 +908,7 @@
       "src": "tracks/deephouse/Sunset Drive [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:53",
-      "order": 10
+      "order": 11
     },
     {
       "id": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
@@ -908,7 +918,7 @@
       "src": "tracks/deephouse/Ocean View [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:30",
-      "order": 11
+      "order": 12
     },
     {
       "id": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
@@ -918,7 +928,7 @@
       "src": "tracks/deephouse/Утренний свет [sunodownloaderpro] (1).mp3",
       "cover": null,
       "duration": "3:33",
-      "order": 12
+      "order": 13
     },
     {
       "id": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
@@ -928,7 +938,7 @@
       "src": "tracks/deephouse/Восточный ветер [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "4:08",
-      "order": 13
+      "order": 14
     },
     {
       "id": "tracks/deephouse/Неоновый туман [sunodownloaderpro].mp3",
@@ -938,7 +948,7 @@
       "src": "tracks/deephouse/Неоновый туман [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:18",
-      "order": 14
+      "order": 15
     },
     {
       "id": "tracks/deephouse/Тени на стене [sunodownloaderpro].mp3",
@@ -948,7 +958,7 @@
       "src": "tracks/deephouse/Тени на стене [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:43",
-      "order": 15
+      "order": 16
     },
     {
       "id": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro].mp3",
@@ -958,7 +968,7 @@
       "src": "tracks/deephouse/Растворись в моей любви [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:33",
-      "order": 16
+      "order": 17
     },
     {
       "id": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro].mp3",
@@ -968,7 +978,7 @@
       "src": "tracks/deephouse/Глубина твоих глаз [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:58",
-      "order": 17
+      "order": 18
     },
     {
       "id": "tracks/deephouse/Deep in the Shadow [sunodownloaderpro].mp3",
@@ -978,7 +988,7 @@
       "src": "tracks/deephouse/Deep in the Shadow [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:09",
-      "order": 18
+      "order": 19
     },
     {
       "id": "tracks/deephouse/Echoes in the Deep [sunodownloaderpro].mp3",
@@ -988,16 +998,6 @@
       "src": "tracks/deephouse/Echoes in the Deep [sunodownloaderpro].mp3",
       "cover": null,
       "duration": "3:25",
-      "order": 19
-    },
-    {
-      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "title": "Чувствуй Ритм",
-      "artist": "Моя коллекция",
-      "genre": "deephouse",
-      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
-      "cover": null,
-      "duration": "--:--",
       "order": 20
     },
     {
