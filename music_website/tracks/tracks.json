@@ -1969,6 +1969,176 @@
       "cover": null,
       "duration": "4:23",
       "order": 25
+    },
+    {
+      "id": "tracks/deephouse/В глубине [sunodownloaderpro].mp3",
+      "title": "В глубине",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/В глубине [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 28
+    },
+    {
+      "id": "tracks/deephouse/Вдох Выдох [sunodownloaderpro].mp3",
+      "title": "Вдох Выдох",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Вдох Выдох [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 29
+    },
+    {
+      "id": "tracks/deephouse/Ветер в поле [sunodownloaderpro].mp3",
+      "title": "Ветер в поле",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Ветер в поле [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 30
+    },
+    {
+      "id": "tracks/deephouse/Горизонт [sunodownloaderpro].mp3",
+      "title": "Горизонт",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Горизонт [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 31
+    },
+    {
+      "id": "tracks/deephouse/Горит огонь [sunodownloaderpro].mp3",
+      "title": "Горит огонь",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Горит огонь [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 32
+    },
+    {
+      "id": "tracks/deephouse/Горит огонь внутри[sunodownloaderpro] (1).mp3",
+      "title": "Горит огонь внутри (1)",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Горит огонь внутри[sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 33
+    },
+    {
+      "id": "tracks/deephouse/Иллюзия [sunodownloaderpro].mp3",
+      "title": "Иллюзия",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Иллюзия [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 34
+    },
+    {
+      "id": "tracks/deephouse/Импульс [sunodownloaderpro].mp3",
+      "title": "Импульс",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Импульс [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 35
+    },
+    {
+      "id": "tracks/deephouse/Импульс слушай[sunodownloaderpro] (1).mp3",
+      "title": "Импульс слушай (1)",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Импульс слушай[sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 36
+    },
+    {
+      "id": "tracks/deephouse/Море зовёт [sunodownloaderpro].mp3",
+      "title": "Море зовёт",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Море зовёт [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 37
+    },
+    {
+      "id": "tracks/deephouse/Орбита [sunodownloaderpro].mp3",
+      "title": "Орбита",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Орбита [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 38
+    },
+    {
+      "id": "tracks/deephouse/Помнишь свет_ [sunodownloaderpro].mp3",
+      "title": "Помнишь свет",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Помнишь свет_ [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 39
+    },
+    {
+      "id": "tracks/deephouse/Помнишь этот свет_ [sunodownloaderpro] (1).mp3",
+      "title": "Помнишь этот свет (1)",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Помнишь этот свет_ [sunodownloaderpro] (1).mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 40
+    },
+    {
+      "id": "tracks/deephouse/Протокол доступа [sunodownloaderpro].mp3",
+      "title": "Протокол доступа",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Протокол доступа [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 41
+    },
+    {
+      "id": "tracks/deephouse/Ритм Земли [sunodownloaderpro].mp3",
+      "title": "Ритм Земли",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Ритм Земли [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 42
+    },
+    {
+      "id": "tracks/deephouse/Система [sunodownloaderpro].mp3",
+      "title": "Система",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Система [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 43
+    },
+    {
+      "id": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "title": "Чувствуй Ритм",
+      "artist": "Моя коллекция",
+      "genre": "deephouse",
+      "src": "tracks/deephouse/Чувствуй Ритм [sunodownloaderpro].mp3",
+      "cover": null,
+      "duration": "--:--",
+      "order": 44
     }
   ]
 }
